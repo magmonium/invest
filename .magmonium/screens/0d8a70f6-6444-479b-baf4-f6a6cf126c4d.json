@@ -6,6 +6,40 @@
   },
   "state": {
     "controlMap": {
+      "07454b20-8b17-40ba-a307-f901c0d1bc9c": {
+        "childrens": [],
+        "configs": {
+          "color": "textSecondary",
+          "label": "version",
+          "variant": "footer"
+        },
+        "id": "07454b20-8b17-40ba-a307-f901c0d1bc9c",
+        "parentId": "a182d146-946d-49ef-8c91-40991703ff57",
+        "source": "raw",
+        "textSource": "translated",
+        "type": "text"
+      },
+      "0bc02c29-3dc9-45b2-8c8a-eb3a1d55f676": {
+        "bindings": {
+          "label": {
+            "path": [],
+            "root": {
+              "kind": "app",
+              "property": "appOwner"
+            }
+          }
+        },
+        "childrens": [],
+        "configs": {
+          "color": "textSecondary",
+          "variant": "footer"
+        },
+        "id": "0bc02c29-3dc9-45b2-8c8a-eb3a1d55f676",
+        "parentId": "a182d146-946d-49ef-8c91-40991703ff57",
+        "source": "raw",
+        "textSource": "dynamic",
+        "type": "text"
+      },
       "1144946d-ab4e-4dac-b5c6-c3fcd39bf74e": {
         "childrens": [
           "9e271bcc-1a5e-47e7-bd36-b9e17d73f319"
@@ -15,40 +49,19 @@
         "parentId": "91a79cfd-dfad-4940-94c1-4d831466e4a0",
         "type": "section_header_label"
       },
-      "2b5f4b8c-f921-43c2-92c1-c15a2180667b": {
-        "childrens": [
-          "917cb670-bb91-4aaf-9f51-201ce2346808",
-          "a4b5dd53-699b-415d-84c6-28b86da955e8"
-        ],
-        "configs": {
-          "alignItems": "center",
-          "direction": "row",
-          "gap": "0.5",
-          "justify": "evenly"
-        },
-        "id": "2b5f4b8c-f921-43c2-92c1-c15a2180667b",
-        "parentId": "ba58ec30-a650-4308-aba5-f6749552f0f1",
-        "type": "flex"
-      },
-      "35f9e544-6ab7-4cae-9016-93100c4a2be1": {
+      "138d9370-ec06-4301-a582-bb5447434078": {
         "childrens": [],
         "configs": {
-          "color": "textSecondary",
-          "variant": "grained",
-          "width": "46"
+          "color": "mm",
+          "label": "·",
+          "noTranslate": true,
+          "variant": "footer"
         },
-        "directives": {
-          "mPadding": {
-            "configs": {
-              "mPadding": "0.5",
-              "mPaddingX": "",
-              "mPaddingY": ""
-            }
-          }
-        },
-        "id": "35f9e544-6ab7-4cae-9016-93100c4a2be1",
-        "parentId": "917cb670-bb91-4aaf-9f51-201ce2346808",
-        "type": "logo"
+        "id": "138d9370-ec06-4301-a582-bb5447434078",
+        "parentId": "a182d146-946d-49ef-8c91-40991703ff57",
+        "source": "raw",
+        "textSource": "static",
+        "type": "text"
       },
       "3d77a293-ffdb-4349-8a72-4f7d009f2600": {
         "childrens": [
@@ -64,18 +77,6 @@
             "join": "and_not"
           }
         ]
-      },
-      "4094172d-e3d0-4342-b60b-92dd0d624edb": {
-        "childrens": [],
-        "configs": {
-          "align": "left",
-          "color": "textSecondary",
-          "label": "crafted-with-love-by-team-magmonium-for-your-indian-stock-and-etf-adventures-remember-markets-can-be-risky-so-treat-this",
-          "variant": "footer"
-        },
-        "id": "4094172d-e3d0-4342-b60b-92dd0d624edb",
-        "parentId": "a4b5dd53-699b-415d-84c6-28b86da955e8",
-        "type": "text"
       },
       "42131a8c-39d6-4598-819d-46115eef7268": {
         "childrens": [],
@@ -95,6 +96,32 @@
         "parentId": "9e271bcc-1a5e-47e7-bd36-b9e17d73f319",
         "type": "icon"
       },
+      "567de59e-1baf-467f-9c74-de673d079847": {
+        "childrens": [],
+        "configs": {
+          "color": "mm",
+          "label": "•",
+          "noTranslate": true,
+          "variant": "bold"
+        },
+        "id": "567de59e-1baf-467f-9c74-de673d079847",
+        "parentId": "edba806f-3bff-41ff-aa09-76bedefdd7a5",
+        "source": "raw",
+        "textSource": "static",
+        "type": "text"
+      },
+      "5dfe4e4c-5b47-41e2-a83c-5486c7f6728d": {
+        "childrens": [],
+        "configs": {
+          "color": "border",
+          "icon": "app_logo",
+          "size": 2.5
+        },
+        "id": "5dfe4e4c-5b47-41e2-a83c-5486c7f6728d",
+        "parentId": "84d6aaa2-faa6-4c27-8af0-e416bf2f6392",
+        "source": "raw",
+        "type": "icon"
+      },
       "6776891c-4380-472f-9b87-2601e71b530d": {
         "childrens": [
           "ba58ec30-a650-4308-aba5-f6749552f0f1"
@@ -106,6 +133,48 @@
         "id": "6776891c-4380-472f-9b87-2601e71b530d",
         "parentId": "f7a58913-2999-404a-89ef-643f20fae691",
         "type": "section_footer"
+      },
+      "6f5ff310-3210-4250-8f46-fe9f979dd71e": {
+        "childrens": [],
+        "configs": {
+          "fontWeight": "medium",
+          "label": "terms-of-service",
+          "variant": "link"
+        },
+        "id": "6f5ff310-3210-4250-8f46-fe9f979dd71e",
+        "parentId": "edba806f-3bff-41ff-aa09-76bedefdd7a5",
+        "source": "raw",
+        "textSource": "translated",
+        "type": "text"
+      },
+      "7ae85589-7b77-493a-9c16-1b70062e1915": {
+        "childrens": [],
+        "configs": {
+          "fontWeight": "medium",
+          "label": "contact",
+          "variant": "link"
+        },
+        "id": "7ae85589-7b77-493a-9c16-1b70062e1915",
+        "parentId": "edba806f-3bff-41ff-aa09-76bedefdd7a5",
+        "source": "raw",
+        "textSource": "translated",
+        "type": "text"
+      },
+      "7b3bd7f5-66b2-48fb-a8f0-b1ae19a3c7f0": {
+        "childrens": [
+          "84d6aaa2-faa6-4c27-8af0-e416bf2f6392"
+        ],
+        "configs": {
+          "alignItems": "center",
+          "direction": "row",
+          "gap": "1",
+          "justify": "between",
+          "wrap": true
+        },
+        "id": "7b3bd7f5-66b2-48fb-a8f0-b1ae19a3c7f0",
+        "parentId": "ba58ec30-a650-4308-aba5-f6749552f0f1",
+        "source": "raw",
+        "type": "flex"
       },
       "826b9f6f-4742-4409-8411-6630b474fdc3": {
         "bindings": {
@@ -126,14 +195,45 @@
         "textSource": "dynamic",
         "type": "text"
       },
-      "917cb670-bb91-4aaf-9f51-201ce2346808": {
+      "83371045-0f15-4362-b8c1-14f78c810f52": {
+        "childrens": [],
+        "configs": {
+          "fontWeight": "medium",
+          "label": "privacy-policy",
+          "variant": "link"
+        },
+        "id": "83371045-0f15-4362-b8c1-14f78c810f52",
+        "parentId": "edba806f-3bff-41ff-aa09-76bedefdd7a5",
+        "source": "raw",
+        "textSource": "translated",
+        "type": "text"
+      },
+      "84d6aaa2-faa6-4c27-8af0-e416bf2f6392": {
         "childrens": [
-          "35f9e544-6ab7-4cae-9016-93100c4a2be1"
+          "5dfe4e4c-5b47-41e2-a83c-5486c7f6728d",
+          "edba806f-3bff-41ff-aa09-76bedefdd7a5",
+          "a182d146-946d-49ef-8c91-40991703ff57",
+          "ff8ffe1a-5cce-4a14-8502-dec7b9848184"
         ],
-        "configs": {},
-        "id": "917cb670-bb91-4aaf-9f51-201ce2346808",
-        "parentId": "2b5f4b8c-f921-43c2-92c1-c15a2180667b",
-        "type": "flex_item"
+        "configs": {
+          "alignItems": "center",
+          "direction": "column",
+          "gap": "1",
+          "justify": "center"
+        },
+        "directives": {
+          "mPadding": {
+            "configs": {
+              "mPadding": "",
+              "mPaddingX": "",
+              "mPaddingY": 3
+            }
+          }
+        },
+        "id": "84d6aaa2-faa6-4c27-8af0-e416bf2f6392",
+        "parentId": "7b3bd7f5-66b2-48fb-a8f0-b1ae19a3c7f0",
+        "source": "raw",
+        "type": "flex"
       },
       "91a79cfd-dfad-4940-94c1-4d831466e4a0": {
         "childrens": [
@@ -152,6 +252,20 @@
         "parentId": "f7a58913-2999-404a-89ef-643f20fae691",
         "type": "section_header"
       },
+      "96e52cdd-4d8c-4cd9-91b4-11d604f2d68b": {
+        "childrens": [],
+        "configs": {
+          "color": "textSecondary",
+          "label": "©",
+          "noTranslate": true,
+          "variant": "footer"
+        },
+        "id": "96e52cdd-4d8c-4cd9-91b4-11d604f2d68b",
+        "parentId": "a182d146-946d-49ef-8c91-40991703ff57",
+        "source": "raw",
+        "textSource": "static",
+        "type": "text"
+      },
       "9e271bcc-1a5e-47e7-bd36-b9e17d73f319": {
         "childrens": [
           "42131a8c-39d6-4598-819d-46115eef7268",
@@ -166,16 +280,47 @@
         "parentId": "1144946d-ab4e-4dac-b5c6-c3fcd39bf74e",
         "type": "flex"
       },
-      "a4b5dd53-699b-415d-84c6-28b86da955e8": {
+      "a182d146-946d-49ef-8c91-40991703ff57": {
         "childrens": [
-          "cb3583cb-6a9f-48ea-a1d4-111fe1d8ba2a",
-          "4094172d-e3d0-4342-b60b-92dd0d624edb"
+          "96e52cdd-4d8c-4cd9-91b4-11d604f2d68b",
+          "f325e65e-e6da-470e-977b-89433500e39a",
+          "0bc02c29-3dc9-45b2-8c8a-eb3a1d55f676",
+          "138d9370-ec06-4301-a582-bb5447434078",
+          "07454b20-8b17-40ba-a307-f901c0d1bc9c",
+          "b0607750-0251-4e74-bfd6-0a16f791d978"
         ],
-        "configs": {},
-        "id": "a4b5dd53-699b-415d-84c6-28b86da955e8",
-        "parentId": "2b5f4b8c-f921-43c2-92c1-c15a2180667b",
+        "configs": {
+          "alignItems": "center",
+          "direction": "row",
+          "gap": "0.25",
+          "justify": "center",
+          "wrap": true
+        },
+        "id": "a182d146-946d-49ef-8c91-40991703ff57",
+        "parentId": "84d6aaa2-faa6-4c27-8af0-e416bf2f6392",
         "source": "raw",
-        "type": "flex_item"
+        "type": "flex"
+      },
+      "b0607750-0251-4e74-bfd6-0a16f791d978": {
+        "bindings": {
+          "label": {
+            "path": [],
+            "root": {
+              "kind": "app",
+              "property": "appVersion"
+            }
+          }
+        },
+        "childrens": [],
+        "configs": {
+          "color": "textSecondary",
+          "variant": "footer"
+        },
+        "id": "b0607750-0251-4e74-bfd6-0a16f791d978",
+        "parentId": "a182d146-946d-49ef-8c91-40991703ff57",
+        "source": "raw",
+        "textSource": "dynamic",
+        "type": "text"
       },
       "b26afd05-611f-4b1b-a1a2-5c6eb1d3eedf": {
         "childrens": [
@@ -189,7 +334,7 @@
       },
       "ba58ec30-a650-4308-aba5-f6749552f0f1": {
         "childrens": [
-          "2b5f4b8c-f921-43c2-92c1-c15a2180667b"
+          "7b3bd7f5-66b2-48fb-a8f0-b1ae19a3c7f0"
         ],
         "configs": {},
         "id": "ba58ec30-a650-4308-aba5-f6749552f0f1",
@@ -244,29 +389,6 @@
         "type": "text",
         "variantKind": "screen"
       },
-      "cb3583cb-6a9f-48ea-a1d4-111fe1d8ba2a": {
-        "bindings": {
-          "var:number": {
-            "path": [],
-            "root": {
-              "kind": "app",
-              "property": "appVersion"
-            }
-          }
-        },
-        "childrens": [],
-        "configs": {
-          "align": "left",
-          "color": "textSecondary",
-          "label": "version-number",
-          "variant": "lead"
-        },
-        "id": "cb3583cb-6a9f-48ea-a1d4-111fe1d8ba2a",
-        "parentId": "a4b5dd53-699b-415d-84c6-28b86da955e8",
-        "source": "raw",
-        "textSource": "translated",
-        "type": "text"
-      },
       "cf6ffe60-a8c6-4e3c-a9ac-38a725547184": {
         "childrens": [
           "3d77a293-ffdb-4349-8a72-4f7d009f2600"
@@ -276,6 +398,73 @@
         "parentId": "b26afd05-611f-4b1b-a1a2-5c6eb1d3eedf",
         "type": "variant_branch",
         "variantKind": "screen"
+      },
+      "d6d0906f-907d-4111-ac7f-85b697c6f247": {
+        "childrens": [],
+        "configs": {
+          "color": "mm",
+          "label": "•",
+          "noTranslate": true,
+          "variant": "bold"
+        },
+        "id": "d6d0906f-907d-4111-ac7f-85b697c6f247",
+        "parentId": "edba806f-3bff-41ff-aa09-76bedefdd7a5",
+        "source": "raw",
+        "textSource": "static",
+        "type": "text"
+      },
+      "edba806f-3bff-41ff-aa09-76bedefdd7a5": {
+        "childrens": [
+          "83371045-0f15-4362-b8c1-14f78c810f52",
+          "d6d0906f-907d-4111-ac7f-85b697c6f247",
+          "6f5ff310-3210-4250-8f46-fe9f979dd71e",
+          "567de59e-1baf-467f-9c74-de673d079847",
+          "7ae85589-7b77-493a-9c16-1b70062e1915"
+        ],
+        "configs": {
+          "alignItems": "center",
+          "direction": "row",
+          "gap": "0.75",
+          "justify": "center",
+          "wrap": true
+        },
+        "id": "edba806f-3bff-41ff-aa09-76bedefdd7a5",
+        "parentId": "84d6aaa2-faa6-4c27-8af0-e416bf2f6392",
+        "source": "raw",
+        "type": "flex"
+      },
+      "f325e65e-e6da-470e-977b-89433500e39a": {
+        "bindings": {
+          "label": {
+            "fallback": "copyright-year-fallback",
+            "path": [],
+            "root": {
+              "kind": "app",
+              "property": "appTimestamp"
+            }
+          }
+        },
+        "childrens": [],
+        "configs": {
+          "color": "textSecondary",
+          "variant": "footer"
+        },
+        "formatPipes": [
+          {
+            "args": {
+              "format": {
+                "kind": "literal",
+                "value": "yyyy"
+              }
+            },
+            "name": "date"
+          }
+        ],
+        "id": "f325e65e-e6da-470e-977b-89433500e39a",
+        "parentId": "a182d146-946d-49ef-8c91-40991703ff57",
+        "source": "raw",
+        "textSource": "dynamic",
+        "type": "text"
       },
       "f7a58913-2999-404a-89ef-643f20fae691": {
         "childrens": [
@@ -289,6 +478,28 @@
         },
         "id": "f7a58913-2999-404a-89ef-643f20fae691",
         "type": "section"
+      },
+      "ff8ffe1a-5cce-4a14-8502-dec7b9848184": {
+        "bindings": {
+          "label": {
+            "path": [],
+            "root": {
+              "kind": "app",
+              "property": "appName"
+            }
+          }
+        },
+        "childrens": [],
+        "configs": {
+          "color": "border",
+          "fontWeight": "bold",
+          "variant": "display"
+        },
+        "id": "ff8ffe1a-5cce-4a14-8502-dec7b9848184",
+        "parentId": "84d6aaa2-faa6-4c27-8af0-e416bf2f6392",
+        "source": "raw",
+        "textSource": "dynamic",
+        "type": "text"
       }
     },
     "labelSamples": {},
