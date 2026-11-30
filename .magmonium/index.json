@@ -1048,6 +1048,31 @@
           ],
           "verb": "delete"
         },
+        "1cd64aa5-a3fa-48b5-ac9a-4cbe77a32497": {
+          "id": "1cd64aa5-a3fa-48b5-ac9a-4cbe77a32497",
+          "inputs": [
+            {
+              "arg": "q",
+              "source": "args",
+              "target": [
+                "query",
+                "q"
+              ]
+            }
+          ],
+          "name": "findFinanceSleeves",
+          "path": "/finance/v1/sleeve",
+          "response": [
+            {
+              "code": "200",
+              "propertyId": "eb9b17c1-17cf-4eed-ab43-ae483c9db617",
+              "source": [
+                "sleeves"
+              ]
+            }
+          ],
+          "verb": "get"
+        },
         "382c18d0-ba58-4d69-b12e-0e693aed1bfa": {
           "conditions": [
             {
@@ -1789,6 +1814,15 @@
           },
           "id": "d82b0e16-c1dd-4e26-beb4-dd815fd504fd",
           "name": "strategyToSleeveMap"
+        },
+        "eb9b17c1-17cf-4eed-ab43-ae483c9db617": {
+          "cardinality": "many",
+          "dataType": {
+            "shapeId": "a650670b-5cdd-4256-8dd1-7d7b62fb4928",
+            "type": "shape"
+          },
+          "id": "eb9b17c1-17cf-4eed-ab43-ae483c9db617",
+          "name": "sleeveSearchResults"
         },
         "fbb0f8c3-f52d-453b-84f5-f4252c06231b": {
           "cardinality": "map",
@@ -11181,14 +11215,15 @@
       }
     },
     {
-      "autoCalls": [
-        {
-          "args": [],
-          "id": "602d3e1d-97c1-437b-b5fe-ea0ebc4f4045",
-          "methodId": "53e7be04-6a0b-4c15-a937-f1c837a8a968"
-        }
-      ],
       "featureId": "76e38aaa-d234-4aa1-b5fa-5b4595e714e2",
+      "formModels": {
+        "2074712e-c531-46c4-a4f4-f31bb8d6b2e5": {
+          "formId": "85ce3c29-034a-494e-ab0b-64dab0b79608",
+          "id": "2074712e-c531-46c4-a4f4-f31bb8d6b2e5",
+          "keys": {},
+          "name": "form85ce3c29Model"
+        }
+      },
       "id": "6a110168-bc99-4805-8adf-54985c913a0d",
       "inputs": {
         "ee515dda-e9b0-4fcf-95a0-8a9d42eb03d0": {
@@ -11202,7 +11237,34 @@
         }
       },
       "kind": "feature",
-      "name": "allocation-sleeve-add"
+      "name": "allocation-sleeve-add",
+      "variants": {
+        "d6420b69-e29f-4cf5-a254-d565be4859c2": {
+          "id": "d6420b69-e29f-4cf5-a254-d565be4859c2",
+          "name": "sleeve_picked",
+          "rule": {
+            "children": [
+              {
+                "id": "rn2401",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": ""
+                },
+                "operator": "exists",
+                "path": [
+                  "2074712e-c531-46c4-a4f4-f31bb8d6b2e5",
+                  "2c3d74cd-e76c-43bf-98bf-35985638c330"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rn2400",
+            "kind": "group",
+            "negated": false
+          }
+        }
+      }
     },
     {
       "featureId": "76e38aaa-d234-4aa1-b5fa-5b4595e714e2",
