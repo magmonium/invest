@@ -755,6 +755,55 @@
       },
       "id": "76e38aaa-d234-4aa1-b5fa-5b4595e714e2",
       "methods": {
+        "01f044b9-8029-44e6-a306-a786e6d7100a": {
+          "id": "01f044b9-8029-44e6-a306-a786e6d7100a",
+          "inputs": [
+            {
+              "arg": "id",
+              "source": "args",
+              "target": [
+                "path",
+                "id"
+              ]
+            },
+            {
+              "arg": "type",
+              "source": "args",
+              "target": [
+                "payload",
+                "type"
+              ]
+            },
+            {
+              "arg": "sleeveId",
+              "source": "args",
+              "target": [
+                "payload",
+                "sleeveId"
+              ]
+            },
+            {
+              "arg": "min",
+              "source": "args",
+              "target": [
+                "payload",
+                "min"
+              ]
+            },
+            {
+              "arg": "max",
+              "source": "args",
+              "target": [
+                "payload",
+                "max"
+              ]
+            }
+          ],
+          "name": "postFinanceStrategyIdAllocations",
+          "path": "/finance/v1/strategy/{id}/allocations",
+          "response": [],
+          "verb": "post"
+        },
         "0268d52f-fc03-4d4d-9ad3-151a2252b4db": {
           "id": "0268d52f-fc03-4d4d-9ad3-151a2252b4db",
           "inputs": [
@@ -1480,6 +1529,31 @@
             }
           ],
           "verb": "get"
+        },
+        "dc7aa4d2-ef07-4c6f-9c2f-302702159961": {
+          "id": "dc7aa4d2-ef07-4c6f-9c2f-302702159961",
+          "inputs": [
+            {
+              "arg": "id",
+              "source": "args",
+              "target": [
+                "path",
+                "id"
+              ]
+            },
+            {
+              "arg": "key",
+              "source": "args",
+              "target": [
+                "path",
+                "key"
+              ]
+            }
+          ],
+          "name": "deleteFinanceStrategyIdAllocationsKey",
+          "path": "/finance/v1/strategy/{id}/allocations/{key}",
+          "response": [],
+          "verb": "delete"
         }
       },
       "name": "strategy",

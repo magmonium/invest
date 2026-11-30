@@ -533,6 +533,82 @@
     },
     {
       "domain": "finance",
+      "id": "delete /finance/v1/strategy/{id}/allocations/{key}",
+      "operationId": "finance_v1_strategy_allocations_delete",
+      "params": [
+        {
+          "cardinality": "one",
+          "dataType": {
+            "type": "string"
+          },
+          "doc": {
+            "members": [],
+            "name": "id",
+            "required": true,
+            "type": "string"
+          },
+          "location": "path",
+          "name": "id",
+          "required": true,
+          "shapes": [],
+          "unmapped": []
+        },
+        {
+          "cardinality": "one",
+          "dataType": {
+            "type": "string"
+          },
+          "doc": {
+            "members": [],
+            "name": "key",
+            "required": true,
+            "type": "string"
+          },
+          "location": "path",
+          "name": "key",
+          "required": true,
+          "shapes": [],
+          "unmapped": []
+        }
+      ],
+      "path": "/finance/v1/strategy/{id}/allocations/{key}",
+      "responses": [
+        {
+          "cardinality": "one",
+          "code": "200",
+          "description": "Success",
+          "shapes": [],
+          "tier": "undescribed",
+          "unmapped": []
+        },
+        {
+          "cardinality": "one",
+          "code": "401",
+          "description": "Access denied",
+          "shapes": [],
+          "tier": "undescribed",
+          "unmapped": []
+        },
+        {
+          "cardinality": "one",
+          "code": "409",
+          "description": "Invalid strategy key or allocation not found",
+          "shapes": [],
+          "tier": "undescribed",
+          "unmapped": []
+        }
+      ],
+      "segments": [
+        "strategy",
+        "{id}",
+        "allocations",
+        "{key}"
+      ],
+      "summary": "Remove one allocation by identity key (company id or sleeve id). OWNER/COLLABORATOR only.",
+      "verb": "delete"
+    },
+    {
+      "domain": "finance",
       "id": "get /finance/v1/company/fields",
       "operationId": "finance_v1_company_fields_list",
       "params": [],
@@ -8172,6 +8248,173 @@
         "strategies"
       ],
       "summary": "Create a new Strategy stub (name + description). Only the finance app owner/collaborator may create. The strategy is addressed by its id (no key) and starts unpublished; selection rules are configured separately.",
+      "verb": "post"
+    },
+    {
+      "domain": "finance",
+      "id": "post /finance/v1/strategy/{id}/allocations",
+      "operationId": "finance_v1_strategy_allocations_create",
+      "params": [
+        {
+          "cardinality": "one",
+          "dataType": {
+            "type": "string"
+          },
+          "doc": {
+            "members": [],
+            "name": "id",
+            "required": true,
+            "type": "string"
+          },
+          "location": "path",
+          "name": "id",
+          "required": true,
+          "shapes": [],
+          "unmapped": []
+        },
+        {
+          "cardinality": "one",
+          "dataType": {
+            "shapeId": "9e0b9940-95c9-55c2-b95c-82fe77304620",
+            "type": "shape"
+          },
+          "doc": {
+            "members": [
+              {
+                "enumValues": [
+                  "STANDALONE",
+                  "GROUP"
+                ],
+                "members": [],
+                "name": "type",
+                "required": true,
+                "type": "string"
+              },
+              {
+                "description": "Company id (STANDALONE)",
+                "members": [],
+                "name": "id",
+                "required": false,
+                "type": "string"
+              },
+              {
+                "members": [],
+                "name": "sleeveId",
+                "required": false,
+                "type": "string"
+              },
+              {
+                "members": [],
+                "name": "min",
+                "required": true,
+                "type": "number"
+              },
+              {
+                "members": [],
+                "name": "max",
+                "required": true,
+                "type": "number"
+              }
+            ],
+            "name": "data",
+            "required": true,
+            "type": "object"
+          },
+          "location": "body",
+          "name": "data",
+          "required": true,
+          "shapes": [
+            {
+              "id": "9e0b9940-95c9-55c2-b95c-82fe77304620",
+              "keys": [
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "string"
+                  },
+                  "id": "a161cbdc-2b81-59da-a96e-741682ddd63c",
+                  "name": "type"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "string"
+                  },
+                  "id": "ce9b6af9-bbb5-5497-ac8c-843b1cc68259",
+                  "name": "id"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "string"
+                  },
+                  "id": "2d7a2fd1-5b7f-5ce7-af01-7fe3ce433471",
+                  "name": "sleeveId"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "1f63d008-28a2-53ee-a1f1-3872cd3a00e8",
+                  "name": "min"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "15774802-1a8e-562c-abdd-c078c34d78e2",
+                  "name": "max"
+                }
+              ],
+              "name": "finance-strategy-allocations-create-request"
+            }
+          ],
+          "unmapped": []
+        }
+      ],
+      "path": "/finance/v1/strategy/{id}/allocations",
+      "responses": [
+        {
+          "cardinality": "one",
+          "code": "200",
+          "description": "Success",
+          "shapes": [],
+          "tier": "undescribed",
+          "unmapped": []
+        },
+        {
+          "cardinality": "one",
+          "code": "401",
+          "description": "Access denied",
+          "shapes": [],
+          "tier": "undescribed",
+          "unmapped": []
+        },
+        {
+          "cardinality": "one",
+          "code": "406",
+          "description": "Not acceptable",
+          "shapes": [],
+          "tier": "undescribed",
+          "unmapped": []
+        },
+        {
+          "cardinality": "one",
+          "code": "409",
+          "description": "Invalid strategy key, duplicate allocation, or Bands that do not fit one pot (`finance.bandOutOfRange`: a Band outside 0–100; `finance.bandFloorsExceedPot`: Σ min > 100; `finance.bandMidpointsExceedPot`: Σ midpoints > 100)",
+          "shapes": [],
+          "tier": "undescribed",
+          "unmapped": []
+        }
+      ],
+      "segments": [
+        "strategy",
+        "{id}",
+        "allocations"
+      ],
+      "summary": "Append one allocation to a strategy's composition. OWNER/COLLABORATOR only. STANDALONE carries the Company id; deduped by identity (company / sleeve).",
       "verb": "post"
     },
     {
