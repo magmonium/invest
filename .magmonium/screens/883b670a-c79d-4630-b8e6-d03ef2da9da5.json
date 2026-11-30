@@ -89,6 +89,51 @@
           "name": "form_796c90bd"
         },
         "id": "796c90bd-985d-4ff3-bb74-c0813af02984",
+        "outputArgs": {
+          "submitted": [
+            {
+              "event": [
+                "name"
+              ],
+              "source": "event",
+              "target": [
+                "name"
+              ]
+            },
+            {
+              "event": [
+                "description"
+              ],
+              "source": "event",
+              "target": [
+                "description"
+              ]
+            }
+          ]
+        },
+        "outputOutcomes": {
+          "submitted": {
+            "success": {
+              "calls": [
+                {
+                  "args": [],
+                  "id": "334f1df9-8816-4389-a1d2-3376bb51b9d0",
+                  "methodId": "d49795c9-7041-4b5c-ae15-a2576e549e59"
+                }
+              ],
+              "closesOverlay": true,
+              "formResets": [
+                {
+                  "controlId": "796c90bd-985d-4ff3-bb74-c0813af02984",
+                  "depth": "form"
+                }
+              ]
+            }
+          }
+        },
+        "outputs": {
+          "submitted": "b647d087-4fe0-4176-8adf-fe2cd8485f00"
+        },
         "parentId": "30934a18-a209-4566-9379-647d2351ad75",
         "type": "form"
       },
