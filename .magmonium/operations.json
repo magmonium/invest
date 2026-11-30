@@ -8197,12 +8197,24 @@
         {
           "cardinality": "one",
           "code": "201",
+          "dataType": {
+            "shapeId": "1d1b7c32-60c2-58fc-a431-4ac8d67c7052",
+            "type": "shape"
+          },
           "description": "Strategy created",
           "doc": {
             "members": [
               {
                 "description": "The newly created strategy stub",
-                "members": [],
+                "members": [
+                  {
+                    "description": "Strategy id",
+                    "members": [],
+                    "name": "id",
+                    "required": false,
+                    "type": "string"
+                  }
+                ],
                 "name": "strategy",
                 "required": false,
                 "type": "object"
@@ -8212,12 +8224,53 @@
             "required": true,
             "type": "object"
           },
-          "shapes": [],
+          "shapes": [
+            {
+              "id": "81b5d4d2-af14-5ddc-a18d-08f80ea71672",
+              "keys": [
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "string"
+                  },
+                  "id": "354ff167-3422-5cdd-a17d-50c16ecfa287",
+                  "name": "id"
+                }
+              ],
+              "name": "finance-strategies-create-response-strategy",
+              "origin": {
+                "code": "201",
+                "path": "/finance/v1/strategies",
+                "pointer": [
+                  "strategy"
+                ],
+                "verb": "post"
+              }
+            },
+            {
+              "id": "1d1b7c32-60c2-58fc-a431-4ac8d67c7052",
+              "keys": [
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "shapeId": "81b5d4d2-af14-5ddc-a18d-08f80ea71672",
+                    "type": "shape"
+                  },
+                  "id": "ccf75943-39e6-5c05-9ac3-d241e6d5a0e3",
+                  "name": "strategy"
+                }
+              ],
+              "name": "finance-strategies-create-response",
+              "origin": {
+                "code": "201",
+                "path": "/finance/v1/strategies",
+                "pointer": [],
+                "verb": "post"
+              }
+            }
+          ],
           "tier": "anonymous",
-          "unmapped": [
-            "strategy (object with no properties)",
-            "(response) (no expressible keys)"
-          ]
+          "unmapped": []
         },
         {
           "cardinality": "one",
@@ -13031,6 +13084,649 @@
         "{id}"
       ],
       "summary": "Get a ranking chart",
+      "verb": "put"
+    },
+    {
+      "domain": "finance",
+      "id": "put /finance/v1/search",
+      "operationId": "finance_v1_search_update",
+      "params": [
+        {
+          "cardinality": "one",
+          "dataType": {
+            "shapeId": "1f0774bc-7140-5aea-b35e-b0be7406275c",
+            "type": "shape"
+          },
+          "doc": {
+            "members": [
+              {
+                "description": "Target of search: 'company' or 'model'",
+                "enumValues": [
+                  "company",
+                  "model"
+                ],
+                "members": [],
+                "name": "on",
+                "required": true,
+                "type": "string"
+              },
+              {
+                "description": "Search query (at least 2 characters)",
+                "members": [],
+                "name": "by",
+                "required": true,
+                "type": "string"
+              }
+            ],
+            "name": "data",
+            "required": true,
+            "type": "object"
+          },
+          "location": "body",
+          "name": "data",
+          "required": true,
+          "shapes": [
+            {
+              "id": "1f0774bc-7140-5aea-b35e-b0be7406275c",
+              "keys": [
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "string"
+                  },
+                  "id": "c226ac69-a9fe-511b-97bb-1f9f8120a289",
+                  "name": "on"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "string"
+                  },
+                  "id": "b707da6d-92dd-593b-a8ae-6e6f76003d8d",
+                  "name": "by"
+                }
+              ],
+              "name": "finance-search-update-request"
+            }
+          ],
+          "unmapped": []
+        }
+      ],
+      "path": "/finance/v1/search",
+      "responses": [
+        {
+          "cardinality": "one",
+          "code": "200",
+          "dataType": {
+            "shapeId": "311bc7aa-075a-5f60-8b18-46a4ae21b3ca",
+            "type": "shape"
+          },
+          "description": "Search results",
+          "doc": {
+            "members": [
+              {
+                "description": "List of matched companies or portfolio models",
+                "members": [
+                  {
+                    "description": "Document id (Company id or Strategy id)",
+                    "members": [],
+                    "name": "id",
+                    "required": false,
+                    "type": "string"
+                  },
+                  {
+                    "description": "Company name or model name",
+                    "members": [],
+                    "name": "name",
+                    "required": false,
+                    "type": "string"
+                  },
+                  {
+                    "description": "Stock symbol (company search only)",
+                    "members": [],
+                    "name": "symbol",
+                    "required": false,
+                    "type": "string"
+                  },
+                  {
+                    "description": "Current price (company search only)",
+                    "members": [],
+                    "name": "price",
+                    "required": false,
+                    "type": "number"
+                  },
+                  {
+                    "description": "Instrument type (company search only)",
+                    "members": [],
+                    "name": "type",
+                    "required": false,
+                    "type": "string"
+                  },
+                  {
+                    "description": "Strategy Snapshot (ADR 0032), null when the Strategy has no usable curve. Window Returns and CAGR are percent (2 dp), null when the window (CAGR: one year) predates the curve.",
+                    "members": [
+                      {
+                        "description": "Date of the latest curve point",
+                        "members": [],
+                        "name": "asOf",
+                        "required": false,
+                        "type": "string($date)"
+                      },
+                      {
+                        "description": "Latest curve value (from 1)",
+                        "members": [],
+                        "name": "value",
+                        "required": false,
+                        "type": "number"
+                      },
+                      {
+                        "description": "Return since the previous curve point, %",
+                        "members": [],
+                        "name": "day",
+                        "required": false,
+                        "type": "number"
+                      },
+                      {
+                        "description": "7-day return, %",
+                        "members": [],
+                        "name": "week",
+                        "required": false,
+                        "type": "number"
+                      },
+                      {
+                        "description": "1-month return, %",
+                        "members": [],
+                        "name": "month",
+                        "required": false,
+                        "type": "number"
+                      },
+                      {
+                        "description": "3-month return, %",
+                        "members": [],
+                        "name": "quarter",
+                        "required": false,
+                        "type": "number"
+                      },
+                      {
+                        "description": "12-month return, %",
+                        "members": [],
+                        "name": "year",
+                        "required": false,
+                        "type": "number"
+                      },
+                      {
+                        "description": "Return since the first curve point, %",
+                        "members": [],
+                        "name": "max",
+                        "required": false,
+                        "type": "number"
+                      },
+                      {
+                        "description": "Annualized growth since the first point, %",
+                        "members": [],
+                        "name": "cagr",
+                        "required": false,
+                        "type": "number"
+                      },
+                      {
+                        "description": "Market cap split of the current Instruments (Held Sets + STANDALONEs). `other` = ETFs, Debt, Gold, Silver, unlabelled.",
+                        "members": [
+                          {
+                            "members": [
+                              {
+                                "description": "Instruments in the bucket",
+                                "members": [],
+                                "name": "quantity",
+                                "required": true,
+                                "type": "integer"
+                              },
+                              {
+                                "description": "Band-midpoint weight of the bucket, % of the Strategy (2 dp)",
+                                "members": [],
+                                "name": "share",
+                                "required": true,
+                                "type": "number"
+                              }
+                            ],
+                            "name": "small",
+                            "required": false,
+                            "type": "object"
+                          },
+                          {
+                            "members": [
+                              {
+                                "description": "Instruments in the bucket",
+                                "members": [],
+                                "name": "quantity",
+                                "required": true,
+                                "type": "integer"
+                              },
+                              {
+                                "description": "Band-midpoint weight of the bucket, % of the Strategy (2 dp)",
+                                "members": [],
+                                "name": "share",
+                                "required": true,
+                                "type": "number"
+                              }
+                            ],
+                            "name": "mid",
+                            "required": false,
+                            "type": "object"
+                          },
+                          {
+                            "members": [
+                              {
+                                "description": "Instruments in the bucket",
+                                "members": [],
+                                "name": "quantity",
+                                "required": true,
+                                "type": "integer"
+                              },
+                              {
+                                "description": "Band-midpoint weight of the bucket, % of the Strategy (2 dp)",
+                                "members": [],
+                                "name": "share",
+                                "required": true,
+                                "type": "number"
+                              }
+                            ],
+                            "name": "large",
+                            "required": false,
+                            "type": "object"
+                          },
+                          {
+                            "members": [
+                              {
+                                "description": "Instruments in the bucket",
+                                "members": [],
+                                "name": "quantity",
+                                "required": true,
+                                "type": "integer"
+                              },
+                              {
+                                "description": "Band-midpoint weight of the bucket, % of the Strategy (2 dp)",
+                                "members": [],
+                                "name": "share",
+                                "required": true,
+                                "type": "number"
+                              }
+                            ],
+                            "name": "other",
+                            "required": false,
+                            "type": "object"
+                          }
+                        ],
+                        "name": "marketCap",
+                        "required": false,
+                        "type": "object"
+                      },
+                      {
+                        "description": "Sectors by share, max 8: all when they fit, else top 7 + `Others` (rest + unsectored). Sector name → bucket",
+                        "members": [
+                          {
+                            "members": [
+                              {
+                                "description": "Instruments in the bucket",
+                                "members": [],
+                                "name": "quantity",
+                                "required": true,
+                                "type": "integer"
+                              },
+                              {
+                                "description": "Band-midpoint weight of the bucket, % of the Strategy (2 dp)",
+                                "members": [],
+                                "name": "share",
+                                "required": true,
+                                "type": "number"
+                              }
+                            ],
+                            "name": "<key>",
+                            "required": false,
+                            "type": "object"
+                          }
+                        ],
+                        "name": "sectors",
+                        "required": false,
+                        "type": "object"
+                      },
+                      {
+                        "description": "Distinct Instruments across all Allocations",
+                        "members": [],
+                        "name": "instruments",
+                        "required": false,
+                        "type": "integer"
+                      }
+                    ],
+                    "name": "snapshot",
+                    "required": false,
+                    "type": "object"
+                  }
+                ],
+                "name": "results",
+                "required": false,
+                "type": "object[]"
+              }
+            ],
+            "name": "",
+            "required": true,
+            "type": "object"
+          },
+          "shapes": [
+            {
+              "id": "0d186845-5963-5123-99ec-802f16ccd6e5",
+              "keys": [
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "294a154a-b212-5a30-93f8-593ca70c946a",
+                  "name": "quantity"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "9b6cb4d2-36c0-53a0-abcb-632c1b979272",
+                  "name": "share"
+                }
+              ],
+              "name": "finance-search-update-response-results-snapshot-marketcap-small",
+              "origin": {
+                "code": "200",
+                "path": "/finance/v1/search",
+                "pointer": [
+                  "results",
+                  "snapshot",
+                  "marketCap",
+                  "small"
+                ],
+                "verb": "put"
+              }
+            },
+            {
+              "id": "b9180610-b2f3-540e-b8c3-ee32508fd5b0",
+              "keys": [
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "shapeId": "0d186845-5963-5123-99ec-802f16ccd6e5",
+                    "type": "shape"
+                  },
+                  "id": "f75473cb-1e3c-5415-919d-8419121faa6b",
+                  "name": "small"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "shapeId": "0d186845-5963-5123-99ec-802f16ccd6e5",
+                    "type": "shape"
+                  },
+                  "id": "255cb3c6-fa86-56d4-9da8-5600da8e4766",
+                  "name": "mid"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "shapeId": "0d186845-5963-5123-99ec-802f16ccd6e5",
+                    "type": "shape"
+                  },
+                  "id": "04763373-83a5-5911-b604-70b51cc70113",
+                  "name": "large"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "shapeId": "0d186845-5963-5123-99ec-802f16ccd6e5",
+                    "type": "shape"
+                  },
+                  "id": "c3e4ee86-67c9-5644-821e-15d80874cd26",
+                  "name": "other"
+                }
+              ],
+              "name": "finance-search-update-response-results-snapshot-marketcap",
+              "origin": {
+                "code": "200",
+                "path": "/finance/v1/search",
+                "pointer": [
+                  "results",
+                  "snapshot",
+                  "marketCap"
+                ],
+                "verb": "put"
+              }
+            },
+            {
+              "id": "5951a09c-f609-5076-8426-69daee75343c",
+              "keys": [
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "string"
+                  },
+                  "id": "04300b81-f7a0-524b-ae3b-27af5c49efe1",
+                  "name": "asOf"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "53e2b031-28e0-537f-805f-f0bb22a032d1",
+                  "name": "value"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "41e4f02a-215a-50ac-8fc9-49e0c4ba87ca",
+                  "name": "day"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "9ac3e82c-72d3-53e2-a1af-d98ed7b47f4c",
+                  "name": "week"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "479ffc0e-56ac-5a18-b2bb-be04ea1e6dae",
+                  "name": "month"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "88491f74-a82f-5e5e-a9bc-dd5239a04614",
+                  "name": "quarter"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "23afbde9-b00c-5933-96f7-b18f79ee9d09",
+                  "name": "year"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "0c5cb46e-1e06-5660-aa42-ba548f33df0e",
+                  "name": "max"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "db4fb91d-41cd-5647-b71b-47b31841e33d",
+                  "name": "cagr"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "shapeId": "b9180610-b2f3-540e-b8c3-ee32508fd5b0",
+                    "type": "shape"
+                  },
+                  "id": "27d669e0-10fa-5506-832c-fbdaa0242240",
+                  "name": "marketCap"
+                },
+                {
+                  "cardinality": "map",
+                  "dataType": {
+                    "shapeId": "0d186845-5963-5123-99ec-802f16ccd6e5",
+                    "type": "shape"
+                  },
+                  "id": "a3b34c43-424e-50e1-a244-76f56e58bae3",
+                  "name": "sectors"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "5908a9e6-25f8-5f14-b8fb-27d8c98cdd86",
+                  "name": "instruments"
+                }
+              ],
+              "name": "finance-search-update-response-results-snapshot",
+              "origin": {
+                "code": "200",
+                "path": "/finance/v1/search",
+                "pointer": [
+                  "results",
+                  "snapshot"
+                ],
+                "verb": "put"
+              }
+            },
+            {
+              "id": "bec496c2-ab42-5328-8d3c-b3446264a8e2",
+              "keys": [
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "string"
+                  },
+                  "id": "66902f97-42d8-5131-80a6-7195d1960d37",
+                  "name": "id"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "string"
+                  },
+                  "id": "333054a1-ebc2-5c37-84a9-07cb9ed77c41",
+                  "name": "name"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "string"
+                  },
+                  "id": "40760b6a-4611-5058-a52e-42fc5f888d0a",
+                  "name": "symbol"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "bf4efd3b-beaf-52a9-af25-3a759771f95b",
+                  "name": "price"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "string"
+                  },
+                  "id": "046e7cda-1c40-5dd4-92d8-f8007015a47a",
+                  "name": "type"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "shapeId": "5951a09c-f609-5076-8426-69daee75343c",
+                    "type": "shape"
+                  },
+                  "id": "2c2a0136-af1c-5378-83af-7acc66702fd6",
+                  "name": "snapshot"
+                }
+              ],
+              "name": "finance-search-update-response-results",
+              "origin": {
+                "code": "200",
+                "path": "/finance/v1/search",
+                "pointer": [
+                  "results"
+                ],
+                "verb": "put"
+              }
+            },
+            {
+              "id": "311bc7aa-075a-5f60-8b18-46a4ae21b3ca",
+              "keys": [
+                {
+                  "cardinality": "many",
+                  "dataType": {
+                    "shapeId": "bec496c2-ab42-5328-8d3c-b3446264a8e2",
+                    "type": "shape"
+                  },
+                  "id": "6a20bbf8-d0d5-5fda-a9b8-0426a45ff518",
+                  "name": "results"
+                }
+              ],
+              "name": "finance-search-update-response",
+              "origin": {
+                "code": "200",
+                "path": "/finance/v1/search",
+                "pointer": [],
+                "verb": "put"
+              }
+            }
+          ],
+          "tier": "anonymous",
+          "unmapped": []
+        },
+        {
+          "cardinality": "one",
+          "code": "400",
+          "description": "Bad Request",
+          "shapes": [],
+          "tier": "undescribed",
+          "unmapped": []
+        },
+        {
+          "cardinality": "one",
+          "code": "405",
+          "description": "Method Not Allowed",
+          "shapes": [],
+          "tier": "undescribed",
+          "unmapped": []
+        },
+        {
+          "cardinality": "one",
+          "code": "406",
+          "description": "Not Acceptable — 'on' must be 'company' or 'model'; 'by' must be at least 2 characters",
+          "shapes": [],
+          "tier": "undescribed",
+          "unmapped": []
+        }
+      ],
+      "segments": [
+        "search"
+      ],
+      "summary": "Search for companies or portfolios by name or symbol",
       "verb": "put"
     },
     {

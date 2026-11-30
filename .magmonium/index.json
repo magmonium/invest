@@ -66,6 +66,19 @@
           "id": "57a3ac3a-bdc3-449e-8c3a-58763be9ae7d",
           "name": "sleeveNav"
         },
+        "c227c423-5aff-418d-bdfc-81a53cbf534d": {
+          "args": {
+            "b134f93c-1dd0-4a3d-ab28-28daa56bf05b": {
+              "path": [
+                "940e7b79-0369-47ab-b3e1-069230ccea13"
+              ],
+              "source": "path"
+            }
+          },
+          "functionId": "4d193e54-0060-4a26-9b44-746a579e0ee6",
+          "id": "c227c423-5aff-418d-bdfc-81a53cbf534d",
+          "name": "companySearchNav"
+        },
         "e1d256fd-903e-42e1-b9de-1abbda052166": {
           "args": {
             "37fd3f52-34cd-4c7f-a609-c76b73ce1eac": {
@@ -332,6 +345,38 @@
             "type": "shape"
           },
           "returnUndefined": true
+        },
+        "4d193e54-0060-4a26-9b44-746a579e0ee6": {
+          "aiDrafted": true,
+          "body": "return results.map((company) => ({ value: company.id, label: `${company.name} (${company.symbol})` }));",
+          "cases": [
+            {
+              "args": [
+                "[]"
+              ],
+              "expected": "[]",
+              "name": "empty"
+            }
+          ],
+          "description": "Company search results as dropdown options keyed by Company id.",
+          "id": "4d193e54-0060-4a26-9b44-746a579e0ee6",
+          "name": "companySearchNav",
+          "params": [
+            {
+              "cardinality": "many",
+              "dataType": {
+                "shapeId": "9dfc1a77-73cf-4516-8489-b5ef30392424",
+                "type": "shape"
+              },
+              "id": "b134f93c-1dd0-4a3d-ab28-28daa56bf05b",
+              "name": "results"
+            }
+          ],
+          "returnCardinality": "many",
+          "returnType": {
+            "shapeId": "83a2368b-c8e5-4c4b-ba39-a15f8a950ece",
+            "type": "shape"
+          }
         },
         "56c13611-ebc3-4f5a-9ef2-7d64980f237a": {
           "aiDrafted": true,
@@ -1319,6 +1364,88 @@
           ],
           "verb": "get"
         },
+        "813c5129-764a-4516-9f36-df648ce7ad20": {
+          "id": "813c5129-764a-4516-9f36-df648ce7ad20",
+          "inputs": [
+            {
+              "arg": "on",
+              "source": "args",
+              "target": [
+                "payload",
+                "on"
+              ]
+            },
+            {
+              "arg": "by",
+              "source": "args",
+              "target": [
+                "payload",
+                "by"
+              ]
+            }
+          ],
+          "name": "updateFinanceSearch",
+          "path": "/finance/v1/search",
+          "response": [
+            {
+              "code": "200",
+              "propertyId": "940e7b79-0369-47ab-b3e1-069230ccea13",
+              "source": [
+                "results"
+              ]
+            }
+          ],
+          "verb": "put"
+        },
+        "a1bbce73-1a39-47f3-866c-f29c0b5bfbff": {
+          "id": "a1bbce73-1a39-47f3-866c-f29c0b5bfbff",
+          "inputs": [
+            {
+              "arg": "id",
+              "source": "args",
+              "target": [
+                "path",
+                "id"
+              ]
+            },
+            {
+              "arg": "type",
+              "source": "args",
+              "target": [
+                "payload",
+                "type"
+              ]
+            },
+            {
+              "arg": "companyId",
+              "source": "args",
+              "target": [
+                "payload",
+                "id"
+              ]
+            },
+            {
+              "arg": "min",
+              "source": "args",
+              "target": [
+                "payload",
+                "min"
+              ]
+            },
+            {
+              "arg": "max",
+              "source": "args",
+              "target": [
+                "payload",
+                "max"
+              ]
+            }
+          ],
+          "name": "postFinanceStrategyIdStandalone",
+          "path": "/finance/v1/strategy/{id}/allocations",
+          "response": [],
+          "verb": "post"
+        },
         "b647d087-4fe0-4176-8adf-fe2cd8485f00": {
           "id": "b647d087-4fe0-4176-8adf-fe2cd8485f00",
           "inputs": [
@@ -1609,6 +1736,15 @@
           },
           "id": "93046f88-590c-40ac-95c4-7dd788c39aec",
           "name": "sleeveHeldSetMap"
+        },
+        "940e7b79-0369-47ab-b3e1-069230ccea13": {
+          "cardinality": "many",
+          "dataType": {
+            "shapeId": "9dfc1a77-73cf-4516-8489-b5ef30392424",
+            "type": "shape"
+          },
+          "id": "940e7b79-0369-47ab-b3e1-069230ccea13",
+          "name": "companySearchResults"
         },
         "ac6a3643-1577-4b46-b7df-7977bd77b213": {
           "cardinality": "many",
@@ -2357,6 +2493,61 @@
             }
           ],
           "name": "option-row"
+        },
+        "9dfc1a77-73cf-4516-8489-b5ef30392424": {
+          "id": "9dfc1a77-73cf-4516-8489-b5ef30392424",
+          "keys": [
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "6e010960-2c44-433a-854e-5e5ddb60bdd3",
+              "name": "id"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "830cc25d-272e-40ae-b103-a97486f0b74f",
+              "name": "name"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "fed993f1-8a28-4529-b767-91bac6a1f07d",
+              "name": "symbol"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "0988f291-8654-4c39-83d5-3b402748d880",
+              "name": "price"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "de433d10-ba0d-497a-ad1b-e86d5edb3dbb",
+              "name": "type"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "shapeId": "468e44a0-1c7f-4b60-9ff3-f46f7e1bc085",
+                "type": "shape"
+              },
+              "id": "df8c8f76-e83e-4e73-b026-0b9bc315ee22",
+              "name": "snapshot"
+            }
+          ],
+          "name": "company-search-result"
         },
         "a650670b-5cdd-4256-8dd1-7d7b62fb4928": {
           "id": "a650670b-5cdd-4256-8dd1-7d7b62fb4928",
