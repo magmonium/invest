@@ -8056,6 +8056,126 @@
     },
     {
       "domain": "finance",
+      "id": "post /finance/v1/strategies",
+      "operationId": "finance_v1_strategies_create",
+      "params": [
+        {
+          "cardinality": "one",
+          "dataType": {
+            "shapeId": "e0f72549-a7fc-5123-9f40-6f77f74224e9",
+            "type": "shape"
+          },
+          "doc": {
+            "members": [
+              {
+                "description": "Strategy name",
+                "members": [],
+                "name": "name",
+                "required": true,
+                "type": "string"
+              },
+              {
+                "description": "Strategy description",
+                "members": [],
+                "name": "description",
+                "required": true,
+                "type": "string"
+              }
+            ],
+            "name": "data",
+            "required": true,
+            "type": "object"
+          },
+          "location": "body",
+          "name": "data",
+          "required": true,
+          "shapes": [
+            {
+              "id": "e0f72549-a7fc-5123-9f40-6f77f74224e9",
+              "keys": [
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "string"
+                  },
+                  "id": "6fde926c-34b7-548e-bb3c-080ab8d09c8c",
+                  "name": "name"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "string"
+                  },
+                  "id": "bcbf2ec3-bbe1-5381-93fd-4615bfa2e463",
+                  "name": "description"
+                }
+              ],
+              "name": "finance-strategies-create-request"
+            }
+          ],
+          "unmapped": []
+        }
+      ],
+      "path": "/finance/v1/strategies",
+      "responses": [
+        {
+          "cardinality": "one",
+          "code": "201",
+          "description": "Strategy created",
+          "doc": {
+            "members": [
+              {
+                "description": "The newly created strategy stub",
+                "members": [],
+                "name": "strategy",
+                "required": false,
+                "type": "object"
+              }
+            ],
+            "name": "",
+            "required": true,
+            "type": "object"
+          },
+          "shapes": [],
+          "tier": "anonymous",
+          "unmapped": [
+            "strategy (object with no properties)",
+            "(response) (no expressible keys)"
+          ]
+        },
+        {
+          "cardinality": "one",
+          "code": "401",
+          "description": "Access denied",
+          "shapes": [],
+          "tier": "undescribed",
+          "unmapped": []
+        },
+        {
+          "cardinality": "one",
+          "code": "405",
+          "description": "Method not allowed",
+          "shapes": [],
+          "tier": "undescribed",
+          "unmapped": []
+        },
+        {
+          "cardinality": "one",
+          "code": "406",
+          "description": "Required field missing",
+          "shapes": [],
+          "tier": "undescribed",
+          "unmapped": []
+        }
+      ],
+      "segments": [
+        "strategies"
+      ],
+      "summary": "Create a new Strategy stub (name + description). Only the finance app owner/collaborator may create. The strategy is addressed by its id (no key) and starts unpublished; selection rules are configured separately.",
+      "verb": "post"
+    },
+    {
+      "domain": "finance",
       "id": "post /finance/v1/test/{testType}",
       "operationId": "finance_v1_test_create",
       "params": [
