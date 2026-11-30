@@ -1,0 +1,322 @@
+{
+  "meta": {
+    "featureId": "76e38aaa-d234-4aa1-b5fa-5b4595e714e2",
+    "id": "4689ead8-f5d8-418f-b8e7-4ec6b0e3a95a",
+    "inputs": {
+      "3f23883d-af90-4605-b71b-e082b5399e38": {
+        "cardinality": "one",
+        "dataType": {
+          "type": "string"
+        },
+        "id": "3f23883d-af90-4605-b71b-e082b5399e38",
+        "name": "strategy",
+        "required": true
+      }
+    },
+    "kind": "feature",
+    "name": "allocation-company-add"
+  },
+  "state": {
+    "controlMap": {
+      "032ed034-af7f-4843-9052-774334f3f1e6": {
+        "childrens": [],
+        "configs": {
+          "label": "maximum-holdings",
+          "name": "max",
+          "required": true,
+          "type": "number"
+        },
+        "id": "032ed034-af7f-4843-9052-774334f3f1e6",
+        "parentId": "898fc291-24be-4eb7-bf40-8a63c6a00d7a",
+        "type": "field"
+      },
+      "3069914b-ffa3-4823-8094-0bbd59c7d52c": {
+        "childrens": [
+          "dfe0d5cd-aac2-4d84-9f4b-dc4c3d4b8992"
+        ],
+        "configs": {
+          "fullWidth": true
+        },
+        "id": "3069914b-ffa3-4823-8094-0bbd59c7d52c",
+        "parentId": "76d316a0-516a-41d5-bf43-4dcb0b62d9ca",
+        "type": "section_footer"
+      },
+      "3d34f936-d5c6-40f6-be62-90c62f21d585": {
+        "childrens": [
+          "898fc291-24be-4eb7-bf40-8a63c6a00d7a"
+        ],
+        "configs": {},
+        "id": "3d34f936-d5c6-40f6-be62-90c62f21d585",
+        "parentId": "76d316a0-516a-41d5-bf43-4dcb0b62d9ca",
+        "type": "row"
+      },
+      "3dd14013-adab-45db-b033-308e91469480": {
+        "childrens": [
+          "a609e32c-5f4b-4168-bffb-7e059033acbc"
+        ],
+        "configs": {},
+        "id": "3dd14013-adab-45db-b033-308e91469480",
+        "parentId": "dfe0d5cd-aac2-4d84-9f4b-dc4c3d4b8992",
+        "type": "flex"
+      },
+      "4f4f2031-7dcb-4e99-ad33-728fc3dc1c1e": {
+        "childrens": [],
+        "configs": {
+          "placeholder": "search-company",
+          "startOpen": true
+        },
+        "id": "4f4f2031-7dcb-4e99-ad33-728fc3dc1c1e",
+        "outputArgs": {
+          "searchChange": [
+            {
+              "source": "fixed",
+              "target": [
+                "on"
+              ],
+              "value": "company"
+            },
+            {
+              "event": [],
+              "source": "event",
+              "target": [
+                "by"
+              ]
+            }
+          ]
+        },
+        "outputs": {
+          "searchChange": "813c5129-764a-4516-9f36-df648ce7ad20"
+        },
+        "parentId": "76d316a0-516a-41d5-bf43-4dcb0b62d9ca",
+        "type": "section_search"
+      },
+      "66325442-b458-452b-a4b8-12ec56e0d2e1": {
+        "childrens": [],
+        "configs": {
+          "label": "minimum-holding",
+          "name": "min",
+          "required": true,
+          "type": "number"
+        },
+        "id": "66325442-b458-452b-a4b8-12ec56e0d2e1",
+        "parentId": "898fc291-24be-4eb7-bf40-8a63c6a00d7a",
+        "type": "field"
+      },
+      "6fbca51d-5c77-4f7d-91a0-1543ea636136": {
+        "childrens": [
+          "a4467714-fa73-4c9e-8591-ffd47ab2bda0"
+        ],
+        "configs": {},
+        "id": "6fbca51d-5c77-4f7d-91a0-1543ea636136",
+        "parentId": "76d316a0-516a-41d5-bf43-4dcb0b62d9ca",
+        "type": "section_header"
+      },
+      "76d316a0-516a-41d5-bf43-4dcb0b62d9ca": {
+        "childrens": [
+          "6fbca51d-5c77-4f7d-91a0-1543ea636136",
+          "4f4f2031-7dcb-4e99-ad33-728fc3dc1c1e",
+          "3d34f936-d5c6-40f6-be62-90c62f21d585",
+          "3069914b-ffa3-4823-8094-0bbd59c7d52c"
+        ],
+        "configs": {},
+        "id": "76d316a0-516a-41d5-bf43-4dcb0b62d9ca",
+        "type": "section"
+      },
+      "825901bf-d24b-42b8-8c43-ff85f4e30e1e": {
+        "childrens": [
+          "ad63ec16-0c1c-43d0-a264-e1755f0f82d5",
+          "ccae64cb-fc3e-4764-a004-91724ac01221"
+        ],
+        "configs": {
+          "alignItems": "center",
+          "gap": "1",
+          "justify": "start"
+        },
+        "id": "825901bf-d24b-42b8-8c43-ff85f4e30e1e",
+        "parentId": "a4467714-fa73-4c9e-8591-ffd47ab2bda0",
+        "type": "flex"
+      },
+      "898fc291-24be-4eb7-bf40-8a63c6a00d7a": {
+        "childrens": [
+          "8f14fbc5-678d-4939-8265-6caf04bd8cff",
+          "66325442-b458-452b-a4b8-12ec56e0d2e1",
+          "032ed034-af7f-4843-9052-774334f3f1e6"
+        ],
+        "configs": {
+          "name": "form_898fc291"
+        },
+        "id": "898fc291-24be-4eb7-bf40-8a63c6a00d7a",
+        "outputArgs": {
+          "submitted": [
+            {
+              "binding": {
+                "path": [],
+                "root": {
+                  "id": "3f23883d-af90-4605-b71b-e082b5399e38",
+                  "kind": "input"
+                }
+              },
+              "source": "binding",
+              "target": [
+                "id"
+              ]
+            },
+            {
+              "source": "fixed",
+              "target": [
+                "type"
+              ],
+              "value": "STANDALONE"
+            },
+            {
+              "event": [
+                "companyId"
+              ],
+              "source": "event",
+              "target": [
+                "companyId"
+              ]
+            },
+            {
+              "event": [
+                "min"
+              ],
+              "source": "event",
+              "target": [
+                "min"
+              ]
+            },
+            {
+              "event": [
+                "max"
+              ],
+              "source": "event",
+              "target": [
+                "max"
+              ]
+            }
+          ]
+        },
+        "outputOutcomes": {
+          "submitted": {
+            "success": {
+              "calls": [
+                {
+                  "args": [
+                    {
+                      "binding": {
+                        "path": [],
+                        "root": {
+                          "id": "3f23883d-af90-4605-b71b-e082b5399e38",
+                          "kind": "input"
+                        }
+                      },
+                      "source": "binding",
+                      "target": [
+                        "id"
+                      ]
+                    }
+                  ],
+                  "id": "ad17a63e-50af-4428-9527-7eb6e0ccbb3f",
+                  "methodId": "0268d52f-fc03-4d4d-9ad3-151a2252b4db"
+                }
+              ],
+              "closesOverlay": true,
+              "formResets": [
+                {
+                  "controlId": "898fc291-24be-4eb7-bf40-8a63c6a00d7a",
+                  "depth": "form"
+                }
+              ]
+            }
+          }
+        },
+        "outputs": {
+          "submitted": "a1bbce73-1a39-47f3-866c-f29c0b5bfbff"
+        },
+        "parentId": "3d34f936-d5c6-40f6-be62-90c62f21d585",
+        "type": "form"
+      },
+      "8f14fbc5-678d-4939-8265-6caf04bd8cff": {
+        "bindings": {
+          "options": {
+            "path": [],
+            "root": {
+              "id": "c227c423-5aff-418d-bdfc-81a53cbf534d",
+              "kind": "computed"
+            }
+          }
+        },
+        "childrens": [],
+        "configs": {
+          "label": "company",
+          "name": "companyId",
+          "required": true,
+          "type": "dropdown"
+        },
+        "id": "8f14fbc5-678d-4939-8265-6caf04bd8cff",
+        "parentId": "898fc291-24be-4eb7-bf40-8a63c6a00d7a",
+        "type": "field"
+      },
+      "a4467714-fa73-4c9e-8591-ffd47ab2bda0": {
+        "childrens": [
+          "825901bf-d24b-42b8-8c43-ff85f4e30e1e"
+        ],
+        "configs": {},
+        "id": "a4467714-fa73-4c9e-8591-ffd47ab2bda0",
+        "parentId": "6fbca51d-5c77-4f7d-91a0-1543ea636136",
+        "type": "section_header_label"
+      },
+      "a609e32c-5f4b-4168-bffb-7e059033acbc": {
+        "childrens": [],
+        "configs": {
+          "fullWidth": true,
+          "icon": "check",
+          "isSubmit": true,
+          "label": "add-company",
+          "submitTarget": "898fc291-24be-4eb7-bf40-8a63c6a00d7a",
+          "variant": "primary"
+        },
+        "id": "a609e32c-5f4b-4168-bffb-7e059033acbc",
+        "parentId": "3dd14013-adab-45db-b033-308e91469480",
+        "type": "button"
+      },
+      "ad63ec16-0c1c-43d0-a264-e1755f0f82d5": {
+        "childrens": [],
+        "configs": {
+          "icon": "plus",
+          "size": 2
+        },
+        "id": "ad63ec16-0c1c-43d0-a264-e1755f0f82d5",
+        "parentId": "825901bf-d24b-42b8-8c43-ff85f4e30e1e",
+        "type": "icon"
+      },
+      "ccae64cb-fc3e-4764-a004-91724ac01221": {
+        "childrens": [],
+        "configs": {
+          "label": "add-company",
+          "variant": "big"
+        },
+        "id": "ccae64cb-fc3e-4764-a004-91724ac01221",
+        "parentId": "825901bf-d24b-42b8-8c43-ff85f4e30e1e",
+        "type": "text"
+      },
+      "dfe0d5cd-aac2-4d84-9f4b-dc4c3d4b8992": {
+        "childrens": [
+          "3dd14013-adab-45db-b033-308e91469480"
+        ],
+        "configs": {},
+        "id": "dfe0d5cd-aac2-4d84-9f4b-dc4c3d4b8992",
+        "parentId": "3069914b-ffa3-4823-8094-0bbd59c7d52c",
+        "type": "section_header_label"
+      }
+    },
+    "labelSamples": {},
+    "pathSamples": {},
+    "rootControlIds": [
+      "76d316a0-516a-41d5-bf43-4dcb0b62d9ca"
+    ],
+    "selectedLayerId": 0
+  },
+  "v": 33
+}
