@@ -10988,6 +10988,30 @@
           }
         }
       }
+    },
+    {
+      "autoCalls": [
+        {
+          "args": [],
+          "id": "602d3e1d-97c1-437b-b5fe-ea0ebc4f4045",
+          "methodId": "53e7be04-6a0b-4c15-a937-f1c837a8a968"
+        }
+      ],
+      "featureId": "76e38aaa-d234-4aa1-b5fa-5b4595e714e2",
+      "id": "6a110168-bc99-4805-8adf-54985c913a0d",
+      "inputs": {
+        "ee515dda-e9b0-4fcf-95a0-8a9d42eb03d0": {
+          "cardinality": "one",
+          "dataType": {
+            "type": "string"
+          },
+          "id": "ee515dda-e9b0-4fcf-95a0-8a9d42eb03d0",
+          "name": "strategy",
+          "required": true
+        }
+      },
+      "kind": "feature",
+      "name": "allocation-sleeve-add"
     }
   ],
   "sharedShapes": {},
