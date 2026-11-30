@@ -538,7 +538,39 @@
           }
         },
         "childrens": [],
-        "configs": {},
+        "configs": {
+          "variant": "link"
+        },
+        "directives": {
+          "routerLink": {
+            "configs": {
+              "mode": "absolute",
+              "parts": [
+                {
+                  "kind": "static",
+                  "value": "strategy"
+                },
+                {
+                  "kind": "static",
+                  "value": "sleeve"
+                },
+                {
+                  "binding": {
+                    "path": [
+                      "7082ba1e-2b26-43f5-a86a-92647428c88e"
+                    ],
+                    "root": {
+                      "alias": "item",
+                      "kind": "alias",
+                      "repeatId": "f932deb1-d340-40e0-bf5e-46344b22f0ca"
+                    }
+                  },
+                  "kind": "dynamic"
+                }
+              ]
+            }
+          }
+        },
         "id": "e181b683-3168-47da-b8b1-c67726b3cc9a",
         "parentId": "846c25e2-b52e-4303-a961-15b1b96de4b3",
         "textSource": "dynamic",
