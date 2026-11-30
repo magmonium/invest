@@ -10698,6 +10698,65 @@
       "id": "883b670a-c79d-4630-b8e6-d03ef2da9da5",
       "kind": "feature",
       "name": "strategy-create"
+    },
+    {
+      "id": "59896e5c-5aac-469d-b346-41f0e812debd",
+      "inputs": {
+        "94b57e87-b4af-496d-b15a-43536c35c087": {
+          "cardinality": "one",
+          "dataType": {
+            "type": "string"
+          },
+          "id": "94b57e87-b4af-496d-b15a-43536c35c087",
+          "name": "id",
+          "required": true
+        }
+      },
+      "kind": "page",
+      "name": "strategy-shell"
+    },
+    {
+      "featureId": "76e38aaa-d234-4aa1-b5fa-5b4595e714e2",
+      "id": "cbdf72b1-8dcf-4a4e-914d-b81ca65946ef",
+      "inputs": {
+        "38abe588-e2c8-42d6-8bd8-a40c76efcf0e": {
+          "cardinality": "one",
+          "dataType": {
+            "type": "string"
+          },
+          "id": "38abe588-e2c8-42d6-8bd8-a40c76efcf0e",
+          "name": "id",
+          "required": true
+        }
+      },
+      "kind": "feature",
+      "name": "configuration",
+      "variants": {
+        "b3731dde-fe7c-492c-b919-ad2206da1a40": {
+          "id": "b3731dde-fe7c-492c-b919-ad2206da1a40",
+          "name": "can_manage",
+          "rule": {
+            "children": [
+              {
+                "args": {},
+                "id": "rn2326",
+                "kind": "call",
+                "ruleId": "isAppOwner"
+              },
+              {
+                "args": {},
+                "id": "rn2327",
+                "kind": "call",
+                "ruleId": "isAppCollaborator"
+              }
+            ],
+            "connective": "any",
+            "id": "rn2325",
+            "kind": "group",
+            "negated": false
+          }
+        }
+      }
     }
   ],
   "sharedShapes": {},

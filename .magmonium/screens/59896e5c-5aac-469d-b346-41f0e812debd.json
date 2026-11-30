@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "id": "59896e5c-5aac-469d-b346-41f0e812debd",
+    "inputs": {
+      "94b57e87-b4af-496d-b15a-43536c35c087": {
+        "cardinality": "one",
+        "dataType": {
+          "type": "string"
+        },
+        "id": "94b57e87-b4af-496d-b15a-43536c35c087",
+        "name": "id",
+        "required": true
+      }
+    },
+    "kind": "page",
+    "name": "strategy-shell"
+  },
+  "state": {
+    "controlMap": {
+      "351d7067-69da-4d51-8ad2-0b0797c63afe": {
+        "childrens": [
+          "685363ed-23ab-4d7b-afb9-f5ddf34507e1"
+        ],
+        "configs": {
+          "direction": "column"
+        },
+        "id": "351d7067-69da-4d51-8ad2-0b0797c63afe",
+        "type": "flex"
+      },
+      "685363ed-23ab-4d7b-afb9-f5ddf34507e1": {
+        "childrens": [],
+        "configs": {},
+        "id": "685363ed-23ab-4d7b-afb9-f5ddf34507e1",
+        "parentId": "351d7067-69da-4d51-8ad2-0b0797c63afe",
+        "type": "router_outlet"
+      }
+    },
+    "labelSamples": {},
+    "pathSamples": {},
+    "rootControlIds": [
+      "351d7067-69da-4d51-8ad2-0b0797c63afe"
+    ],
+    "selectedLayerId": 0
+  },
+  "v": 33
+}
