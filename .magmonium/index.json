@@ -10790,6 +10790,99 @@
       "name": "strategy-shell"
     },
     {
+      "autoCalls": [
+        {
+          "args": [
+            {
+              "binding": {
+                "path": [],
+                "root": {
+                  "id": "38abe588-e2c8-42d6-8bd8-a40c76efcf0e",
+                  "kind": "input"
+                }
+              },
+              "source": "binding",
+              "target": [
+                "id"
+              ]
+            }
+          ],
+          "id": "a4154468-e0b5-4154-9e8b-ca644da236fb",
+          "methodId": "0268d52f-fc03-4d4d-9ad3-151a2252b4db",
+          "reads": [
+            {
+              "path": [],
+              "root": {
+                "id": "38abe588-e2c8-42d6-8bd8-a40c76efcf0e",
+                "kind": "input"
+              }
+            }
+          ],
+          "when": "on-change"
+        },
+        {
+          "args": [],
+          "id": "0a80a045-573e-491f-a8ff-70a802247d7a",
+          "methodId": "53e7be04-6a0b-4c15-a937-f1c837a8a968"
+        }
+      ],
+      "computeds": {
+        "99040d3a-b754-4e98-8866-560445e58962": {
+          "args": {
+            "id": {
+              "inputId": "38abe588-e2c8-42d6-8bd8-a40c76efcf0e",
+              "source": "input"
+            },
+            "idsMap": {
+              "path": [
+                "d82b0e16-c1dd-4e26-beb4-dd815fd504fd"
+              ],
+              "source": "path"
+            },
+            "map": {
+              "path": [
+                "fdb2f7ef-bd68-43c8-a8e9-fdc44d800ba3"
+              ],
+              "source": "path"
+            }
+          },
+          "id": "99040d3a-b754-4e98-8866-560445e58962",
+          "name": "sleeves",
+          "oneFunction": "getManyViaMap",
+          "returns": {
+            "cardinality": "many",
+            "dataType": {
+              "shapeId": "62adab81-04c4-4091-8d46-723b91aecf6c",
+              "type": "shape"
+            }
+          }
+        },
+        "cc8dd38a-3a17-45de-a096-b948dfbff559": {
+          "args": {
+            "id": {
+              "inputId": "38abe588-e2c8-42d6-8bd8-a40c76efcf0e",
+              "source": "input"
+            },
+            "map": {
+              "path": [
+                "d2269743-b4cf-4a2b-b79a-71511ba565c1"
+              ],
+              "source": "path"
+            }
+          },
+          "id": "cc8dd38a-3a17-45de-a096-b948dfbff559",
+          "name": "standalones",
+          "oneFunction": "getFromMap",
+          "returns": {
+            "cardinality": "many",
+            "dataType": {
+              "shapeId": "256d42ec-d25e-4d06-8cfe-7861ae6e2aa6",
+              "type": "shape"
+            },
+            "optional": true
+          }
+        }
+      },
       "featureId": "76e38aaa-d234-4aa1-b5fa-5b4595e714e2",
       "id": "cbdf72b1-8dcf-4a4e-914d-b81ca65946ef",
       "inputs": {
@@ -10804,6 +10897,70 @@
         }
       },
       "kind": "feature",
+      "methods": {
+        "efdc1eab-2333-4355-8bee-966eeaea79da": {
+          "args": [
+            {
+              "binding": {
+                "path": [],
+                "root": {
+                  "id": "38abe588-e2c8-42d6-8bd8-a40c76efcf0e",
+                  "kind": "input"
+                }
+              },
+              "source": "binding",
+              "target": [
+                "id"
+              ]
+            },
+            {
+              "event": [
+                "key"
+              ],
+              "source": "event",
+              "target": [
+                "key"
+              ]
+            }
+          ],
+          "id": "efdc1eab-2333-4355-8bee-966eeaea79da",
+          "methodId": "dc7aa4d2-ef07-4c6f-9c2f-302702159961",
+          "name": "removeAllocation",
+          "outcome": {
+            "success": {
+              "calls": [
+                {
+                  "args": [
+                    {
+                      "binding": {
+                        "path": [],
+                        "root": {
+                          "id": "38abe588-e2c8-42d6-8bd8-a40c76efcf0e",
+                          "kind": "input"
+                        }
+                      },
+                      "source": "binding",
+                      "target": [
+                        "id"
+                      ]
+                    }
+                  ],
+                  "id": "60b05698-4e92-4cda-94e3-013c85942221",
+                  "methodId": "0268d52f-fc03-4d4d-9ad3-151a2252b4db"
+                }
+              ]
+            }
+          },
+          "params": [
+            {
+              "cardinality": "one",
+              "dataType": "string",
+              "id": "9cdf44e5-c643-45a6-a22a-64f03a9cde9b",
+              "name": "key"
+            }
+          ]
+        }
+      },
       "name": "configuration",
       "variants": {
         "b3731dde-fe7c-492c-b919-ad2206da1a40": {
