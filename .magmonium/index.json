@@ -14,7 +14,7 @@
     },
     "mode": "new"
   },
-  "codegen": "0.10.36",
+  "codegen": "0.10.37",
   "distinct": [],
   "enums": {
     "4bc51fb3-db70-4ead-ac0d-c48ae741522d": {
@@ -1199,6 +1199,31 @@
           ],
           "verb": "get"
         },
+        "b647d087-4fe0-4176-8adf-fe2cd8485f00": {
+          "id": "b647d087-4fe0-4176-8adf-fe2cd8485f00",
+          "inputs": [
+            {
+              "arg": "name",
+              "source": "args",
+              "target": [
+                "payload",
+                "name"
+              ]
+            },
+            {
+              "arg": "description",
+              "source": "args",
+              "target": [
+                "payload",
+                "description"
+              ]
+            }
+          ],
+          "name": "postFinanceStrategies",
+          "path": "/finance/v1/strategies",
+          "response": [],
+          "verb": "post"
+        },
         "baed0426-68b1-431b-83f7-c69c6e4e7db7": {
           "id": "baed0426-68b1-431b-83f7-c69c6e4e7db7",
           "inputs": [
@@ -1384,31 +1409,6 @@
             }
           ],
           "verb": "get"
-        },
-        "b647d087-4fe0-4176-8adf-fe2cd8485f00": {
-          "id": "b647d087-4fe0-4176-8adf-fe2cd8485f00",
-          "inputs": [
-            {
-              "arg": "name",
-              "source": "args",
-              "target": [
-                "payload",
-                "name"
-              ]
-            },
-            {
-              "arg": "description",
-              "source": "args",
-              "target": [
-                "payload",
-                "description"
-              ]
-            }
-          ],
-          "name": "postFinanceStrategies",
-          "path": "/finance/v1/strategies",
-          "response": [],
-          "verb": "post"
         }
       },
       "name": "strategy",
@@ -8197,7 +8197,7 @@
     }
   },
   "npmAllowlist": {},
-  "one": "0.4.154",
+  "one": "0.4.155",
   "screens": [
     {
       "computeds": {
@@ -10430,6 +10430,12 @@
       },
       "kind": "feature",
       "name": "sleeve-filter-add"
+    },
+    {
+      "featureId": "76e38aaa-d234-4aa1-b5fa-5b4595e714e2",
+      "id": "883b670a-c79d-4630-b8e6-d03ef2da9da5",
+      "kind": "feature",
+      "name": "strategy-create"
     }
   ],
   "sharedShapes": {},
