@@ -1384,6 +1384,31 @@
             }
           ],
           "verb": "get"
+        },
+        "b647d087-4fe0-4176-8adf-fe2cd8485f00": {
+          "id": "b647d087-4fe0-4176-8adf-fe2cd8485f00",
+          "inputs": [
+            {
+              "arg": "name",
+              "source": "args",
+              "target": [
+                "payload",
+                "name"
+              ]
+            },
+            {
+              "arg": "description",
+              "source": "args",
+              "target": [
+                "payload",
+                "description"
+              ]
+            }
+          ],
+          "name": "postFinanceStrategies",
+          "path": "/finance/v1/strategies",
+          "response": [],
+          "verb": "post"
         }
       },
       "name": "strategy",
