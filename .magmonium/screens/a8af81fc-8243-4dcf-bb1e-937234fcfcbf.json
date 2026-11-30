@@ -7,6 +7,23 @@
   },
   "state": {
     "controlMap": {
+      "0e890d83-157b-48bf-9163-5da18bed4f1f": {
+        "childrens": [],
+        "configs": {
+          "icon": "plus",
+          "label": "create-strategy",
+          "variant": "ghost"
+        },
+        "id": "0e890d83-157b-48bf-9163-5da18bed4f1f",
+        "parentId": "f21d0f03-43de-4063-8bc7-ae5fdbcbf7aa",
+        "type": "button",
+        "variants": [
+          {
+            "id": "fc8abcc0-194a-47ea-8df8-1e7af6d1cb3a",
+            "join": "and"
+          }
+        ]
+      },
       "22ca8c01-4a00-456b-ab1f-7bd51cbd90f4": {
         "childrens": [
           "3ea22df2-441d-40d4-9cca-4898fac09a8b",
@@ -95,8 +112,22 @@
           "variant": "big"
         },
         "id": "4dac48ca-d40b-4806-ad02-5141076ef607",
-        "parentId": "f21d0f03-43de-4063-8bc7-ae5fdbcbf7aa",
+        "parentId": "7cc6dcb9-e6b3-4b46-95f4-cd4fd81813ab",
         "type": "text"
+      },
+      "7cc6dcb9-e6b3-4b46-95f4-cd4fd81813ab": {
+        "childrens": [
+          "9529cb47-99f2-4aa7-b652-e457e20e331c",
+          "4dac48ca-d40b-4806-ad02-5141076ef607"
+        ],
+        "configs": {
+          "alignItems": "center",
+          "gap": "1",
+          "justify": "start"
+        },
+        "id": "7cc6dcb9-e6b3-4b46-95f4-cd4fd81813ab",
+        "parentId": "f21d0f03-43de-4063-8bc7-ae5fdbcbf7aa",
+        "type": "flex"
       },
       "8a94d025-901c-484c-9e3c-57330e8b7fad": {
         "bindings": {
@@ -161,7 +192,7 @@
           "size": 2
         },
         "id": "9529cb47-99f2-4aa7-b652-e457e20e331c",
-        "parentId": "f21d0f03-43de-4063-8bc7-ae5fdbcbf7aa",
+        "parentId": "7cc6dcb9-e6b3-4b46-95f4-cd4fd81813ab",
         "type": "icon"
       },
       "96683cb7-9ff2-41ff-8e24-fb812fae5228": {
@@ -276,13 +307,13 @@
       },
       "f21d0f03-43de-4063-8bc7-ae5fdbcbf7aa": {
         "childrens": [
-          "9529cb47-99f2-4aa7-b652-e457e20e331c",
-          "4dac48ca-d40b-4806-ad02-5141076ef607"
+          "7cc6dcb9-e6b3-4b46-95f4-cd4fd81813ab",
+          "0e890d83-157b-48bf-9163-5da18bed4f1f"
         ],
         "configs": {
           "alignItems": "center",
           "gap": "1",
-          "justify": "start"
+          "justify": "between"
         },
         "id": "f21d0f03-43de-4063-8bc7-ae5fdbcbf7aa",
         "parentId": "2c4a92bc-4026-4f80-96a8-29f67b9260e3",

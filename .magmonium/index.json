@@ -3148,7 +3148,32 @@
           }
         }
       },
-      "variants": {}
+      "variants": {
+        "fc8abcc0-194a-47ea-8df8-1e7af6d1cb3a": {
+          "id": "fc8abcc0-194a-47ea-8df8-1e7af6d1cb3a",
+          "name": "can_manage",
+          "rule": {
+            "children": [
+              {
+                "args": {},
+                "id": "rn1982",
+                "kind": "call",
+                "ruleId": "isAppOwner"
+              },
+              {
+                "args": {},
+                "id": "rn1983",
+                "kind": "call",
+                "ruleId": "isAppCollaborator"
+              }
+            ],
+            "connective": "any",
+            "id": "rn1981",
+            "kind": "group",
+            "negated": false
+          }
+        }
+      }
     },
     "acef9153-606d-4de2-8699-7c87fa589384": {
       "computeds": {
