@@ -1042,7 +1042,35 @@
           }
         },
         "childrens": [],
-        "configs": {},
+        "configs": {
+          "variant": "link"
+        },
+        "directives": {
+          "routerLink": {
+            "configs": {
+              "mode": "absolute",
+              "parts": [
+                {
+                  "kind": "static",
+                  "value": "instrument"
+                },
+                {
+                  "binding": {
+                    "path": [
+                      "349b4232-e360-4c1e-88c0-a058d310a142"
+                    ],
+                    "root": {
+                      "alias": "item",
+                      "kind": "alias",
+                      "repeatId": "2321e7e8-f803-4f87-9e68-6c3be1af22ca"
+                    }
+                  },
+                  "kind": "dynamic"
+                }
+              ]
+            }
+          }
+        },
         "id": "ea3dfff4-c772-4e4d-ae3b-0e1c23241afd",
         "parentId": "9326ec4e-1943-4f35-912d-5cddea01ab93",
         "type": "text"
@@ -1093,7 +1121,39 @@
           }
         },
         "childrens": [],
-        "configs": {},
+        "configs": {
+          "variant": "link"
+        },
+        "directives": {
+          "routerLink": {
+            "configs": {
+              "mode": "absolute",
+              "parts": [
+                {
+                  "kind": "static",
+                  "value": "strategy"
+                },
+                {
+                  "kind": "static",
+                  "value": "sleeve"
+                },
+                {
+                  "binding": {
+                    "path": [
+                      "7082ba1e-2b26-43f5-a86a-92647428c88e"
+                    ],
+                    "root": {
+                      "alias": "item",
+                      "kind": "alias",
+                      "repeatId": "0d42598a-9852-4a39-a6e7-d8b18670d170"
+                    }
+                  },
+                  "kind": "dynamic"
+                }
+              ]
+            }
+          }
+        },
         "id": "fb1dac4a-e881-4611-a9f2-70dcd6beb10c",
         "parentId": "805d602f-3df0-4129-8f77-29dedcfa1bc5",
         "type": "text"
