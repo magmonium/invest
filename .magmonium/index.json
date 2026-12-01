@@ -14,7 +14,7 @@
     },
     "mode": "new"
   },
-  "codegen": "0.10.40",
+  "codegen": "0.10.38",
   "distinct": [],
   "enums": {
     "4bc51fb3-db70-4ead-ac0d-c48ae741522d": {
@@ -8592,7 +8592,7 @@
     }
   },
   "npmAllowlist": {},
-  "one": "0.4.159",
+  "one": "0.4.156",
   "screens": [
     {
       "computeds": {
@@ -11188,6 +11188,58 @@
       },
       "name": "configuration",
       "variants": {
+        "a1c3e5f7-0b2d-4e6f-8a1c-3e5f70b2d4e6": {
+          "id": "a1c3e5f7-0b2d-4e6f-8a1c-3e5f70b2d4e6",
+          "name": "has_sleeves",
+          "rule": {
+            "children": [
+              {
+                "id": "rn2501",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": ""
+                },
+                "operator": "exists",
+                "path": [
+                  "99040d3a-b754-4e98-8866-560445e58962",
+                  "7082ba1e-2b26-43f5-a86a-92647428c88e"
+                ],
+                "quantifier": "any"
+              }
+            ],
+            "connective": "all",
+            "id": "rn2500",
+            "kind": "group",
+            "negated": false
+          }
+        },
+        "b2d4f6a8-1c3e-4f70-9b2d-4f6a81c3e5f7": {
+          "id": "b2d4f6a8-1c3e-4f70-9b2d-4f6a81c3e5f7",
+          "name": "has_standalones",
+          "rule": {
+            "children": [
+              {
+                "id": "rn2503",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": ""
+                },
+                "operator": "exists",
+                "path": [
+                  "cc8dd38a-3a17-45de-a096-b948dfbff559",
+                  "59a06279-c1ed-472a-89b9-0435cc8a8963"
+                ],
+                "quantifier": "any"
+              }
+            ],
+            "connective": "all",
+            "id": "rn2502",
+            "kind": "group",
+            "negated": false
+          }
+        },
         "b3731dde-fe7c-492c-b919-ad2206da1a40": {
           "id": "b3731dde-fe7c-492c-b919-ad2206da1a40",
           "name": "can_manage",
