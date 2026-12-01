@@ -41,6 +41,19 @@
                 "2074712e-c531-46c4-a4f4-f31bb8d6b2e5",
                 "2c3d74cd-e76c-43bf-98bf-35985638c330"
               ]
+            },
+            {
+              "id": "rn2402",
+              "kind": "check",
+              "operand": {
+                "kind": "literal",
+                "value": ""
+              },
+              "operator": "!=",
+              "path": [
+                "2074712e-c531-46c4-a4f4-f31bb8d6b2e5",
+                "2c3d74cd-e76c-43bf-98bf-35985638c330"
+              ]
             }
           ],
           "connective": "all",
@@ -211,21 +224,23 @@
       "8051830a-b5f5-475f-982f-a48ed177dcb2": {
         "childrens": [],
         "configs": {
+          "disabled": true,
           "label": "minimum-holding",
           "name": "min",
           "required": true,
           "type": "number"
         },
         "id": "8051830a-b5f5-475f-982f-a48ed177dcb2",
+        "overrides": {
+          "disabled": [
+            {
+              "value": false,
+              "variant": "d6420b69-e29f-4cf5-a254-d565be4859c2"
+            }
+          ]
+        },
         "parentId": "85ce3c29-034a-494e-ab0b-64dab0b79608",
-        "type": "field",
-        "variantKind": "screen",
-        "variants": [
-          {
-            "id": "d6420b69-e29f-4cf5-a254-d565be4859c2",
-            "join": "and"
-          }
-        ]
+        "type": "field"
       },
       "85ce3c29-034a-494e-ab0b-64dab0b79608": {
         "childrens": [
@@ -375,21 +390,23 @@
       "e130df34-159e-4a98-9965-a9e06b053e0e": {
         "childrens": [],
         "configs": {
+          "disabled": true,
           "label": "maximum-holdings",
           "name": "max",
           "required": true,
           "type": "number"
         },
         "id": "e130df34-159e-4a98-9965-a9e06b053e0e",
+        "overrides": {
+          "disabled": [
+            {
+              "value": false,
+              "variant": "d6420b69-e29f-4cf5-a254-d565be4859c2"
+            }
+          ]
+        },
         "parentId": "85ce3c29-034a-494e-ab0b-64dab0b79608",
-        "type": "field",
-        "variantKind": "screen",
-        "variants": [
-          {
-            "id": "d6420b69-e29f-4cf5-a254-d565be4859c2",
-            "join": "and"
-          }
-        ]
+        "type": "field"
       },
       "fdab2bd1-a6d3-404c-a5fa-177e9c5085e7": {
         "childrens": [
