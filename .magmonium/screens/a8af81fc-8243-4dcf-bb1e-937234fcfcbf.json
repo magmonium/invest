@@ -31,6 +31,43 @@
           }
         ]
       },
+      "218ae182-fe70-499e-b96c-90e08f51319f": {
+        "bindings": {
+          "label": {
+            "path": [
+              "014a1799-4ff5-497f-8db4-ebae9e1a0ba0"
+            ],
+            "root": {
+              "alias": "item",
+              "kind": "alias",
+              "repeatId": "8a94d025-901c-484c-9e3c-57330e8b7fad"
+            },
+            "transform": {
+              "args": [
+                {
+                  "kind": "pipe"
+                }
+              ],
+              "kind": "call",
+              "pipeParam": 0,
+              "target": {
+                "functionId": "0374ad00-49d6-4965-b949-ee37fdcf4d22",
+                "kind": "pure"
+              }
+            },
+            "translate": true
+          }
+        },
+        "childrens": [],
+        "configs": {
+          "size": "sm",
+          "tones": "published:success,not-published:warning",
+          "variant": "chip"
+        },
+        "id": "218ae182-fe70-499e-b96c-90e08f51319f",
+        "parentId": "cb05b5a8-849a-41bf-840b-bedcf10e176b",
+        "type": "badge"
+      },
       "22ca8c01-4a00-456b-ab1f-7bd51cbd90f4": {
         "childrens": [
           "3ea22df2-441d-40d4-9cca-4898fac09a8b",
@@ -293,6 +330,7 @@
       "cb05b5a8-849a-41bf-840b-bedcf10e176b": {
         "childrens": [
           "33d32e71-b902-4319-96b5-f1bc9cc666d6",
+          "218ae182-fe70-499e-b96c-90e08f51319f",
           "aa6b48b0-7547-4af6-b58b-b13f0d9519ef"
         ],
         "configs": {
