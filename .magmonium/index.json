@@ -1485,7 +1485,33 @@
           ],
           "name": "testFinanceSleeve",
           "path": "/finance/v1/test/{testType}",
-          "response": [],
+          "response": [
+            {
+              "code": "200",
+              "propertyId": "5e1d7c3a-2b4f-4a6e-9c81-3d2f6b7a9e10",
+              "source": [],
+              "transform": {
+                "args": [
+                  {
+                    "arg": "id",
+                    "source": "args"
+                  },
+                  {
+                    "path": [],
+                    "source": "response"
+                  },
+                  {
+                    "path": [
+                      "5e1d7c3a-2b4f-4a6e-9c81-3d2f6b7a9e10"
+                    ],
+                    "source": "state"
+                  }
+                ],
+                "functionId": "",
+                "oneFunction": "setInMap"
+              }
+            }
+          ],
           "verb": "post"
         },
         "53e7be04-6a0b-4c15-a937-f1c837a8a968": {
@@ -2251,6 +2277,15 @@
           },
           "id": "584aa058-d365-4b82-a901-8c81d4aa4c0b",
           "name": "strategies"
+        },
+        "5e1d7c3a-2b4f-4a6e-9c81-3d2f6b7a9e10": {
+          "cardinality": "map",
+          "dataType": {
+            "shapeId": "eadb03d0-3982-4d4c-8dee-6bb3a12e3ab9",
+            "type": "shape"
+          },
+          "id": "5e1d7c3a-2b4f-4a6e-9c81-3d2f6b7a9e10",
+          "name": "sleeveTestMap"
         },
         "93046f88-590c-40ac-95c4-7dd788c39aec": {
           "cardinality": "map-many",
@@ -12313,6 +12348,88 @@
       },
       "kind": "feature",
       "name": "strategy-header"
+    },
+    {
+      "autoCalls": [
+        {
+          "args": [
+            {
+              "source": "fixed",
+              "target": [
+                "testType"
+              ],
+              "value": "sleeve"
+            },
+            {
+              "binding": {
+                "path": [],
+                "root": {
+                  "id": "c2a9f1e4-7b3d-4e6a-8f05-9d1b2c3e4f52",
+                  "kind": "input"
+                }
+              },
+              "source": "binding",
+              "target": [
+                "id"
+              ]
+            }
+          ],
+          "id": "f6a3b9d1-4c2e-4a7f-9b85-0e1d2c3b4a74",
+          "methodId": "4e859fba-54f0-4bf2-8f6f-1ad56d841090",
+          "reads": [
+            {
+              "path": [],
+              "root": {
+                "id": "c2a9f1e4-7b3d-4e6a-8f05-9d1b2c3e4f52",
+                "kind": "input"
+              }
+            }
+          ],
+          "when": "on-change"
+        }
+      ],
+      "computeds": {
+        "e4f1a7c9-2d5b-4c8e-b3a1-6f0d9e8c7b63": {
+          "args": {
+            "id": {
+              "inputId": "c2a9f1e4-7b3d-4e6a-8f05-9d1b2c3e4f52",
+              "source": "input"
+            },
+            "map": {
+              "path": [
+                "5e1d7c3a-2b4f-4a6e-9c81-3d2f6b7a9e10"
+              ],
+              "source": "path"
+            }
+          },
+          "id": "e4f1a7c9-2d5b-4c8e-b3a1-6f0d9e8c7b63",
+          "name": "result",
+          "oneFunction": "getFromMap",
+          "returns": {
+            "cardinality": "one",
+            "dataType": {
+              "shapeId": "eadb03d0-3982-4d4c-8dee-6bb3a12e3ab9",
+              "type": "shape"
+            },
+            "optional": true
+          }
+        }
+      },
+      "featureId": "76e38aaa-d234-4aa1-b5fa-5b4595e714e2",
+      "id": "b7c4e2a9-5d31-4f8e-a6b2-1c9d0e3f7a21",
+      "inputs": {
+        "c2a9f1e4-7b3d-4e6a-8f05-9d1b2c3e4f52": {
+          "cardinality": "one",
+          "dataType": {
+            "type": "string"
+          },
+          "id": "c2a9f1e4-7b3d-4e6a-8f05-9d1b2c3e4f52",
+          "name": "id",
+          "required": true
+        }
+      },
+      "kind": "feature",
+      "name": "sleeve-test"
     }
   ],
   "sharedShapes": {},
