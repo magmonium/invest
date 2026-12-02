@@ -14,7 +14,7 @@
     },
     "mode": "new"
   },
-  "codegen": "0.10.47",
+  "codegen": "0.10.53",
   "distinct": [],
   "enums": {
     "4bc51fb3-db70-4ead-ac0d-c48ae741522d": {
@@ -131,6 +131,73 @@
           "returnCardinality": "one",
           "returnType": {
             "type": "number"
+          }
+        },
+        "12178169-3db1-407a-82f6-b524f04b478f": {
+          "aiDrafted": true,
+          "body": "if (!sleeve) return '';\n  const key = sleeve.rankField || 'mrktCapRank';\n  return (fields ?? []).find((f) => f.key === key)?.label ?? key;",
+          "cases": [
+            {
+              "args": [
+                "undefined",
+                "[]"
+              ],
+              "expected": "''",
+              "name": "no sleeve"
+            },
+            {
+              "args": [
+                "{\"id\":\"s1\",\"name\":\"S\",\"entryFilters\":{},\"exitFilters\":{},\"rankField\":\"pe\",\"rankDesc\":true,\"maxQuantity\":0,\"idx\":{},\"tested\":false,\"entryConfirmation\":0,\"exitConfirmation\":0,\"entryStreak\":{},\"exitStreak\":{},\"heldSet\":{},\"lastRefresh\":\"\",\"entryChanged\":false}",
+                "[{\"key\":\"pe\",\"label\":\"P/E ratio\",\"type\":\"number\"}]"
+              ],
+              "expected": "'P/E ratio'",
+              "name": "labels a catalog field"
+            },
+            {
+              "args": [
+                "{\"id\":\"s1\",\"name\":\"S\",\"entryFilters\":{},\"exitFilters\":{},\"rankField\":\"pe\",\"rankDesc\":true,\"maxQuantity\":0,\"idx\":{},\"tested\":false,\"entryConfirmation\":0,\"exitConfirmation\":0,\"entryStreak\":{},\"exitStreak\":{},\"heldSet\":{},\"lastRefresh\":\"\",\"entryChanged\":false}",
+                "[]"
+              ],
+              "expected": "'pe'",
+              "name": "unknown field falls back to its key"
+            },
+            {
+              "args": [
+                "{\"id\":\"s1\",\"name\":\"S\",\"entryFilters\":{},\"exitFilters\":{},\"rankField\":\"\",\"rankDesc\":false,\"maxQuantity\":0,\"idx\":{},\"tested\":false,\"entryConfirmation\":0,\"exitConfirmation\":0,\"entryStreak\":{},\"exitStreak\":{},\"heldSet\":{},\"lastRefresh\":\"\",\"entryChanged\":false}",
+                "undefined"
+              ],
+              "expected": "'mrktCapRank'",
+              "name": "default field"
+            }
+          ],
+          "description": "Labels the sleeve rank field from the Company Field Catalog, falling back to its key.",
+          "id": "12178169-3db1-407a-82f6-b524f04b478f",
+          "name": "sleeveRankLabel",
+          "params": [
+            {
+              "acceptsUndefined": true,
+              "cardinality": "one",
+              "dataType": {
+                "shapeId": "a650670b-5cdd-4256-8dd1-7d7b62fb4928",
+                "type": "shape"
+              },
+              "id": "797f6bab-49a5-482b-b7a3-a3e7f1761274",
+              "name": "sleeve"
+            },
+            {
+              "acceptsUndefined": true,
+              "cardinality": "many",
+              "dataType": {
+                "shapeId": "90ff0c21-61f5-4895-810d-b039a97eec6e",
+                "type": "shape"
+              },
+              "id": "c4c0d295-575c-463e-8ac9-559020c80fbd",
+              "name": "fields"
+            }
+          ],
+          "returnCardinality": "one",
+          "returnType": {
+            "type": "string"
           }
         },
         "2834dfc0-4952-4ccf-86b2-747903893eb0": {
@@ -1215,6 +1282,22 @@
           ],
           "verb": "get"
         },
+        "0f16a8ec-9c22-4859-8f10-ea28b7a47c21": {
+          "id": "0f16a8ec-9c22-4859-8f10-ea28b7a47c21",
+          "inputs": [],
+          "name": "loadFinanceCompanyFields",
+          "path": "/finance/v1/company/fields",
+          "response": [
+            {
+              "code": "200",
+              "propertyId": "80834870-2a0d-49fc-950d-238db9cc0f0b",
+              "source": [
+                "fields"
+              ]
+            }
+          ],
+          "verb": "get"
+        },
         "1cca8596-d7a3-4829-8ae6-f94eb0e5fcfb": {
           "id": "1cca8596-d7a3-4829-8ae6-f94eb0e5fcfb",
           "inputs": [
@@ -1485,7 +1568,33 @@
           ],
           "name": "testFinanceSleeve",
           "path": "/finance/v1/test/{testType}",
-          "response": [],
+          "response": [
+            {
+              "code": "200",
+              "propertyId": "5e1d7c3a-2b4f-4a6e-9c81-3d2f6b7a9e10",
+              "source": [],
+              "transform": {
+                "args": [
+                  {
+                    "arg": "id",
+                    "source": "args"
+                  },
+                  {
+                    "path": [],
+                    "source": "response"
+                  },
+                  {
+                    "path": [
+                      "5e1d7c3a-2b4f-4a6e-9c81-3d2f6b7a9e10"
+                    ],
+                    "source": "state"
+                  }
+                ],
+                "functionId": "",
+                "oneFunction": "setInMap"
+              }
+            }
+          ],
           "verb": "post"
         },
         "53e7be04-6a0b-4c15-a937-f1c837a8a968": {
@@ -1733,6 +1842,45 @@
             }
           ],
           "verb": "put"
+        },
+        "912e3e80-7933-48b8-93d4-deff4af5cd5f": {
+          "id": "912e3e80-7933-48b8-93d4-deff4af5cd5f",
+          "inputs": [
+            {
+              "arg": "testType",
+              "source": "args",
+              "target": [
+                "path",
+                "testType"
+              ]
+            },
+            {
+              "arg": "id",
+              "source": "args",
+              "target": [
+                "payload",
+                "id"
+              ]
+            },
+            {
+              "arg": "role",
+              "source": "args",
+              "target": [
+                "payload",
+                "role"
+              ]
+            }
+          ],
+          "name": "testFinanceSleeveRole",
+          "path": "/finance/v1/test/{testType}",
+          "response": [
+            {
+              "code": "200",
+              "propertyId": "e9652e16-7b05-466f-89ae-9c35cf8545c0",
+              "source": []
+            }
+          ],
+          "verb": "post"
         },
         "a1bbce73-1a39-47f3-866c-f29c0b5bfbff": {
           "id": "a1bbce73-1a39-47f3-866c-f29c0b5bfbff",
@@ -1994,6 +2142,51 @@
           ],
           "verb": "get"
         },
+        "d7e2a4b9-1c5f-4e3a-9b07-6f8c2d1e5a93": {
+          "id": "d7e2a4b9-1c5f-4e3a-9b07-6f8c2d1e5a93",
+          "inputs": [
+            {
+              "arg": "id",
+              "source": "args",
+              "target": [
+                "path",
+                "id"
+              ]
+            }
+          ],
+          "name": "executeFinanceSleeve",
+          "path": "/finance/v1/sleeve/{id}/execute",
+          "response": [
+            {
+              "code": "200",
+              "propertyId": "9a3c7e15-4b2d-4f6a-8e19-5c0d7b3a2f64",
+              "source": [],
+              "transform": {
+                "args": [
+                  {
+                    "arg": "id",
+                    "source": "args"
+                  },
+                  {
+                    "path": [
+                      "sleeve"
+                    ],
+                    "source": "response"
+                  },
+                  {
+                    "path": [
+                      "9a3c7e15-4b2d-4f6a-8e19-5c0d7b3a2f64"
+                    ],
+                    "source": "state"
+                  }
+                ],
+                "functionId": "",
+                "oneFunction": "setInMap"
+              }
+            }
+          ],
+          "verb": "post"
+        },
         "dc7aa4d2-ef07-4c6f-9c2f-302702159961": {
           "computes": [
             {
@@ -2252,6 +2445,24 @@
           "id": "584aa058-d365-4b82-a901-8c81d4aa4c0b",
           "name": "strategies"
         },
+        "5e1d7c3a-2b4f-4a6e-9c81-3d2f6b7a9e10": {
+          "cardinality": "map",
+          "dataType": {
+            "shapeId": "eadb03d0-3982-4d4c-8dee-6bb3a12e3ab9",
+            "type": "shape"
+          },
+          "id": "5e1d7c3a-2b4f-4a6e-9c81-3d2f6b7a9e10",
+          "name": "sleeveTestMap"
+        },
+        "80834870-2a0d-49fc-950d-238db9cc0f0b": {
+          "cardinality": "many",
+          "dataType": {
+            "shapeId": "90ff0c21-61f5-4895-810d-b039a97eec6e",
+            "type": "shape"
+          },
+          "id": "80834870-2a0d-49fc-950d-238db9cc0f0b",
+          "name": "companyFields"
+        },
         "93046f88-590c-40ac-95c4-7dd788c39aec": {
           "cardinality": "map-many",
           "dataType": {
@@ -2269,6 +2480,15 @@
           },
           "id": "940e7b79-0369-47ab-b3e1-069230ccea13",
           "name": "companySearchResults"
+        },
+        "9a3c7e15-4b2d-4f6a-8e19-5c0d7b3a2f64": {
+          "cardinality": "map",
+          "dataType": {
+            "shapeId": "a650670b-5cdd-4256-8dd1-7d7b62fb4928",
+            "type": "shape"
+          },
+          "id": "9a3c7e15-4b2d-4f6a-8e19-5c0d7b3a2f64",
+          "name": "sleeveExecuteMap"
         },
         "ac6a3643-1577-4b46-b7df-7977bd77b213": {
           "cardinality": "many",
@@ -2313,6 +2533,15 @@
           },
           "id": "d82b0e16-c1dd-4e26-beb4-dd815fd504fd",
           "name": "strategyToSleeveMap"
+        },
+        "e9652e16-7b05-466f-89ae-9c35cf8545c0": {
+          "cardinality": "one",
+          "dataType": {
+            "shapeId": "eadb03d0-3982-4d4c-8dee-6bb3a12e3ab9",
+            "type": "shape"
+          },
+          "id": "e9652e16-7b05-466f-89ae-9c35cf8545c0",
+          "name": "sleeveRoleTest"
         },
         "eb9b17c1-17cf-4eed-ab43-ae483c9db617": {
           "cardinality": "many",
@@ -3026,6 +3255,44 @@
             }
           ],
           "name": "option-row"
+        },
+        "90ff0c21-61f5-4895-810d-b039a97eec6e": {
+          "id": "90ff0c21-61f5-4895-810d-b039a97eec6e",
+          "keys": [
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "20dcb0c9-8431-4220-926c-a3357cf72f63",
+              "name": "key"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "583c64c5-00bb-413c-8b60-4fce8d096ba9",
+              "name": "label"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "615f07e3-406f-4ec5-aaad-859235b89439",
+              "name": "type"
+            }
+          ],
+          "name": "finance-company-fields-list-response-fields",
+          "origin": {
+            "code": "200",
+            "path": "/finance/v1/company/fields",
+            "pointer": [
+              "fields"
+            ],
+            "verb": "get"
+          }
         },
         "9dfc1a77-73cf-4516-8489-b5ef30392424": {
           "id": "9dfc1a77-73cf-4516-8489-b5ef30392424",
@@ -9179,7 +9446,7 @@
     }
   },
   "npmAllowlist": {},
-  "one": "0.4.165",
+  "one": "0.4.173",
   "screens": [
     {
       "computeds": {
@@ -12313,6 +12580,332 @@
       },
       "kind": "feature",
       "name": "strategy-header"
+    },
+    {
+      "autoCalls": [
+        {
+          "args": [
+            {
+              "binding": {
+                "path": [],
+                "root": {
+                  "id": "c2a9f1e4-7b3d-4e6a-8f05-9d1b2c3e4f52",
+                  "kind": "input"
+                }
+              },
+              "source": "binding",
+              "target": [
+                "id"
+              ]
+            }
+          ],
+          "id": "f6a3b9d1-4c2e-4a7f-9b85-0e1d2c3b4a74",
+          "methodId": "d7e2a4b9-1c5f-4e3a-9b07-6f8c2d1e5a93",
+          "outcome": {
+            "failure": {
+              "screenWrites": [
+                {
+                  "value": {
+                    "kind": "fixed",
+                    "value": "Manual execution failed on the server. Please try again later."
+                  },
+                  "variableId": "3e9b1f6a-7c2d-4a58-b0e4-9d6c1a2f8e37"
+                }
+              ]
+            },
+            "success": {
+              "calls": [
+                {
+                  "args": [
+                    {
+                      "binding": {
+                        "path": [],
+                        "root": {
+                          "id": "c2a9f1e4-7b3d-4e6a-8f05-9d1b2c3e4f52",
+                          "kind": "input"
+                        }
+                      },
+                      "source": "binding",
+                      "target": [
+                        "id"
+                      ]
+                    }
+                  ],
+                  "id": "0b8e5d2c-6a41-4f9e-b7c3-2d1e0f9a8b75",
+                  "methodId": "64b10f99-52af-438f-94d9-8194f91b8b34"
+                }
+              ],
+              "screenWrites": [
+                {
+                  "value": {
+                    "kind": "clear"
+                  },
+                  "variableId": "3e9b1f6a-7c2d-4a58-b0e4-9d6c1a2f8e37"
+                }
+              ]
+            }
+          },
+          "reads": [
+            {
+              "path": [],
+              "root": {
+                "id": "c2a9f1e4-7b3d-4e6a-8f05-9d1b2c3e4f52",
+                "kind": "input"
+              }
+            }
+          ],
+          "when": "on-change"
+        }
+      ],
+      "computeds": {
+        "e4f1a7c9-2d5b-4c8e-b3a1-6f0d9e8c7b63": {
+          "args": {
+            "id": {
+              "inputId": "c2a9f1e4-7b3d-4e6a-8f05-9d1b2c3e4f52",
+              "source": "input"
+            },
+            "map": {
+              "path": [
+                "9a3c7e15-4b2d-4f6a-8e19-5c0d7b3a2f64"
+              ],
+              "source": "path"
+            }
+          },
+          "id": "e4f1a7c9-2d5b-4c8e-b3a1-6f0d9e8c7b63",
+          "name": "execution",
+          "oneFunction": "getFromMap",
+          "returns": {
+            "cardinality": "one",
+            "dataType": {
+              "shapeId": "a650670b-5cdd-4256-8dd1-7d7b62fb4928",
+              "type": "shape"
+            },
+            "optional": true
+          }
+        }
+      },
+      "featureId": "76e38aaa-d234-4aa1-b5fa-5b4595e714e2",
+      "id": "b7c4e2a9-5d31-4f8e-a6b2-1c9d0e3f7a21",
+      "inputs": {
+        "c2a9f1e4-7b3d-4e6a-8f05-9d1b2c3e4f52": {
+          "cardinality": "one",
+          "dataType": {
+            "type": "string"
+          },
+          "id": "c2a9f1e4-7b3d-4e6a-8f05-9d1b2c3e4f52",
+          "name": "id",
+          "required": true
+        }
+      },
+      "kind": "feature",
+      "name": "sleeve-execute",
+      "variables": {
+        "3e9b1f6a-7c2d-4a58-b0e4-9d6c1a2f8e37": {
+          "cardinality": "one",
+          "dataType": "string",
+          "id": "3e9b1f6a-7c2d-4a58-b0e4-9d6c1a2f8e37",
+          "kind": "plain",
+          "name": "executionError"
+        }
+      },
+      "variants": {
+        "5c8d2e7f-1a4b-4c69-9e3d-7b0a6f2c1d58": {
+          "id": "5c8d2e7f-1a4b-4c69-9e3d-7b0a6f2c1d58",
+          "name": "has_error",
+          "rule": {
+            "children": [
+              {
+                "id": "rn7101",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": ""
+                },
+                "operator": "exists",
+                "path": [
+                  "3e9b1f6a-7c2d-4a58-b0e4-9d6c1a2f8e37"
+                ]
+              },
+              {
+                "id": "rn7102",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": ""
+                },
+                "operator": "!=",
+                "path": [
+                  "3e9b1f6a-7c2d-4a58-b0e4-9d6c1a2f8e37"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rn7100",
+            "kind": "group",
+            "negated": false
+          }
+        }
+      }
+    },
+    {
+      "autoCalls": [
+        {
+          "args": [
+            {
+              "source": "fixed",
+              "target": [
+                "testType"
+              ],
+              "value": "sleeve"
+            },
+            {
+              "binding": {
+                "path": [],
+                "root": {
+                  "id": "7a96377d-67b9-4e0c-9bad-c1d0d3602b0f",
+                  "kind": "input"
+                }
+              },
+              "source": "binding",
+              "target": [
+                "id"
+              ]
+            },
+            {
+              "binding": {
+                "path": [],
+                "root": {
+                  "id": "70fbd415-7e40-413a-8b76-8b65cecee050",
+                  "kind": "input"
+                }
+              },
+              "source": "binding",
+              "target": [
+                "role"
+              ]
+            }
+          ],
+          "id": "d16dbd29-d119-466f-bc92-4f083b617563",
+          "methodId": "912e3e80-7933-48b8-93d4-deff4af5cd5f",
+          "reads": [
+            {
+              "path": [],
+              "root": {
+                "id": "7a96377d-67b9-4e0c-9bad-c1d0d3602b0f",
+                "kind": "input"
+              }
+            },
+            {
+              "path": [],
+              "root": {
+                "id": "70fbd415-7e40-413a-8b76-8b65cecee050",
+                "kind": "input"
+              }
+            }
+          ],
+          "when": "on-change"
+        },
+        {
+          "args": [],
+          "id": "139fac11-0228-4a88-a63e-94f4e0bd04ce",
+          "methodId": "0f16a8ec-9c22-4859-8f10-ea28b7a47c21"
+        }
+      ],
+      "computeds": {
+        "b490fb3f-b424-4cd9-91b6-1551e2aeb19d": {
+          "args": {
+            "797f6bab-49a5-482b-b7a3-a3e7f1761274": {
+              "computedId": "c01462fb-e87b-4eaf-9b39-bd701e5d210f",
+              "source": "computed"
+            },
+            "c4c0d295-575c-463e-8ac9-559020c80fbd": {
+              "path": [
+                "80834870-2a0d-49fc-950d-238db9cc0f0b"
+              ],
+              "source": "path"
+            }
+          },
+          "functionId": "12178169-3db1-407a-82f6-b524f04b478f",
+          "id": "b490fb3f-b424-4cd9-91b6-1551e2aeb19d",
+          "name": "rankLabel"
+        },
+        "c01462fb-e87b-4eaf-9b39-bd701e5d210f": {
+          "args": {
+            "id": {
+              "inputId": "7a96377d-67b9-4e0c-9bad-c1d0d3602b0f",
+              "source": "input"
+            },
+            "map": {
+              "path": [
+                "47dfd9ee-e79d-4b3e-8406-5333fc1b0749"
+              ],
+              "source": "path"
+            }
+          },
+          "id": "c01462fb-e87b-4eaf-9b39-bd701e5d210f",
+          "name": "sleeve",
+          "oneFunction": "getFromMap",
+          "returns": {
+            "cardinality": "one",
+            "dataType": {
+              "shapeId": "a650670b-5cdd-4256-8dd1-7d7b62fb4928",
+              "type": "shape"
+            },
+            "optional": true
+          }
+        }
+      },
+      "featureId": "76e38aaa-d234-4aa1-b5fa-5b4595e714e2",
+      "id": "0d387d3e-5146-4227-a3dd-7d524a77ce22",
+      "inputs": {
+        "70fbd415-7e40-413a-8b76-8b65cecee050": {
+          "cardinality": "one",
+          "dataType": {
+            "type": "string"
+          },
+          "id": "70fbd415-7e40-413a-8b76-8b65cecee050",
+          "name": "role",
+          "required": true
+        },
+        "7a96377d-67b9-4e0c-9bad-c1d0d3602b0f": {
+          "cardinality": "one",
+          "dataType": {
+            "type": "string"
+          },
+          "id": "7a96377d-67b9-4e0c-9bad-c1d0d3602b0f",
+          "name": "id",
+          "required": true
+        }
+      },
+      "kind": "feature",
+      "name": "sleeve-role-test",
+      "variants": {
+        "cd4b7d0f-c538-4da7-961d-37bfafe52650": {
+          "id": "cd4b7d0f-c538-4da7-961d-37bfafe52650",
+          "name": "rank_desc",
+          "rule": {
+            "children": [
+              {
+                "id": "rn9101",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": true
+                },
+                "operator": "==",
+                "path": [
+                  "c01462fb-e87b-4eaf-9b39-bd701e5d210f",
+                  "664ad3d9-ab4b-4124-9032-76f566b03165"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rn9100",
+            "kind": "group",
+            "negated": false
+          }
+        }
+      }
     }
   ],
   "sharedShapes": {},
