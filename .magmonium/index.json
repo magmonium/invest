@@ -14,7 +14,7 @@
     },
     "mode": "new"
   },
-  "codegen": "0.10.47",
+  "codegen": "0.10.52",
   "distinct": [],
   "enums": {
     "4bc51fb3-db70-4ead-ac0d-c48ae741522d": {
@@ -2020,6 +2020,51 @@
           ],
           "verb": "get"
         },
+        "d7e2a4b9-1c5f-4e3a-9b07-6f8c2d1e5a93": {
+          "id": "d7e2a4b9-1c5f-4e3a-9b07-6f8c2d1e5a93",
+          "inputs": [
+            {
+              "arg": "id",
+              "source": "args",
+              "target": [
+                "path",
+                "id"
+              ]
+            }
+          ],
+          "name": "executeFinanceSleeve",
+          "path": "/finance/v1/sleeve/{id}/execute",
+          "response": [
+            {
+              "code": "200",
+              "propertyId": "9a3c7e15-4b2d-4f6a-8e19-5c0d7b3a2f64",
+              "source": [],
+              "transform": {
+                "args": [
+                  {
+                    "arg": "id",
+                    "source": "args"
+                  },
+                  {
+                    "path": [
+                      "sleeve"
+                    ],
+                    "source": "response"
+                  },
+                  {
+                    "path": [
+                      "9a3c7e15-4b2d-4f6a-8e19-5c0d7b3a2f64"
+                    ],
+                    "source": "state"
+                  }
+                ],
+                "functionId": "",
+                "oneFunction": "setInMap"
+              }
+            }
+          ],
+          "verb": "post"
+        },
         "dc7aa4d2-ef07-4c6f-9c2f-302702159961": {
           "computes": [
             {
@@ -2304,6 +2349,15 @@
           },
           "id": "940e7b79-0369-47ab-b3e1-069230ccea13",
           "name": "companySearchResults"
+        },
+        "9a3c7e15-4b2d-4f6a-8e19-5c0d7b3a2f64": {
+          "cardinality": "map",
+          "dataType": {
+            "shapeId": "a650670b-5cdd-4256-8dd1-7d7b62fb4928",
+            "type": "shape"
+          },
+          "id": "9a3c7e15-4b2d-4f6a-8e19-5c0d7b3a2f64",
+          "name": "sleeveExecuteMap"
         },
         "ac6a3643-1577-4b46-b7df-7977bd77b213": {
           "cardinality": "many",
@@ -9214,7 +9268,7 @@
     }
   },
   "npmAllowlist": {},
-  "one": "0.4.165",
+  "one": "0.4.172",
   "screens": [
     {
       "computeds": {
@@ -12354,13 +12408,6 @@
         {
           "args": [
             {
-              "source": "fixed",
-              "target": [
-                "testType"
-              ],
-              "value": "sleeve"
-            },
-            {
               "binding": {
                 "path": [],
                 "root": {
@@ -12375,8 +12422,19 @@
             }
           ],
           "id": "f6a3b9d1-4c2e-4a7f-9b85-0e1d2c3b4a74",
-          "methodId": "4e859fba-54f0-4bf2-8f6f-1ad56d841090",
+          "methodId": "d7e2a4b9-1c5f-4e3a-9b07-6f8c2d1e5a93",
           "outcome": {
+            "failure": {
+              "screenWrites": [
+                {
+                  "value": {
+                    "kind": "fixed",
+                    "value": "Manual execution failed on the server. Please try again later."
+                  },
+                  "variableId": "3e9b1f6a-7c2d-4a58-b0e4-9d6c1a2f8e37"
+                }
+              ]
+            },
             "success": {
               "calls": [
                 {
@@ -12397,6 +12455,14 @@
                   ],
                   "id": "0b8e5d2c-6a41-4f9e-b7c3-2d1e0f9a8b75",
                   "methodId": "64b10f99-52af-438f-94d9-8194f91b8b34"
+                }
+              ],
+              "screenWrites": [
+                {
+                  "value": {
+                    "kind": "clear"
+                  },
+                  "variableId": "3e9b1f6a-7c2d-4a58-b0e4-9d6c1a2f8e37"
                 }
               ]
             }
@@ -12422,18 +12488,18 @@
             },
             "map": {
               "path": [
-                "5e1d7c3a-2b4f-4a6e-9c81-3d2f6b7a9e10"
+                "9a3c7e15-4b2d-4f6a-8e19-5c0d7b3a2f64"
               ],
               "source": "path"
             }
           },
           "id": "e4f1a7c9-2d5b-4c8e-b3a1-6f0d9e8c7b63",
-          "name": "result",
+          "name": "execution",
           "oneFunction": "getFromMap",
           "returns": {
             "cardinality": "one",
             "dataType": {
-              "shapeId": "eadb03d0-3982-4d4c-8dee-6bb3a12e3ab9",
+              "shapeId": "a650670b-5cdd-4256-8dd1-7d7b62fb4928",
               "type": "shape"
             },
             "optional": true
@@ -12454,7 +12520,54 @@
         }
       },
       "kind": "feature",
-      "name": "sleeve-test"
+      "name": "sleeve-execute",
+      "variables": {
+        "3e9b1f6a-7c2d-4a58-b0e4-9d6c1a2f8e37": {
+          "cardinality": "one",
+          "dataType": "string",
+          "id": "3e9b1f6a-7c2d-4a58-b0e4-9d6c1a2f8e37",
+          "kind": "plain",
+          "name": "executionError"
+        }
+      },
+      "variants": {
+        "5c8d2e7f-1a4b-4c69-9e3d-7b0a6f2c1d58": {
+          "id": "5c8d2e7f-1a4b-4c69-9e3d-7b0a6f2c1d58",
+          "name": "has_error",
+          "rule": {
+            "children": [
+              {
+                "id": "rn7101",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": ""
+                },
+                "operator": "exists",
+                "path": [
+                  "3e9b1f6a-7c2d-4a58-b0e4-9d6c1a2f8e37"
+                ]
+              },
+              {
+                "id": "rn7102",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": ""
+                },
+                "operator": "!=",
+                "path": [
+                  "3e9b1f6a-7c2d-4a58-b0e4-9d6c1a2f8e37"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rn7100",
+            "kind": "group",
+            "negated": false
+          }
+        }
+      }
     }
   ],
   "sharedShapes": {},

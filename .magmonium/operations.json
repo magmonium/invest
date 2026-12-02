@@ -8409,6 +8409,451 @@
     },
     {
       "domain": "finance",
+      "id": "post /finance/v1/sleeve/{id}/execute",
+      "operationId": "finance_v1_sleeve_execute_create",
+      "params": [
+        {
+          "cardinality": "one",
+          "dataType": {
+            "type": "string"
+          },
+          "doc": {
+            "members": [],
+            "name": "id",
+            "required": true,
+            "type": "string"
+          },
+          "location": "path",
+          "name": "id",
+          "required": true,
+          "shapes": [],
+          "unmapped": []
+        }
+      ],
+      "path": "/finance/v1/sleeve/{id}/execute",
+      "responses": [
+        {
+          "cardinality": "one",
+          "code": "200",
+          "dataType": {
+            "shapeId": "3dc8c51d-eecf-5d03-8b46-f1ff619ae6bd",
+            "type": "shape"
+          },
+          "description": "Success",
+          "doc": {
+            "members": [
+              {
+                "members": [
+                  {
+                    "description": "Sleeve id (24-char Mongo ObjectId).",
+                    "members": [],
+                    "name": "id",
+                    "required": true,
+                    "type": "string"
+                  },
+                  {
+                    "description": "Sleeve name.",
+                    "members": [],
+                    "name": "name",
+                    "required": true,
+                    "type": "string"
+                  },
+                  {
+                    "description": "Map {filterId: op} — one op ('and'|'or'|'andnot'|'ornot') per Filter.",
+                    "members": [
+                      {
+                        "enumValues": [
+                          "and",
+                          "or",
+                          "andnot",
+                          "ornot"
+                        ],
+                        "members": [],
+                        "name": "<key>",
+                        "required": false,
+                        "type": "string"
+                      }
+                    ],
+                    "name": "entryFilters",
+                    "required": false,
+                    "type": "object"
+                  },
+                  {
+                    "description": "Map {filterId: op} — one op ('and'|'or'|'andnot'|'ornot') per Filter.",
+                    "members": [
+                      {
+                        "enumValues": [
+                          "and",
+                          "or",
+                          "andnot",
+                          "ornot"
+                        ],
+                        "members": [],
+                        "name": "<key>",
+                        "required": false,
+                        "type": "string"
+                      }
+                    ],
+                    "name": "exitFilters",
+                    "required": false,
+                    "type": "object"
+                  },
+                  {
+                    "description": "Numeric Company field Instruments are ranked by.",
+                    "members": [],
+                    "name": "rankField",
+                    "required": false,
+                    "type": "string"
+                  },
+                  {
+                    "description": "Rank descending when true.",
+                    "members": [],
+                    "name": "rankDesc",
+                    "required": false,
+                    "type": "boolean"
+                  },
+                  {
+                    "description": "Max selection cap (ADR 0007).",
+                    "members": [],
+                    "name": "maxQuantity",
+                    "required": false,
+                    "type": "integer"
+                  },
+                  {
+                    "description": "Sleeve Index (ADR 0012): day-keyed map {\"YYYY-MM-DD\": value}.",
+                    "members": [
+                      {
+                        "members": [],
+                        "name": "<key>",
+                        "required": false,
+                        "type": "number"
+                      }
+                    ],
+                    "name": "idx",
+                    "required": false,
+                    "type": "object"
+                  },
+                  {
+                    "description": "Tested gate (ADR 0008): only tested Sleeves are evaluated.",
+                    "members": [],
+                    "name": "tested",
+                    "required": false,
+                    "type": "boolean"
+                  },
+                  {
+                    "description": "Entry Confirmation in Refreshes (ADR 0020).",
+                    "members": [],
+                    "name": "entryConfirmation",
+                    "required": false,
+                    "type": "integer"
+                  },
+                  {
+                    "description": "Exit Confirmation in Refreshes (ADR 0020).",
+                    "members": [],
+                    "name": "exitConfirmation",
+                    "required": false,
+                    "type": "integer"
+                  },
+                  {
+                    "description": "Map {symbol: count} of consecutive matching Refreshes (ADR 0020).",
+                    "members": [
+                      {
+                        "members": [],
+                        "name": "<key>",
+                        "required": false,
+                        "type": "integer"
+                      }
+                    ],
+                    "name": "entryStreak",
+                    "required": false,
+                    "type": "object"
+                  },
+                  {
+                    "description": "Map {symbol: count} of consecutive matching Refreshes (ADR 0020).",
+                    "members": [
+                      {
+                        "members": [],
+                        "name": "<key>",
+                        "required": false,
+                        "type": "integer"
+                      }
+                    ],
+                    "name": "exitStreak",
+                    "required": false,
+                    "type": "object"
+                  },
+                  {
+                    "description": "Held Set (ADR 0012): {symbol: {p, d}}.",
+                    "members": [
+                      {
+                        "members": [
+                          {
+                            "description": "Price at last Refresh.",
+                            "members": [],
+                            "name": "p",
+                            "required": false,
+                            "type": "number"
+                          },
+                          {
+                            "description": "Date first added (YYYY-MM-DD).",
+                            "members": [],
+                            "name": "d",
+                            "required": false,
+                            "type": "string"
+                          }
+                        ],
+                        "name": "<key>",
+                        "required": false,
+                        "type": "object"
+                      }
+                    ],
+                    "name": "heldSet",
+                    "required": false,
+                    "type": "object"
+                  },
+                  {
+                    "description": "Last Refresh date (ADR 0012), YYYY-MM-DD.",
+                    "members": [],
+                    "name": "lastRefresh",
+                    "required": false,
+                    "type": "string"
+                  },
+                  {
+                    "description": "Entry role changed since last Refresh.",
+                    "members": [],
+                    "name": "entryChanged",
+                    "required": false,
+                    "type": "boolean"
+                  }
+                ],
+                "name": "sleeve",
+                "required": true,
+                "type": "object"
+              }
+            ],
+            "name": "",
+            "required": true,
+            "type": "object"
+          },
+          "shapes": [
+            {
+              "id": "eac685eb-6098-537d-ab95-38a1b483340b",
+              "keys": [
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "6c44da1f-6798-5359-ad07-26b573beef3f",
+                  "name": "p"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "string"
+                  },
+                  "id": "7844ed03-7b99-52d5-9907-07397fbf0223",
+                  "name": "d"
+                }
+              ],
+              "name": "finance-sleeve-execute-create-response-sleeve-heldset",
+              "origin": {
+                "code": "200",
+                "path": "/finance/v1/sleeve/{id}/execute",
+                "pointer": [
+                  "sleeve",
+                  "heldSet"
+                ],
+                "verb": "post"
+              }
+            },
+            {
+              "id": "aca4c884-c0ce-57be-a1f9-4cb25d981fa4",
+              "keys": [
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "string"
+                  },
+                  "id": "849da5d5-f7b6-52fb-8371-81c710c22375",
+                  "name": "id"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "string"
+                  },
+                  "id": "f482ad0b-1da7-5cc5-b817-4d11b72728ab",
+                  "name": "name"
+                },
+                {
+                  "cardinality": "map",
+                  "dataType": {
+                    "type": "string"
+                  },
+                  "id": "67db4767-2b16-50d1-af30-f79d029c4247",
+                  "name": "entryFilters"
+                },
+                {
+                  "cardinality": "map",
+                  "dataType": {
+                    "type": "string"
+                  },
+                  "id": "e37bd11b-3408-5161-8add-b95d4b5ce77b",
+                  "name": "exitFilters"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "string"
+                  },
+                  "id": "aab084a2-be13-59ac-838a-0f40f5639982",
+                  "name": "rankField"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "boolean"
+                  },
+                  "id": "e2e432e7-67ac-5811-8969-035dae10a147",
+                  "name": "rankDesc"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "6f067b3f-47d6-555d-9b4e-3121d0b4411f",
+                  "name": "maxQuantity"
+                },
+                {
+                  "cardinality": "map",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "712bcf57-76b8-5439-aaaf-3fad6e9d2d77",
+                  "name": "idx"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "boolean"
+                  },
+                  "id": "f7f57a7d-f5e9-5e4f-9181-0b5b7fafad1d",
+                  "name": "tested"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "ae7396c1-e509-54ff-b1d7-9b5be0a14321",
+                  "name": "entryConfirmation"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "d35f1605-3f82-5e8f-bd04-de1b1f9163e5",
+                  "name": "exitConfirmation"
+                },
+                {
+                  "cardinality": "map",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "80beee4e-6c2e-58a4-9ef7-c18831c305ae",
+                  "name": "entryStreak"
+                },
+                {
+                  "cardinality": "map",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "fb46aaba-1a46-5dd4-9506-7d482f7cb29a",
+                  "name": "exitStreak"
+                },
+                {
+                  "cardinality": "map",
+                  "dataType": {
+                    "shapeId": "eac685eb-6098-537d-ab95-38a1b483340b",
+                    "type": "shape"
+                  },
+                  "id": "f00953cd-b8f3-5843-8add-0c77d4aa282d",
+                  "name": "heldSet"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "string"
+                  },
+                  "id": "baa754b3-5035-5e21-8815-165504e25493",
+                  "name": "lastRefresh"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "boolean"
+                  },
+                  "id": "a4b04548-7c65-584a-a8d9-48f6076e2b28",
+                  "name": "entryChanged"
+                }
+              ],
+              "name": "finance-sleeve-execute-create-response-sleeve",
+              "origin": {
+                "code": "200",
+                "path": "/finance/v1/sleeve/{id}/execute",
+                "pointer": [
+                  "sleeve"
+                ],
+                "verb": "post"
+              }
+            },
+            {
+              "id": "3dc8c51d-eecf-5d03-8b46-f1ff619ae6bd",
+              "keys": [
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "shapeId": "aca4c884-c0ce-57be-a1f9-4cb25d981fa4",
+                    "type": "shape"
+                  },
+                  "id": "fce9b31b-8f45-5685-a7a0-b429d6d6b23b",
+                  "name": "sleeve"
+                }
+              ],
+              "name": "finance-sleeve-execute-create-response",
+              "origin": {
+                "code": "200",
+                "path": "/finance/v1/sleeve/{id}/execute",
+                "pointer": [],
+                "verb": "post"
+              }
+            }
+          ],
+          "tier": "anonymous",
+          "unmapped": []
+        },
+        {
+          "cardinality": "one",
+          "code": "409",
+          "description": "Invalid sleeve key",
+          "shapes": [],
+          "tier": "undescribed",
+          "unmapped": []
+        }
+      ],
+      "segments": [
+        "sleeve",
+        "{id}",
+        "execute"
+      ],
+      "summary": "Manually execute a sleeve to compound index and update holdings (re-runs even if already refreshed today, without advancing Streaks twice).",
+      "verb": "post"
+    },
+    {
+      "domain": "finance",
       "id": "post /finance/v1/sleeve/{id}/role",
       "operationId": "finance_v1_sleeve_role_create",
       "params": [
