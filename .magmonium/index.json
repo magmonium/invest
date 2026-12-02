@@ -14,7 +14,7 @@
     },
     "mode": "new"
   },
-  "codegen": "0.10.36",
+  "codegen": "0.10.47",
   "distinct": [],
   "enums": {
     "4bc51fb3-db70-4ead-ac0d-c48ae741522d": {
@@ -65,6 +65,19 @@
           "functionId": "995bfa5b-45c0-404c-9210-4324684295a8",
           "id": "57a3ac3a-bdc3-449e-8c3a-58763be9ae7d",
           "name": "sleeveNav"
+        },
+        "c227c423-5aff-418d-bdfc-81a53cbf534d": {
+          "args": {
+            "b134f93c-1dd0-4a3d-ab28-28daa56bf05b": {
+              "path": [
+                "940e7b79-0369-47ab-b3e1-069230ccea13"
+              ],
+              "source": "path"
+            }
+          },
+          "functionId": "4d193e54-0060-4a26-9b44-746a579e0ee6",
+          "id": "c227c423-5aff-418d-bdfc-81a53cbf534d",
+          "name": "companySearchNav"
         },
         "e1d256fd-903e-42e1-b9de-1abbda052166": {
           "args": {
@@ -333,6 +346,168 @@
           },
           "returnUndefined": true
         },
+        "425d85c9-7121-4258-8ec1-29fd569ba383": {
+          "body": "const fallback = fallbackMap?.[strategyId ?? ''];\nreturn fallback ? `${fallback.name} (${fallback.symbol})` : '';",
+          "cases": [
+            {
+              "args": [
+                "\"st1\"",
+                "{\"st1\":{\"id\":\"c1\",\"symbol\":\"TCS\",\"name\":\"Tata Consultancy\"}}"
+              ],
+              "expected": "\"Tata Consultancy (TCS)\"",
+              "name": "names the fallback"
+            },
+            {
+              "args": [
+                "\"st1\"",
+                "undefined"
+              ],
+              "expected": "\"\"",
+              "name": "no fallback"
+            }
+          ],
+          "description": "Names a strategy's Fallback company as name and symbol, empty when it has none.",
+          "id": "425d85c9-7121-4258-8ec1-29fd569ba383",
+          "name": "fallbackLabel",
+          "params": [
+            {
+              "acceptsUndefined": true,
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "305785e8-e67c-45bd-b53f-90c947a50db5",
+              "name": "strategyId"
+            },
+            {
+              "acceptsUndefined": true,
+              "cardinality": "map",
+              "dataType": {
+                "shapeId": "301ddff8-1116-4816-b4ea-82cff1f9d5b2",
+                "type": "shape"
+              },
+              "id": "af2bb9ba-8ebf-4954-b5e0-0a6a331b27bd",
+              "name": "fallbackMap"
+            }
+          ],
+          "returnCardinality": "one",
+          "returnType": {
+            "type": "string"
+          }
+        },
+        "4d193e54-0060-4a26-9b44-746a579e0ee6": {
+          "aiDrafted": true,
+          "body": "return results.map((company) => ({ value: company.id, label: `${company.name} (${company.symbol})` }));",
+          "cases": [
+            {
+              "args": [
+                "[]"
+              ],
+              "expected": "[]",
+              "name": "empty"
+            }
+          ],
+          "description": "Company search results as dropdown options keyed by Company id.",
+          "id": "4d193e54-0060-4a26-9b44-746a579e0ee6",
+          "name": "companySearchNav",
+          "params": [
+            {
+              "cardinality": "many",
+              "dataType": {
+                "shapeId": "9dfc1a77-73cf-4516-8489-b5ef30392424",
+                "type": "shape"
+              },
+              "id": "b134f93c-1dd0-4a3d-ab28-28daa56bf05b",
+              "name": "results"
+            }
+          ],
+          "returnCardinality": "many",
+          "returnType": {
+            "shapeId": "83a2368b-c8e5-4c4b-ba39-a15f8a950ece",
+            "type": "shape"
+          }
+        },
+        "563e0fbe-1a09-40f5-97e4-d83179072fba": {
+          "body": "const sleeve = sleeveMap?.[key];\nif (sleeve) return sleeve.name;\nconst company = (standaloneMap?.[strategyId ?? ''] ?? []).find((c) => c.id === key);\nreturn company ? `${company.name} (${company.symbol})` : key;",
+          "cases": [
+            {
+              "args": [
+                "\"s1\"",
+                "\"st1\"",
+                "{\"s1\":{\"id\":\"s1\",\"name\":\"Momentum\",\"stockCount\":0,\"entryFilterCount\":0,\"exitFilterCount\":0,\"filterCount\":0,\"maxQuantity\":0,\"rankField\":\"\",\"rankDesc\":false,\"tested\":false,\"lastRefresh\":\"\",\"min\":10,\"max\":20}}",
+                "undefined"
+              ],
+              "expected": "\"Momentum\"",
+              "name": "sleeve by key"
+            },
+            {
+              "args": [
+                "\"c1\"",
+                "\"st1\"",
+                "undefined",
+                "{\"st1\":[{\"id\":\"c1\",\"symbol\":\"TCS\",\"name\":\"Tata Consultancy\",\"min\":5,\"max\":10}]}"
+              ],
+              "expected": "\"Tata Consultancy (TCS)\"",
+              "name": "company with symbol"
+            },
+            {
+              "args": [
+                "\"x\"",
+                "undefined",
+                "undefined",
+                "undefined"
+              ],
+              "expected": "\"x\"",
+              "name": "unknown key falls back"
+            }
+          ],
+          "description": "Names the allocation a key points at: the sleeve's name, or the company's name and symbol.",
+          "id": "563e0fbe-1a09-40f5-97e4-d83179072fba",
+          "name": "allocationLabel",
+          "params": [
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "6e9ef6f4-697a-4247-abd0-b67117deeb3f",
+              "name": "key"
+            },
+            {
+              "acceptsUndefined": true,
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "6dd3a26d-6056-4d77-8d10-7e0c4725f11c",
+              "name": "strategyId"
+            },
+            {
+              "acceptsUndefined": true,
+              "cardinality": "map",
+              "dataType": {
+                "shapeId": "62adab81-04c4-4091-8d46-723b91aecf6c",
+                "type": "shape"
+              },
+              "id": "336d7fe1-f5b9-470d-a570-a8f3914c5199",
+              "name": "sleeveMap"
+            },
+            {
+              "acceptsUndefined": true,
+              "cardinality": "map-many",
+              "dataType": {
+                "shapeId": "256d42ec-d25e-4d06-8cfe-7861ae6e2aa6",
+                "type": "shape"
+              },
+              "id": "4901e865-9f50-4f17-8185-ebeaa3a54555",
+              "name": "standaloneMap"
+            }
+          ],
+          "returnCardinality": "one",
+          "returnType": {
+            "type": "string"
+          }
+        },
         "56c13611-ebc3-4f5a-9ef2-7d64980f237a": {
           "aiDrafted": true,
           "body": "return Object.entries(sleeve?.entryFilters ?? {}).map(([id, op]) => {\n    const filter = filterMap[id];\n    return {\n      id,\n      name: filter?.name ?? id,\n      op,\n      rule: filter ? `${filter.field} ${filter.operator} ${filter.value}` : '',\n      role: 'entry',\n    };\n  });",
@@ -389,6 +564,66 @@
           "returnCardinality": "many",
           "returnType": {
             "shapeId": "b2033820-2085-4657-9eaa-598b2d60249e",
+            "type": "shape"
+          }
+        },
+        "6bb16d4f-9c9f-4be6-b579-0e3fa8b1bd8f": {
+          "body": "const row = strategyMap?.[id];\nreturn row && isPublished !== undefined ? { ...strategyMap, [id]: { ...row, isPublished } } : { ...(strategyMap ?? {}) };",
+          "cases": [
+            {
+              "args": [
+                "{\"st1\":{\"id\":\"st1\",\"name\":\"S\",\"description\":\"\",\"isPublished\":false,\"fallback\":\"\",\"snapshot\":{\"asOf\":\"\",\"value\":0,\"day\":0,\"week\":0,\"month\":0,\"quarter\":0,\"year\":0,\"max\":0,\"cagr\":0,\"marketCap\":{\"small\":{\"quantity\":0,\"share\":0},\"mid\":{\"quantity\":0,\"share\":0},\"large\":{\"quantity\":0,\"share\":0},\"other\":{\"quantity\":0,\"share\":0}},\"sectors\":{},\"instruments\":0},\"chart\":[]}}",
+                "\"st1\"",
+                "true"
+              ],
+              "expected": "{\"st1\":{\"id\":\"st1\",\"name\":\"S\",\"description\":\"\",\"isPublished\":true,\"fallback\":\"\",\"snapshot\":{\"asOf\":\"\",\"value\":0,\"day\":0,\"week\":0,\"month\":0,\"quarter\":0,\"year\":0,\"max\":0,\"cagr\":0,\"marketCap\":{\"small\":{\"quantity\":0,\"share\":0},\"mid\":{\"quantity\":0,\"share\":0},\"large\":{\"quantity\":0,\"share\":0},\"other\":{\"quantity\":0,\"share\":0}},\"sectors\":{},\"instruments\":0},\"chart\":[]}}",
+              "name": "sets the flag"
+            },
+            {
+              "args": [
+                "{}",
+                "\"x\"",
+                "true"
+              ],
+              "expected": "{}",
+              "name": "unknown strategy leaves map"
+            }
+          ],
+          "description": "The strategy map with one strategy's published flag set, the rest untouched.",
+          "id": "6bb16d4f-9c9f-4be6-b579-0e3fa8b1bd8f",
+          "name": "withPublished",
+          "params": [
+            {
+              "acceptsUndefined": true,
+              "cardinality": "map",
+              "dataType": {
+                "shapeId": "c58ce880-40c8-44c3-a98d-f117cf9aa810",
+                "type": "shape"
+              },
+              "id": "030c755d-64c9-4f34-a58f-70458be2229d",
+              "name": "strategyMap"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "4f367265-398c-4708-b5cb-4b4153d9dde2",
+              "name": "id"
+            },
+            {
+              "acceptsUndefined": true,
+              "cardinality": "one",
+              "dataType": {
+                "type": "boolean"
+              },
+              "id": "45953b0d-08c6-426a-a1dc-3c436d413cae",
+              "name": "isPublished"
+            }
+          ],
+          "returnCardinality": "map",
+          "returnType": {
+            "shapeId": "c58ce880-40c8-44c3-a98d-f117cf9aa810",
             "type": "shape"
           }
         },
@@ -523,6 +758,123 @@
             "shapeId": "83a2368b-c8e5-4c4b-ba39-a15f8a950ece",
             "type": "shape"
           }
+        },
+        "d1995fad-7112-44b8-85cd-8dcacaef8c2e": {
+          "body": "return sleeve && !sleeve.tested ? [sleeve] : [];",
+          "cases": [
+            {
+              "args": [
+                "{\"id\":\"s1\",\"name\":\"S\",\"stockCount\":0,\"entryFilterCount\":0,\"exitFilterCount\":0,\"filterCount\":0,\"maxQuantity\":0,\"rankField\":\"\",\"rankDesc\":false,\"tested\":false,\"lastRefresh\":\"\",\"min\":1,\"max\":2}"
+              ],
+              "expected": "[{\"id\":\"s1\",\"name\":\"S\",\"stockCount\":0,\"entryFilterCount\":0,\"exitFilterCount\":0,\"filterCount\":0,\"maxQuantity\":0,\"rankField\":\"\",\"rankDesc\":false,\"tested\":false,\"lastRefresh\":\"\",\"min\":1,\"max\":2}]",
+              "name": "untested sleeve is listed"
+            },
+            {
+              "args": [
+                "{\"id\":\"s1\",\"name\":\"S\",\"stockCount\":0,\"entryFilterCount\":0,\"exitFilterCount\":0,\"filterCount\":0,\"maxQuantity\":0,\"rankField\":\"\",\"rankDesc\":false,\"tested\":true,\"lastRefresh\":\"\",\"min\":1,\"max\":2}"
+              ],
+              "expected": "[]",
+              "name": "tested sleeve is hidden"
+            },
+            {
+              "args": [
+                "undefined"
+              ],
+              "expected": "[]",
+              "name": "no sleeve"
+            }
+          ],
+          "description": "The sleeve as a one-row list while it still needs its Test, empty once tested — what lets a Repeat stand in for a per-row condition.",
+          "id": "d1995fad-7112-44b8-85cd-8dcacaef8c2e",
+          "name": "untestedOnly",
+          "params": [
+            {
+              "acceptsUndefined": true,
+              "cardinality": "one",
+              "dataType": {
+                "shapeId": "62adab81-04c4-4091-8d46-723b91aecf6c",
+                "type": "shape"
+              },
+              "id": "2b3f1cc0-5505-42d6-a8df-3b76d636a98f",
+              "name": "sleeve"
+            }
+          ],
+          "returnCardinality": "many",
+          "returnType": {
+            "shapeId": "62adab81-04c4-4091-8d46-723b91aecf6c",
+            "type": "shape"
+          }
+        },
+        "e68274d1-7248-4898-9e5f-3fd0b62c475f": {
+          "aiDrafted": true,
+          "body": "if (!id || !standalones || !(id in standalones)) return undefined;\nreturn (sleeveIds?.[id]?.length ?? 0) + (standalones[id]?.length ?? 0) > 0;",
+          "cases": [
+            {
+              "args": [
+                "\"s1\"",
+                "{}",
+                "{}"
+              ],
+              "expected": "undefined",
+              "name": "not loaded"
+            },
+            {
+              "args": [
+                "\"s1\"",
+                "{ s1: [] }",
+                "{ s1: [] }"
+              ],
+              "expected": "false",
+              "name": "empty"
+            },
+            {
+              "args": [
+                "\"s1\"",
+                "{ s1: [\"sl1\"] }",
+                "{ s1: [] }"
+              ],
+              "expected": "true",
+              "name": "has sleeve"
+            }
+          ],
+          "description": "Whether the Strategy holds at least one Sleeve or standalone Allocation; undefined until its composition has loaded.",
+          "id": "e68274d1-7248-4898-9e5f-3fd0b62c475f",
+          "name": "isStrategyConfigured",
+          "params": [
+            {
+              "acceptsUndefined": true,
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "b524371e-2858-4862-b1ee-60a7104af552",
+              "name": "id"
+            },
+            {
+              "acceptsUndefined": true,
+              "cardinality": "map-many",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "6f9cd263-5203-4c45-b209-3fc8ed7e7558",
+              "name": "sleeveIds"
+            },
+            {
+              "acceptsUndefined": true,
+              "cardinality": "map-many",
+              "dataType": {
+                "shapeId": "256d42ec-d25e-4d06-8cfe-7861ae6e2aa6",
+                "type": "shape"
+              },
+              "id": "f3ce975f-fea9-4b02-a3f3-f1677b7e3260",
+              "name": "standalones"
+            }
+          ],
+          "returnCardinality": "one",
+          "returnType": {
+            "type": "boolean"
+          },
+          "returnUndefined": true
         },
         "f97155fb-1a7a-47fe-b024-ce5fd0391656": {
           "aiDrafted": true,
@@ -684,6 +1036,55 @@
       },
       "id": "76e38aaa-d234-4aa1-b5fa-5b4595e714e2",
       "methods": {
+        "01f044b9-8029-44e6-a306-a786e6d7100a": {
+          "id": "01f044b9-8029-44e6-a306-a786e6d7100a",
+          "inputs": [
+            {
+              "arg": "id",
+              "source": "args",
+              "target": [
+                "path",
+                "id"
+              ]
+            },
+            {
+              "arg": "type",
+              "source": "args",
+              "target": [
+                "payload",
+                "type"
+              ]
+            },
+            {
+              "arg": "sleeveId",
+              "source": "args",
+              "target": [
+                "payload",
+                "sleeveId"
+              ]
+            },
+            {
+              "arg": "min",
+              "source": "args",
+              "target": [
+                "payload",
+                "min"
+              ]
+            },
+            {
+              "arg": "max",
+              "source": "args",
+              "target": [
+                "payload",
+                "max"
+              ]
+            }
+          ],
+          "name": "postFinanceStrategyIdAllocations",
+          "path": "/finance/v1/strategy/{id}/allocations",
+          "response": [],
+          "verb": "post"
+        },
         "0268d52f-fc03-4d4d-9ad3-151a2252b4db": {
           "id": "0268d52f-fc03-4d4d-9ad3-151a2252b4db",
           "inputs": [
@@ -883,6 +1284,31 @@
           ],
           "verb": "delete"
         },
+        "1cd64aa5-a3fa-48b5-ac9a-4cbe77a32497": {
+          "id": "1cd64aa5-a3fa-48b5-ac9a-4cbe77a32497",
+          "inputs": [
+            {
+              "arg": "q",
+              "source": "args",
+              "target": [
+                "query",
+                "q"
+              ]
+            }
+          ],
+          "name": "findFinanceSleeves",
+          "path": "/finance/v1/sleeve",
+          "response": [
+            {
+              "code": "200",
+              "propertyId": "eb9b17c1-17cf-4eed-ab43-ae483c9db617",
+              "source": [
+                "sleeves"
+              ]
+            }
+          ],
+          "verb": "get"
+        },
         "382c18d0-ba58-4d69-b12e-0e693aed1bfa": {
           "conditions": [
             {
@@ -1037,6 +1463,31 @@
           ],
           "verb": "post"
         },
+        "4e859fba-54f0-4bf2-8f6f-1ad56d841090": {
+          "id": "4e859fba-54f0-4bf2-8f6f-1ad56d841090",
+          "inputs": [
+            {
+              "arg": "testType",
+              "source": "args",
+              "target": [
+                "path",
+                "testType"
+              ]
+            },
+            {
+              "arg": "id",
+              "source": "args",
+              "target": [
+                "payload",
+                "id"
+              ]
+            }
+          ],
+          "name": "testFinanceSleeve",
+          "path": "/finance/v1/test/{testType}",
+          "response": [],
+          "verb": "post"
+        },
         "53e7be04-6a0b-4c15-a937-f1c837a8a968": {
           "id": "53e7be04-6a0b-4c15-a937-f1c837a8a968",
           "inputs": [],
@@ -1072,6 +1523,57 @@
             }
           ],
           "verb": "get"
+        },
+        "5f95817d-46d6-436a-810d-aa05b6376ca4": {
+          "computes": [
+            {
+              "args": {
+                "305785e8-e67c-45bd-b53f-90c947a50db5": {
+                  "arg": "id",
+                  "source": "args"
+                },
+                "af2bb9ba-8ebf-4954-b5e0-0a6a331b27bd": {
+                  "path": [
+                    "fbb0f8c3-f52d-453b-84f5-f4252c06231b"
+                  ],
+                  "source": "store"
+                }
+              },
+              "functionId": "425d85c9-7121-4258-8ec1-29fd569ba383",
+              "id": "149f79c6-e2ab-4e9f-be4b-dc798f730637",
+              "name": "label"
+            }
+          ],
+          "confirm": {
+            "body": "clear-fallback-name-unclaimed-weight-will-be-held-as-cash",
+            "cancelLabel": "false",
+            "confirmLabel": "true",
+            "header": "clear-fallback",
+            "id": "91f4c0f4-378d-4d1f-abe5-0a43303b038c",
+            "kind": "yes-no",
+            "params": {
+              "name": {
+                "name": "label",
+                "source": "compute"
+              }
+            },
+            "tone": "danger"
+          },
+          "id": "5f95817d-46d6-436a-810d-aa05b6376ca4",
+          "inputs": [
+            {
+              "arg": "id",
+              "source": "args",
+              "target": [
+                "path",
+                "id"
+              ]
+            }
+          ],
+          "name": "deleteFinanceStrategyIdFallback",
+          "path": "/finance/v1/strategy/{id}/fallback",
+          "response": [],
+          "verb": "delete"
         },
         "64b10f99-52af-438f-94d9-8194f91b8b34": {
           "id": "64b10f99-52af-438f-94d9-8194f91b8b34",
@@ -1198,6 +1700,113 @@
             }
           ],
           "verb": "get"
+        },
+        "813c5129-764a-4516-9f36-df648ce7ad20": {
+          "id": "813c5129-764a-4516-9f36-df648ce7ad20",
+          "inputs": [
+            {
+              "arg": "on",
+              "source": "args",
+              "target": [
+                "payload",
+                "on"
+              ]
+            },
+            {
+              "arg": "by",
+              "source": "args",
+              "target": [
+                "payload",
+                "by"
+              ]
+            }
+          ],
+          "name": "updateFinanceSearch",
+          "path": "/finance/v1/search",
+          "response": [
+            {
+              "code": "200",
+              "propertyId": "940e7b79-0369-47ab-b3e1-069230ccea13",
+              "source": [
+                "results"
+              ]
+            }
+          ],
+          "verb": "put"
+        },
+        "a1bbce73-1a39-47f3-866c-f29c0b5bfbff": {
+          "id": "a1bbce73-1a39-47f3-866c-f29c0b5bfbff",
+          "inputs": [
+            {
+              "arg": "id",
+              "source": "args",
+              "target": [
+                "path",
+                "id"
+              ]
+            },
+            {
+              "arg": "type",
+              "source": "args",
+              "target": [
+                "payload",
+                "type"
+              ]
+            },
+            {
+              "arg": "companyId",
+              "source": "args",
+              "target": [
+                "payload",
+                "id"
+              ]
+            },
+            {
+              "arg": "min",
+              "source": "args",
+              "target": [
+                "payload",
+                "min"
+              ]
+            },
+            {
+              "arg": "max",
+              "source": "args",
+              "target": [
+                "payload",
+                "max"
+              ]
+            }
+          ],
+          "name": "postFinanceStrategyIdStandalone",
+          "path": "/finance/v1/strategy/{id}/allocations",
+          "response": [],
+          "verb": "post"
+        },
+        "b647d087-4fe0-4176-8adf-fe2cd8485f00": {
+          "id": "b647d087-4fe0-4176-8adf-fe2cd8485f00",
+          "inputs": [
+            {
+              "arg": "name",
+              "source": "args",
+              "target": [
+                "payload",
+                "name"
+              ]
+            },
+            {
+              "arg": "description",
+              "source": "args",
+              "target": [
+                "payload",
+                "description"
+              ]
+            }
+          ],
+          "name": "postFinanceStrategies",
+          "path": "/finance/v1/strategies",
+          "response": [],
+          "verb": "post"
         },
         "baed0426-68b1-431b-83f7-c69c6e4e7db7": {
           "id": "baed0426-68b1-431b-83f7-c69c6e4e7db7",
@@ -1384,6 +1993,218 @@
             }
           ],
           "verb": "get"
+        },
+        "dc7aa4d2-ef07-4c6f-9c2f-302702159961": {
+          "computes": [
+            {
+              "args": {
+                "336d7fe1-f5b9-470d-a570-a8f3914c5199": {
+                  "path": [
+                    "fdb2f7ef-bd68-43c8-a8e9-fdc44d800ba3"
+                  ],
+                  "source": "store"
+                },
+                "4901e865-9f50-4f17-8185-ebeaa3a54555": {
+                  "path": [
+                    "d2269743-b4cf-4a2b-b79a-71511ba565c1"
+                  ],
+                  "source": "store"
+                },
+                "6dd3a26d-6056-4d77-8d10-7e0c4725f11c": {
+                  "arg": "id",
+                  "source": "args"
+                },
+                "6e9ef6f4-697a-4247-abd0-b67117deeb3f": {
+                  "arg": "key",
+                  "source": "args"
+                }
+              },
+              "functionId": "563e0fbe-1a09-40f5-97e4-d83179072fba",
+              "id": "b3cf8a56-d054-4bde-b15e-11812a27ba50",
+              "name": "label"
+            }
+          ],
+          "confirm": {
+            "body": "are-you-sure-you-want-to-remove-name-from-this-strategy",
+            "cancelLabel": "false",
+            "confirmLabel": "true",
+            "header": "remove-allocation",
+            "id": "79416e9e-b630-4013-802d-e43d098aae1e",
+            "kind": "yes-no",
+            "params": {
+              "name": {
+                "name": "label",
+                "source": "compute"
+              }
+            },
+            "tone": "danger"
+          },
+          "id": "dc7aa4d2-ef07-4c6f-9c2f-302702159961",
+          "inputs": [
+            {
+              "arg": "id",
+              "source": "args",
+              "target": [
+                "path",
+                "id"
+              ]
+            },
+            {
+              "arg": "key",
+              "source": "args",
+              "target": [
+                "path",
+                "key"
+              ]
+            }
+          ],
+          "name": "deleteFinanceStrategyIdAllocationsKey",
+          "path": "/finance/v1/strategy/{id}/allocations/{key}",
+          "response": [],
+          "verb": "delete"
+        },
+        "dcd10ced-73c0-4d9b-a0bc-f011cabd522a": {
+          "confirm": {
+            "body": "are-you-sure-you-want-to-publish-this-strategy",
+            "cancelLabel": "false",
+            "confirmLabel": "true",
+            "header": "publish-strategy",
+            "id": "b720513b-69a4-4a99-9fed-0b891a12720d",
+            "kind": "yes-no",
+            "tone": "info"
+          },
+          "id": "dcd10ced-73c0-4d9b-a0bc-f011cabd522a",
+          "inputs": [
+            {
+              "arg": "id",
+              "source": "args",
+              "target": [
+                "path",
+                "id"
+              ]
+            },
+            {
+              "arg": "isPublished",
+              "source": "args",
+              "target": [
+                "payload",
+                "isPublished"
+              ]
+            }
+          ],
+          "name": "publishFinanceStrategyId",
+          "path": "/finance/v1/strategy/{id}",
+          "response": [
+            {
+              "code": "200",
+              "propertyId": "ff1de145-1162-42e4-b8c7-bec696b90d2a",
+              "source": [],
+              "transform": {
+                "args": [
+                  {
+                    "path": [
+                      "ff1de145-1162-42e4-b8c7-bec696b90d2a"
+                    ],
+                    "source": "state"
+                  },
+                  {
+                    "arg": "id",
+                    "source": "args"
+                  },
+                  {
+                    "arg": "isPublished",
+                    "source": "args"
+                  }
+                ],
+                "functionId": "6bb16d4f-9c9f-4be6-b579-0e3fa8b1bd8f"
+              }
+            }
+          ],
+          "verb": "patch"
+        },
+        "df2cf6ac-d9bd-447c-85df-96f7e7814c4b": {
+          "confirm": {
+            "body": "are-you-sure-you-want-to-unpublish-this-strategy",
+            "cancelLabel": "false",
+            "confirmLabel": "true",
+            "header": "unpublish-strategy",
+            "id": "ea668b7b-d42f-4db8-9375-4e870d09dcc1",
+            "kind": "yes-no",
+            "tone": "danger"
+          },
+          "id": "df2cf6ac-d9bd-447c-85df-96f7e7814c4b",
+          "inputs": [
+            {
+              "arg": "id",
+              "source": "args",
+              "target": [
+                "path",
+                "id"
+              ]
+            },
+            {
+              "arg": "isPublished",
+              "source": "args",
+              "target": [
+                "payload",
+                "isPublished"
+              ]
+            }
+          ],
+          "name": "unpublishFinanceStrategyId",
+          "path": "/finance/v1/strategy/{id}",
+          "response": [
+            {
+              "code": "200",
+              "propertyId": "ff1de145-1162-42e4-b8c7-bec696b90d2a",
+              "source": [],
+              "transform": {
+                "args": [
+                  {
+                    "path": [
+                      "ff1de145-1162-42e4-b8c7-bec696b90d2a"
+                    ],
+                    "source": "state"
+                  },
+                  {
+                    "arg": "id",
+                    "source": "args"
+                  },
+                  {
+                    "arg": "isPublished",
+                    "source": "args"
+                  }
+                ],
+                "functionId": "6bb16d4f-9c9f-4be6-b579-0e3fa8b1bd8f"
+              }
+            }
+          ],
+          "verb": "patch"
+        },
+        "f68a2dbe-ac87-4a72-96ee-572c6d055bdd": {
+          "id": "f68a2dbe-ac87-4a72-96ee-572c6d055bdd",
+          "inputs": [
+            {
+              "arg": "id",
+              "source": "args",
+              "target": [
+                "path",
+                "id"
+              ]
+            },
+            {
+              "arg": "companyId",
+              "source": "args",
+              "target": [
+                "payload",
+                "id"
+              ]
+            }
+          ],
+          "name": "putFinanceStrategyIdFallback",
+          "path": "/finance/v1/strategy/{id}/fallback",
+          "response": [],
+          "verb": "put"
         }
       },
       "name": "strategy",
@@ -1440,6 +2261,15 @@
           "id": "93046f88-590c-40ac-95c4-7dd788c39aec",
           "name": "sleeveHeldSetMap"
         },
+        "940e7b79-0369-47ab-b3e1-069230ccea13": {
+          "cardinality": "many",
+          "dataType": {
+            "shapeId": "9dfc1a77-73cf-4516-8489-b5ef30392424",
+            "type": "shape"
+          },
+          "id": "940e7b79-0369-47ab-b3e1-069230ccea13",
+          "name": "companySearchResults"
+        },
         "ac6a3643-1577-4b46-b7df-7977bd77b213": {
           "cardinality": "many",
           "dataType": {
@@ -1483,6 +2313,15 @@
           },
           "id": "d82b0e16-c1dd-4e26-beb4-dd815fd504fd",
           "name": "strategyToSleeveMap"
+        },
+        "eb9b17c1-17cf-4eed-ab43-ae483c9db617": {
+          "cardinality": "many",
+          "dataType": {
+            "shapeId": "a650670b-5cdd-4256-8dd1-7d7b62fb4928",
+            "type": "shape"
+          },
+          "id": "eb9b17c1-17cf-4eed-ab43-ae483c9db617",
+          "name": "sleeveSearchResults"
         },
         "fbb0f8c3-f52d-453b-84f5-f4252c06231b": {
           "cardinality": "map",
@@ -2187,6 +3026,61 @@
             }
           ],
           "name": "option-row"
+        },
+        "9dfc1a77-73cf-4516-8489-b5ef30392424": {
+          "id": "9dfc1a77-73cf-4516-8489-b5ef30392424",
+          "keys": [
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "6e010960-2c44-433a-854e-5e5ddb60bdd3",
+              "name": "id"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "830cc25d-272e-40ae-b103-a97486f0b74f",
+              "name": "name"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "fed993f1-8a28-4529-b767-91bac6a1f07d",
+              "name": "symbol"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "0988f291-8654-4c39-83d5-3b402748d880",
+              "name": "price"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "de433d10-ba0d-497a-ad1b-e86d5edb3dbb",
+              "name": "type"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "shapeId": "468e44a0-1c7f-4b60-9ff3-f46f7e1bc085",
+                "type": "shape"
+              },
+              "id": "df8c8f76-e83e-4e73-b026-0b9bc315ee22",
+              "name": "snapshot"
+            }
+          ],
+          "name": "company-search-result"
         },
         "a650670b-5cdd-4256-8dd1-7d7b62fb4928": {
           "id": "a650670b-5cdd-4256-8dd1-7d7b62fb4928",
@@ -3123,7 +4017,32 @@
           }
         }
       },
-      "variants": {}
+      "variants": {
+        "fc8abcc0-194a-47ea-8df8-1e7af6d1cb3a": {
+          "id": "fc8abcc0-194a-47ea-8df8-1e7af6d1cb3a",
+          "name": "can_manage",
+          "rule": {
+            "children": [
+              {
+                "args": {},
+                "id": "rn1982",
+                "kind": "call",
+                "ruleId": "isAppOwner"
+              },
+              {
+                "args": {},
+                "id": "rn1983",
+                "kind": "call",
+                "ruleId": "isAppCollaborator"
+              }
+            ],
+            "connective": "any",
+            "id": "rn1981",
+            "kind": "group",
+            "negated": false
+          }
+        }
+      }
     },
     "acef9153-606d-4de2-8699-7c87fa589384": {
       "computeds": {
@@ -8159,6 +9078,94 @@
     }
   },
   "functions": {
+    "0374ad00-49d6-4965-b949-ee37fdcf4d22": {
+      "body": "return isPublished ? 'published' : 'not-published';",
+      "cases": [
+        {
+          "args": [
+            "true"
+          ],
+          "expected": "\"published\"",
+          "name": "published"
+        },
+        {
+          "args": [
+            "false"
+          ],
+          "expected": "\"not-published\"",
+          "name": "not published"
+        },
+        {
+          "args": [
+            "undefined"
+          ],
+          "expected": "\"not-published\"",
+          "name": "unknown reads as not published"
+        }
+      ],
+      "description": "The translation key naming whether a strategy is published.",
+      "id": "0374ad00-49d6-4965-b949-ee37fdcf4d22",
+      "name": "publishStatusKey",
+      "params": [
+        {
+          "acceptsUndefined": true,
+          "cardinality": "one",
+          "dataType": {
+            "type": "boolean"
+          },
+          "id": "84cbe083-8e0f-4b03-9bf6-4e88037c701d",
+          "name": "isPublished"
+        }
+      ],
+      "returnCardinality": "one",
+      "returnType": {
+        "type": "string"
+      }
+    },
+    "72efa62d-cfe4-439e-a3a6-5ca004d26a27": {
+      "body": "return tested ? 'tested' : 'not-tested';",
+      "cases": [
+        {
+          "args": [
+            "true"
+          ],
+          "expected": "\"tested\"",
+          "name": "tested"
+        },
+        {
+          "args": [
+            "false"
+          ],
+          "expected": "\"not-tested\"",
+          "name": "not tested"
+        },
+        {
+          "args": [
+            "undefined"
+          ],
+          "expected": "\"not-tested\"",
+          "name": "unknown reads as not tested"
+        }
+      ],
+      "description": "The translation key naming whether a sleeve has passed its Test.",
+      "id": "72efa62d-cfe4-439e-a3a6-5ca004d26a27",
+      "name": "testStatusKey",
+      "params": [
+        {
+          "acceptsUndefined": true,
+          "cardinality": "one",
+          "dataType": {
+            "type": "boolean"
+          },
+          "id": "3e87371f-be03-4a6e-aa4a-49c65b1141b3",
+          "name": "tested"
+        }
+      ],
+      "returnCardinality": "one",
+      "returnType": {
+        "type": "string"
+      }
+    },
     "8c59a183-aac8-4829-afcd-9febf6142749": {
       "body": "return new Date().toISOString();",
       "description": "The current moment as an ISO 8601 timestamp, in UTC.",
@@ -8172,7 +9179,7 @@
     }
   },
   "npmAllowlist": {},
-  "one": "0.4.154",
+  "one": "0.4.165",
   "screens": [
     {
       "computeds": {
@@ -9354,6 +10361,37 @@
       "name": "default-strategy"
     },
     {
+      "autoCalls": [
+        {
+          "args": [
+            {
+              "binding": {
+                "path": [],
+                "root": {
+                  "id": "7c38ade5-ff4c-4825-9932-ed95cc46a25c",
+                  "kind": "input"
+                }
+              },
+              "source": "binding",
+              "target": [
+                "id"
+              ]
+            }
+          ],
+          "id": "ecf4558b-542e-4a63-b9dd-21411717acf3",
+          "methodId": "0268d52f-fc03-4d4d-9ad3-151a2252b4db",
+          "reads": [
+            {
+              "path": [],
+              "root": {
+                "id": "7c38ade5-ff4c-4825-9932-ed95cc46a25c",
+                "kind": "input"
+              }
+            }
+          ],
+          "when": "on-change"
+        }
+      ],
       "computeds": {
         "3cd5c12f-a337-496b-8af3-311851718f2a": {
           "args": {
@@ -9404,6 +10442,29 @@
             },
             "optional": true
           }
+        },
+        "938877a0-98dc-44e4-bebb-05224ff9da7a": {
+          "args": {
+            "6f9cd263-5203-4c45-b209-3fc8ed7e7558": {
+              "path": [
+                "d82b0e16-c1dd-4e26-beb4-dd815fd504fd"
+              ],
+              "source": "path"
+            },
+            "b524371e-2858-4862-b1ee-60a7104af552": {
+              "inputId": "7c38ade5-ff4c-4825-9932-ed95cc46a25c",
+              "source": "input"
+            },
+            "f3ce975f-fea9-4b02-a3f3-f1677b7e3260": {
+              "path": [
+                "d2269743-b4cf-4a2b-b79a-71511ba565c1"
+              ],
+              "source": "path"
+            }
+          },
+          "functionId": "e68274d1-7248-4898-9e5f-3fd0b62c475f",
+          "id": "938877a0-98dc-44e4-bebb-05224ff9da7a",
+          "name": "configured"
         }
       },
       "featureId": "76e38aaa-d234-4aa1-b5fa-5b4595e714e2",
@@ -9422,6 +10483,50 @@
       "kind": "feature",
       "name": "details",
       "variants": {
+        "0660150f-cc41-4f99-b488-06e8e48106a3": {
+          "id": "0660150f-cc41-4f99-b488-06e8e48106a3",
+          "name": "needs_configuration",
+          "rule": {
+            "children": [
+              {
+                "id": "rn2316",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": false
+                },
+                "operator": "==",
+                "path": [
+                  "938877a0-98dc-44e4-bebb-05224ff9da7a"
+                ]
+              },
+              {
+                "children": [
+                  {
+                    "args": {},
+                    "id": "rn2318",
+                    "kind": "call",
+                    "ruleId": "isAppOwner"
+                  },
+                  {
+                    "args": {},
+                    "id": "rn2319",
+                    "kind": "call",
+                    "ruleId": "isAppCollaborator"
+                  }
+                ],
+                "connective": "any",
+                "id": "rn2317",
+                "kind": "group",
+                "negated": false
+              }
+            ],
+            "connective": "all",
+            "id": "rn2315",
+            "kind": "group",
+            "negated": false
+          }
+        },
         "0dde82b1-b93d-4fd8-b3bf-f9d83009fc47": {
           "id": "0dde82b1-b93d-4fd8-b3bf-f9d83009fc47",
           "name": "has_id",
@@ -9443,6 +10548,74 @@
             ],
             "connective": "all",
             "id": "rn2312",
+            "kind": "group",
+            "negated": false
+          }
+        },
+        "63c1153d-3329-4224-bcf8-175c167e7acd": {
+          "id": "63c1153d-3329-4224-bcf8-175c167e7acd",
+          "name": "configured",
+          "rule": {
+            "children": [
+              {
+                "id": "rn2314",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": true
+                },
+                "operator": "==",
+                "path": [
+                  "938877a0-98dc-44e4-bebb-05224ff9da7a"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rn2313",
+            "kind": "group",
+            "negated": false
+          }
+        },
+        "703fcd87-ae9f-4e8c-b91f-8b3edc5fe4e6": {
+          "id": "703fcd87-ae9f-4e8c-b91f-8b3edc5fe4e6",
+          "name": "coming_soon",
+          "rule": {
+            "children": [
+              {
+                "id": "rn2321",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": false
+                },
+                "operator": "==",
+                "path": [
+                  "938877a0-98dc-44e4-bebb-05224ff9da7a"
+                ]
+              },
+              {
+                "children": [
+                  {
+                    "args": {},
+                    "id": "rn2323",
+                    "kind": "call",
+                    "ruleId": "isAppOwner"
+                  },
+                  {
+                    "args": {},
+                    "id": "rn2324",
+                    "kind": "call",
+                    "ruleId": "isAppCollaborator"
+                  }
+                ],
+                "connective": "any",
+                "id": "rn2322",
+                "kind": "group",
+                "negated": true
+              }
+            ],
+            "connective": "all",
+            "id": "rn2320",
             "kind": "group",
             "negated": false
           }
@@ -10405,6 +11578,741 @@
       },
       "kind": "feature",
       "name": "sleeve-filter-add"
+    },
+    {
+      "featureId": "76e38aaa-d234-4aa1-b5fa-5b4595e714e2",
+      "id": "883b670a-c79d-4630-b8e6-d03ef2da9da5",
+      "kind": "feature",
+      "name": "strategy-create"
+    },
+    {
+      "id": "59896e5c-5aac-469d-b346-41f0e812debd",
+      "inputs": {
+        "94b57e87-b4af-496d-b15a-43536c35c087": {
+          "cardinality": "one",
+          "dataType": {
+            "type": "string"
+          },
+          "id": "94b57e87-b4af-496d-b15a-43536c35c087",
+          "name": "id",
+          "required": true
+        }
+      },
+      "kind": "page",
+      "name": "strategy-shell"
+    },
+    {
+      "autoCalls": [
+        {
+          "args": [
+            {
+              "binding": {
+                "path": [],
+                "root": {
+                  "id": "38abe588-e2c8-42d6-8bd8-a40c76efcf0e",
+                  "kind": "input"
+                }
+              },
+              "source": "binding",
+              "target": [
+                "id"
+              ]
+            }
+          ],
+          "id": "a4154468-e0b5-4154-9e8b-ca644da236fb",
+          "methodId": "0268d52f-fc03-4d4d-9ad3-151a2252b4db",
+          "reads": [
+            {
+              "path": [],
+              "root": {
+                "id": "38abe588-e2c8-42d6-8bd8-a40c76efcf0e",
+                "kind": "input"
+              }
+            }
+          ],
+          "when": "on-change"
+        },
+        {
+          "args": [],
+          "id": "0a80a045-573e-491f-a8ff-70a802247d7a",
+          "methodId": "53e7be04-6a0b-4c15-a937-f1c837a8a968"
+        }
+      ],
+      "computeds": {
+        "6b4474b9-c60f-4bd7-82a3-2819aadf0dbd": {
+          "args": {
+            "id": {
+              "inputId": "38abe588-e2c8-42d6-8bd8-a40c76efcf0e",
+              "source": "input"
+            },
+            "map": {
+              "path": [
+                "ff1de145-1162-42e4-b8c7-bec696b90d2a"
+              ],
+              "source": "path"
+            }
+          },
+          "id": "6b4474b9-c60f-4bd7-82a3-2819aadf0dbd",
+          "name": "strategy",
+          "oneFunction": "getFromMap",
+          "returns": {
+            "cardinality": "one",
+            "dataType": {
+              "shapeId": "c58ce880-40c8-44c3-a98d-f117cf9aa810",
+              "type": "shape"
+            },
+            "optional": true
+          }
+        },
+        "8b438013-2d65-4576-9834-8ae971c02767": {
+          "args": {
+            "id": {
+              "inputId": "38abe588-e2c8-42d6-8bd8-a40c76efcf0e",
+              "source": "input"
+            },
+            "map": {
+              "path": [
+                "fbb0f8c3-f52d-453b-84f5-f4252c06231b"
+              ],
+              "source": "path"
+            }
+          },
+          "id": "8b438013-2d65-4576-9834-8ae971c02767",
+          "name": "fallback",
+          "oneFunction": "getFromMap",
+          "returns": {
+            "cardinality": "one",
+            "dataType": {
+              "shapeId": "301ddff8-1116-4816-b4ea-82cff1f9d5b2",
+              "type": "shape"
+            },
+            "optional": true
+          }
+        },
+        "99040d3a-b754-4e98-8866-560445e58962": {
+          "args": {
+            "id": {
+              "inputId": "38abe588-e2c8-42d6-8bd8-a40c76efcf0e",
+              "source": "input"
+            },
+            "idsMap": {
+              "path": [
+                "d82b0e16-c1dd-4e26-beb4-dd815fd504fd"
+              ],
+              "source": "path"
+            },
+            "map": {
+              "path": [
+                "fdb2f7ef-bd68-43c8-a8e9-fdc44d800ba3"
+              ],
+              "source": "path"
+            }
+          },
+          "id": "99040d3a-b754-4e98-8866-560445e58962",
+          "name": "sleeves",
+          "oneFunction": "getManyViaMap",
+          "returns": {
+            "cardinality": "many",
+            "dataType": {
+              "shapeId": "62adab81-04c4-4091-8d46-723b91aecf6c",
+              "type": "shape"
+            }
+          }
+        },
+        "cc8dd38a-3a17-45de-a096-b948dfbff559": {
+          "args": {
+            "id": {
+              "inputId": "38abe588-e2c8-42d6-8bd8-a40c76efcf0e",
+              "source": "input"
+            },
+            "map": {
+              "path": [
+                "d2269743-b4cf-4a2b-b79a-71511ba565c1"
+              ],
+              "source": "path"
+            }
+          },
+          "id": "cc8dd38a-3a17-45de-a096-b948dfbff559",
+          "name": "standalones",
+          "oneFunction": "getFromMap",
+          "returns": {
+            "cardinality": "many",
+            "dataType": {
+              "shapeId": "256d42ec-d25e-4d06-8cfe-7861ae6e2aa6",
+              "type": "shape"
+            },
+            "optional": true
+          }
+        }
+      },
+      "featureId": "76e38aaa-d234-4aa1-b5fa-5b4595e714e2",
+      "id": "cbdf72b1-8dcf-4a4e-914d-b81ca65946ef",
+      "inputs": {
+        "38abe588-e2c8-42d6-8bd8-a40c76efcf0e": {
+          "cardinality": "one",
+          "dataType": {
+            "type": "string"
+          },
+          "id": "38abe588-e2c8-42d6-8bd8-a40c76efcf0e",
+          "name": "id",
+          "required": true
+        }
+      },
+      "kind": "feature",
+      "methods": {
+        "1b059d24-f0d9-481c-bb46-f99a119248bc": {
+          "args": [
+            {
+              "binding": {
+                "path": [],
+                "root": {
+                  "id": "38abe588-e2c8-42d6-8bd8-a40c76efcf0e",
+                  "kind": "input"
+                }
+              },
+              "source": "binding",
+              "target": [
+                "id"
+              ]
+            },
+            {
+              "source": "fixed",
+              "target": [
+                "isPublished"
+              ],
+              "value": false
+            }
+          ],
+          "id": "1b059d24-f0d9-481c-bb46-f99a119248bc",
+          "methodId": "df2cf6ac-d9bd-447c-85df-96f7e7814c4b",
+          "name": "unpublishStrategy"
+        },
+        "6276895e-12b9-4c88-bc71-d0cf85bb2cd9": {
+          "args": [
+            {
+              "binding": {
+                "path": [],
+                "root": {
+                  "id": "38abe588-e2c8-42d6-8bd8-a40c76efcf0e",
+                  "kind": "input"
+                }
+              },
+              "source": "binding",
+              "target": [
+                "id"
+              ]
+            }
+          ],
+          "id": "6276895e-12b9-4c88-bc71-d0cf85bb2cd9",
+          "methodId": "5f95817d-46d6-436a-810d-aa05b6376ca4",
+          "name": "clearFallback",
+          "outcome": {
+            "success": {
+              "calls": [
+                {
+                  "args": [
+                    {
+                      "binding": {
+                        "path": [],
+                        "root": {
+                          "id": "38abe588-e2c8-42d6-8bd8-a40c76efcf0e",
+                          "kind": "input"
+                        }
+                      },
+                      "source": "binding",
+                      "target": [
+                        "id"
+                      ]
+                    }
+                  ],
+                  "id": "d97480ad-015d-423f-b930-49b69baca710",
+                  "methodId": "0268d52f-fc03-4d4d-9ad3-151a2252b4db"
+                }
+              ]
+            }
+          }
+        },
+        "b0cbd7d4-4c79-4c44-ad6d-d942933660e2": {
+          "args": [
+            {
+              "source": "fixed",
+              "target": [
+                "testType"
+              ],
+              "value": "sleeve"
+            },
+            {
+              "event": [
+                "key"
+              ],
+              "source": "event",
+              "target": [
+                "id"
+              ]
+            }
+          ],
+          "id": "b0cbd7d4-4c79-4c44-ad6d-d942933660e2",
+          "methodId": "4e859fba-54f0-4bf2-8f6f-1ad56d841090",
+          "name": "runSleeveTest",
+          "outcome": {
+            "success": {
+              "calls": [
+                {
+                  "args": [
+                    {
+                      "binding": {
+                        "path": [],
+                        "root": {
+                          "id": "38abe588-e2c8-42d6-8bd8-a40c76efcf0e",
+                          "kind": "input"
+                        }
+                      },
+                      "source": "binding",
+                      "target": [
+                        "id"
+                      ]
+                    }
+                  ],
+                  "id": "959aae01-7849-4fc6-83c9-29e2a3717214",
+                  "methodId": "0268d52f-fc03-4d4d-9ad3-151a2252b4db"
+                }
+              ]
+            }
+          },
+          "params": [
+            {
+              "cardinality": "one",
+              "dataType": "string",
+              "id": "70483a83-162f-4307-bc91-e2af530a9065",
+              "name": "key"
+            }
+          ]
+        },
+        "b609702e-762f-42cf-a6d0-be902bbc4292": {
+          "args": [
+            {
+              "binding": {
+                "path": [],
+                "root": {
+                  "id": "38abe588-e2c8-42d6-8bd8-a40c76efcf0e",
+                  "kind": "input"
+                }
+              },
+              "source": "binding",
+              "target": [
+                "id"
+              ]
+            },
+            {
+              "source": "fixed",
+              "target": [
+                "isPublished"
+              ],
+              "value": true
+            }
+          ],
+          "id": "b609702e-762f-42cf-a6d0-be902bbc4292",
+          "methodId": "dcd10ced-73c0-4d9b-a0bc-f011cabd522a",
+          "name": "publishStrategy"
+        },
+        "efdc1eab-2333-4355-8bee-966eeaea79da": {
+          "args": [
+            {
+              "binding": {
+                "path": [],
+                "root": {
+                  "id": "38abe588-e2c8-42d6-8bd8-a40c76efcf0e",
+                  "kind": "input"
+                }
+              },
+              "source": "binding",
+              "target": [
+                "id"
+              ]
+            },
+            {
+              "event": [
+                "key"
+              ],
+              "source": "event",
+              "target": [
+                "key"
+              ]
+            }
+          ],
+          "id": "efdc1eab-2333-4355-8bee-966eeaea79da",
+          "methodId": "dc7aa4d2-ef07-4c6f-9c2f-302702159961",
+          "name": "removeAllocation",
+          "outcome": {
+            "success": {
+              "calls": [
+                {
+                  "args": [
+                    {
+                      "binding": {
+                        "path": [],
+                        "root": {
+                          "id": "38abe588-e2c8-42d6-8bd8-a40c76efcf0e",
+                          "kind": "input"
+                        }
+                      },
+                      "source": "binding",
+                      "target": [
+                        "id"
+                      ]
+                    }
+                  ],
+                  "id": "60b05698-4e92-4cda-94e3-013c85942221",
+                  "methodId": "0268d52f-fc03-4d4d-9ad3-151a2252b4db"
+                }
+              ]
+            }
+          },
+          "params": [
+            {
+              "cardinality": "one",
+              "dataType": "string",
+              "id": "9cdf44e5-c643-45a6-a22a-64f03a9cde9b",
+              "name": "key"
+            }
+          ]
+        }
+      },
+      "name": "configuration",
+      "variants": {
+        "3ee14bca-4902-470d-a1f2-138e3cdadd0d": {
+          "id": "3ee14bca-4902-470d-a1f2-138e3cdadd0d",
+          "name": "is_published",
+          "rule": {
+            "children": [
+              {
+                "id": "rn9301",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": true
+                },
+                "operator": "==",
+                "path": [
+                  "6b4474b9-c60f-4bd7-82a3-2819aadf0dbd",
+                  "014a1799-4ff5-497f-8db4-ebae9e1a0ba0"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rn9300",
+            "kind": "group",
+            "negated": false
+          }
+        },
+        "733938b6-9545-4b11-9938-b826626a3655": {
+          "id": "733938b6-9545-4b11-9938-b826626a3655",
+          "name": "has_fallback",
+          "rule": {
+            "children": [
+              {
+                "id": "rn9201",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": ""
+                },
+                "operator": "exists",
+                "path": [
+                  "8b438013-2d65-4576-9834-8ae971c02767",
+                  "f79597e9-2ba7-4e65-8a12-e1c0439a28b1"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rn9200",
+            "kind": "group",
+            "negated": false
+          }
+        },
+        "a1c3e5f7-0b2d-4e6f-8a1c-3e5f70b2d4e6": {
+          "id": "a1c3e5f7-0b2d-4e6f-8a1c-3e5f70b2d4e6",
+          "name": "has_sleeves",
+          "rule": {
+            "children": [
+              {
+                "id": "rn2501",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": ""
+                },
+                "operator": "exists",
+                "path": [
+                  "99040d3a-b754-4e98-8866-560445e58962",
+                  "7082ba1e-2b26-43f5-a86a-92647428c88e"
+                ],
+                "quantifier": "any"
+              }
+            ],
+            "connective": "all",
+            "id": "rn2500",
+            "kind": "group",
+            "negated": false
+          }
+        },
+        "b2d4f6a8-1c3e-4f70-9b2d-4f6a81c3e5f7": {
+          "id": "b2d4f6a8-1c3e-4f70-9b2d-4f6a81c3e5f7",
+          "name": "has_standalones",
+          "rule": {
+            "children": [
+              {
+                "id": "rn2503",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": ""
+                },
+                "operator": "exists",
+                "path": [
+                  "cc8dd38a-3a17-45de-a096-b948dfbff559",
+                  "59a06279-c1ed-472a-89b9-0435cc8a8963"
+                ],
+                "quantifier": "any"
+              }
+            ],
+            "connective": "all",
+            "id": "rn2502",
+            "kind": "group",
+            "negated": false
+          }
+        },
+        "b3731dde-fe7c-492c-b919-ad2206da1a40": {
+          "id": "b3731dde-fe7c-492c-b919-ad2206da1a40",
+          "name": "can_manage",
+          "rule": {
+            "children": [
+              {
+                "args": {},
+                "id": "rn2326",
+                "kind": "call",
+                "ruleId": "isAppOwner"
+              },
+              {
+                "args": {},
+                "id": "rn2327",
+                "kind": "call",
+                "ruleId": "isAppCollaborator"
+              }
+            ],
+            "connective": "any",
+            "id": "rn2325",
+            "kind": "group",
+            "negated": false
+          }
+        }
+      }
+    },
+    {
+      "featureId": "76e38aaa-d234-4aa1-b5fa-5b4595e714e2",
+      "formModels": {
+        "2074712e-c531-46c4-a4f4-f31bb8d6b2e5": {
+          "formId": "85ce3c29-034a-494e-ab0b-64dab0b79608",
+          "id": "2074712e-c531-46c4-a4f4-f31bb8d6b2e5",
+          "keys": {},
+          "name": "form85ce3c29Model"
+        }
+      },
+      "id": "6a110168-bc99-4805-8adf-54985c913a0d",
+      "inputs": {
+        "ee515dda-e9b0-4fcf-95a0-8a9d42eb03d0": {
+          "cardinality": "one",
+          "dataType": {
+            "type": "string"
+          },
+          "id": "ee515dda-e9b0-4fcf-95a0-8a9d42eb03d0",
+          "name": "strategy",
+          "required": true
+        }
+      },
+      "kind": "feature",
+      "name": "allocation-sleeve-add",
+      "variants": {
+        "d6420b69-e29f-4cf5-a254-d565be4859c2": {
+          "id": "d6420b69-e29f-4cf5-a254-d565be4859c2",
+          "name": "sleeve_picked",
+          "rule": {
+            "children": [
+              {
+                "id": "rn2401",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": ""
+                },
+                "operator": "exists",
+                "path": [
+                  "2074712e-c531-46c4-a4f4-f31bb8d6b2e5",
+                  "2c3d74cd-e76c-43bf-98bf-35985638c330"
+                ]
+              },
+              {
+                "id": "rn2402",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": ""
+                },
+                "operator": "!=",
+                "path": [
+                  "2074712e-c531-46c4-a4f4-f31bb8d6b2e5",
+                  "2c3d74cd-e76c-43bf-98bf-35985638c330"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rn2400",
+            "kind": "group",
+            "negated": false
+          }
+        }
+      }
+    },
+    {
+      "featureId": "76e38aaa-d234-4aa1-b5fa-5b4595e714e2",
+      "formModels": {
+        "3cd6005d-90f5-489b-ba70-14ec09a3ce2c": {
+          "formId": "898fc291-24be-4eb7-bf40-8a63c6a00d7a",
+          "id": "3cd6005d-90f5-489b-ba70-14ec09a3ce2c",
+          "keys": {},
+          "name": "form898fc291Model"
+        }
+      },
+      "id": "4689ead8-f5d8-418f-b8e7-4ec6b0e3a95a",
+      "inputs": {
+        "3f23883d-af90-4605-b71b-e082b5399e38": {
+          "cardinality": "one",
+          "dataType": {
+            "type": "string"
+          },
+          "id": "3f23883d-af90-4605-b71b-e082b5399e38",
+          "name": "strategy",
+          "required": true
+        }
+      },
+      "kind": "feature",
+      "name": "allocation-company-add",
+      "variants": {
+        "e2a21a28-36c0-4091-bc0d-0c0ac18b362e": {
+          "id": "e2a21a28-36c0-4091-bc0d-0c0ac18b362e",
+          "name": "company_picked",
+          "rule": {
+            "children": [
+              {
+                "id": "rn9101",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": ""
+                },
+                "operator": "exists",
+                "path": [
+                  "3cd6005d-90f5-489b-ba70-14ec09a3ce2c",
+                  "8f14fbc5-678d-4939-8265-6caf04bd8cff"
+                ]
+              },
+              {
+                "id": "rn9102",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": ""
+                },
+                "operator": "!=",
+                "path": [
+                  "3cd6005d-90f5-489b-ba70-14ec09a3ce2c",
+                  "8f14fbc5-678d-4939-8265-6caf04bd8cff"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rn9100",
+            "kind": "group",
+            "negated": false
+          }
+        }
+      }
+    },
+    {
+      "featureId": "76e38aaa-d234-4aa1-b5fa-5b4595e714e2",
+      "formModels": {
+        "21313658-a611-42c5-b95c-88319b89a69d": {
+          "formId": "9ac5d2d7-60b9-4d83-af46-45dbe3234b3f",
+          "id": "21313658-a611-42c5-b95c-88319b89a69d",
+          "keys": {},
+          "name": "form9ac5d2d7Model"
+        }
+      },
+      "id": "ff1e2f07-5c75-4cc3-92f0-562ebebb794c",
+      "inputs": {
+        "c4b6d047-b88e-4af6-8e18-3b48f890347c": {
+          "cardinality": "one",
+          "dataType": {
+            "type": "string"
+          },
+          "id": "c4b6d047-b88e-4af6-8e18-3b48f890347c",
+          "name": "strategy",
+          "required": true
+        }
+      },
+      "kind": "feature",
+      "name": "fallback-set"
+    },
+    {
+      "autoCalls": [
+        {
+          "args": [],
+          "id": "fe9bee63-2538-4ae4-bd8f-123ea728ee9b",
+          "methodId": "d49795c9-7041-4b5c-ae15-a2576e549e59"
+        }
+      ],
+      "computeds": {
+        "8eaee526-f3bb-41ef-8b9c-1819059ab7a0": {
+          "args": {
+            "id": {
+              "inputId": "d17e7453-5657-4777-8620-ef7412c74dd5",
+              "source": "input"
+            },
+            "map": {
+              "path": [
+                "ff1de145-1162-42e4-b8c7-bec696b90d2a"
+              ],
+              "source": "path"
+            }
+          },
+          "id": "8eaee526-f3bb-41ef-8b9c-1819059ab7a0",
+          "name": "strategy",
+          "oneFunction": "getFromMap",
+          "returns": {
+            "cardinality": "one",
+            "dataType": {
+              "shapeId": "c58ce880-40c8-44c3-a98d-f117cf9aa810",
+              "type": "shape"
+            },
+            "optional": true
+          }
+        }
+      },
+      "featureId": "76e38aaa-d234-4aa1-b5fa-5b4595e714e2",
+      "id": "4f022191-a996-4e42-bb0b-53235cb84c66",
+      "inputs": {
+        "d17e7453-5657-4777-8620-ef7412c74dd5": {
+          "cardinality": "one",
+          "dataType": {
+            "type": "string"
+          },
+          "id": "d17e7453-5657-4777-8620-ef7412c74dd5",
+          "name": "id",
+          "required": true
+        }
+      },
+      "kind": "feature",
+      "name": "strategy-header"
     }
   ],
   "sharedShapes": {},
