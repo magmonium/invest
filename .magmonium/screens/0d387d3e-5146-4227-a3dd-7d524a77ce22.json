@@ -174,9 +174,7 @@
       "03912fb4-bd4d-4636-9917-5d537b945ef5": {
         "childrens": [
           "5ff78a5f-d245-4026-93cf-9cd23d7e9559",
-          "7c538e2f-daff-4c55-bbf5-b5cdcfa07d53",
-          "b01a5148-ba90-4819-b0c6-2cfbd6029a5e",
-          "5ad84e1c-30cf-4965-abc4-bea90e1087da"
+          "96f2fef4-6775-4045-baf3-3018a475fe01"
         ],
         "configs": {},
         "id": "03912fb4-bd4d-4636-9917-5d537b945ef5",
@@ -230,6 +228,30 @@
         "id": "05dd534b-c872-4c7a-8749-29296ffb29bd",
         "parentId": "44109fac-77f6-44b2-a5f2-0023ea7023bd",
         "type": "stat"
+      },
+      "0bde4e39-a1ae-41c7-8c01-1fa97147a57e": {
+        "childrens": [
+          "488ce357-1c19-4aa4-9867-31e62741c031"
+        ],
+        "configs": {},
+        "id": "0bde4e39-a1ae-41c7-8c01-1fa97147a57e",
+        "parentId": "96f2fef4-6775-4045-baf3-3018a475fe01",
+        "type": "branch_arm",
+        "variants": [
+          {
+            "id": "__busy__",
+            "join": "and"
+          }
+        ]
+      },
+      "12fd15cd-2c22-4471-ad74-dcaba7cecd45": {
+        "childrens": [],
+        "configs": {
+          "label": "loading"
+        },
+        "id": "12fd15cd-2c22-4471-ad74-dcaba7cecd45",
+        "parentId": "488ce357-1c19-4aa4-9867-31e62741c031",
+        "type": "text"
       },
       "1356471d-d39b-4e67-8dc2-da8c4cca59fc": {
         "childrens": [
@@ -299,6 +321,16 @@
         "parentId": "05dd534b-c872-4c7a-8749-29296ffb29bd",
         "type": "stat_value"
       },
+      "339feec0-6a82-472b-9234-264fac68f2d7": {
+        "childrens": [],
+        "configs": {
+          "icon": "loading-bars",
+          "size": 5
+        },
+        "id": "339feec0-6a82-472b-9234-264fac68f2d7",
+        "parentId": "488ce357-1c19-4aa4-9867-31e62741c031",
+        "type": "icon"
+      },
       "3e3763e4-e4d1-40a6-ad14-c4e60aec0e1c": {
         "bindings": {
           "label": {
@@ -358,6 +390,21 @@
         "parentId": "7c538e2f-daff-4c55-bbf5-b5cdcfa07d53",
         "type": "col"
       },
+      "488ce357-1c19-4aa4-9867-31e62741c031": {
+        "childrens": [
+          "339feec0-6a82-472b-9234-264fac68f2d7",
+          "12fd15cd-2c22-4471-ad74-dcaba7cecd45"
+        ],
+        "configs": {
+          "alignItems": "center",
+          "direction": "column",
+          "justify": "center",
+          "minHeight": "500px"
+        },
+        "id": "488ce357-1c19-4aa4-9867-31e62741c031",
+        "parentId": "0bde4e39-a1ae-41c7-8c01-1fa97147a57e",
+        "type": "flex"
+      },
       "552c48d4-86ff-45a8-94c2-64b633dbf548": {
         "childrens": [
           "6cac2fb9-1d8f-4d9f-9e9f-a53e6b4af2c2",
@@ -374,7 +421,7 @@
         ],
         "configs": {},
         "id": "5ad84e1c-30cf-4965-abc4-bea90e1087da",
-        "parentId": "03912fb4-bd4d-4636-9917-5d537b945ef5",
+        "parentId": "fa67e8cf-1c9a-431f-9e36-978fabbabf20",
         "type": "row"
       },
       "5ff78a5f-d245-4026-93cf-9cd23d7e9559": {
@@ -442,7 +489,7 @@
         ],
         "configs": {},
         "id": "7c538e2f-daff-4c55-bbf5-b5cdcfa07d53",
-        "parentId": "03912fb4-bd4d-4636-9917-5d537b945ef5",
+        "parentId": "fa67e8cf-1c9a-431f-9e36-978fabbabf20",
         "type": "row"
       },
       "8299d451-cdd4-4133-a7e4-573917741123": {
@@ -473,6 +520,16 @@
         "parentId": "99c6015f-96a2-41cc-bdd6-8d5aa72ee35e",
         "type": "text"
       },
+      "96f2fef4-6775-4045-baf3-3018a475fe01": {
+        "childrens": [
+          "0bde4e39-a1ae-41c7-8c01-1fa97147a57e",
+          "fa67e8cf-1c9a-431f-9e36-978fabbabf20"
+        ],
+        "configs": {},
+        "id": "96f2fef4-6775-4045-baf3-3018a475fe01",
+        "parentId": "03912fb4-bd4d-4636-9917-5d537b945ef5",
+        "type": "variant_branch"
+      },
       "99c6015f-96a2-41cc-bdd6-8d5aa72ee35e": {
         "childrens": [
           "8e4c1576-409b-4a80-95d0-2de8bf56a742"
@@ -488,7 +545,7 @@
         ],
         "configs": {},
         "id": "b01a5148-ba90-4819-b0c6-2cfbd6029a5e",
-        "parentId": "03912fb4-bd4d-4636-9917-5d537b945ef5",
+        "parentId": "fa67e8cf-1c9a-431f-9e36-978fabbabf20",
         "type": "row"
       },
       "b01bd7f1-835b-4d8e-9704-ebc28e717e51": {
@@ -646,6 +703,18 @@
         "id": "f6650dff-1f88-478a-aa43-c8c0e95f95ff",
         "parentId": "5ad84e1c-30cf-4965-abc4-bea90e1087da",
         "type": "col"
+      },
+      "fa67e8cf-1c9a-431f-9e36-978fabbabf20": {
+        "armKind": "default",
+        "childrens": [
+          "7c538e2f-daff-4c55-bbf5-b5cdcfa07d53",
+          "b01a5148-ba90-4819-b0c6-2cfbd6029a5e",
+          "5ad84e1c-30cf-4965-abc4-bea90e1087da"
+        ],
+        "configs": {},
+        "id": "fa67e8cf-1c9a-431f-9e36-978fabbabf20",
+        "parentId": "96f2fef4-6775-4045-baf3-3018a475fe01",
+        "type": "branch_arm"
       }
     },
     "labelSamples": {},
