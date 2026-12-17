@@ -10,6 +10,12 @@
     <link rel="icon" href="assets/logo/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="assets/logo/180x180.png" />
     <meta name="theme-color" content="#3949ab" />
+    <link rel="manifest" href="manifest.json" />
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+      }
+    </script>
   </head>
   <body>
     <div id="m-splash">
