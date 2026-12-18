@@ -4731,6 +4731,60 @@
           },
           "tier": "feature"
         },
+        "695872cb-fb13-4249-b306-3ddc4c3c0353": {
+          "aiDrafted": true,
+          "body": "const price = company?.price;\nconst future = company?.forecast;\nif (!price || future === undefined || future === null) {\n  return undefined;\n}\nreturn (future / price - 1) * 100;",
+          "cases": [
+            {
+              "args": [
+                "{\"symbol\":\"\",\"name\":\"\",\"ticker\":\"\",\"isin\":\"\",\"sector\":\"\",\"industry\":\"\",\"subindustry\":\"\",\"type\":\"\",\"exchange\":\"\",\"marketCapLabel\":\"\",\"etfLiqLabel\":\"\",\"price\":100,\"marketCap\":0,\"mrktCapRank\":0,\"momRank\":0,\"faceValue\":0,\"dailyChange\":0,\"weekChange\":0,\"monthChange\":0,\"yearlyChange\":0,\"maxChange\":0,\"forecast\":125,\"forecastProfit\":0,\"sma10d\":0,\"sma50d\":0,\"sma100d\":0,\"sma200d\":0,\"sma10dPct\":0,\"sma50dPct\":0,\"sma100dPct\":0,\"sma200dPct\":0,\"ema10d\":0,\"ema50d\":0,\"ema100d\":0,\"ema200d\":0,\"ema10dPct\":0,\"ema50dPct\":0,\"ema100dPct\":0,\"ema200dPct\":0,\"avgScore\":0,\"momScore\":0,\"valScore\":0,\"qualScore\":0,\"volScore\":0,\"durScore\":0,\"drawScore\":0,\"ttmPe\":0,\"pb\":0,\"indpe\":0,\"indpb\":0,\"divYield\":0,\"eps\":0,\"52wHigh\":0,\"52wLow\":0,\"risk\":0,\"maxDrawdown\":0,\"currentDrawdown\":0,\"daysSincePeak\":0,\"riseFromValley\":0,\"max\":0,\"min\":0,\"updated\":\"\",\"scoredOn\":\"\",\"id\":\"\",\"link\":\"\",\"description\":\"\",\"weekly\":[],\"financialSummary\":[]}"
+              ],
+              "expected": "25",
+              "name": "forecast above price"
+            },
+            {
+              "args": [
+                "{\"symbol\":\"\",\"name\":\"\",\"ticker\":\"\",\"isin\":\"\",\"sector\":\"\",\"industry\":\"\",\"subindustry\":\"\",\"type\":\"\",\"exchange\":\"\",\"marketCapLabel\":\"\",\"etfLiqLabel\":\"\",\"price\":200,\"marketCap\":0,\"mrktCapRank\":0,\"momRank\":0,\"faceValue\":0,\"dailyChange\":0,\"weekChange\":0,\"monthChange\":0,\"yearlyChange\":0,\"maxChange\":0,\"forecast\":150,\"forecastProfit\":0,\"sma10d\":0,\"sma50d\":0,\"sma100d\":0,\"sma200d\":0,\"sma10dPct\":0,\"sma50dPct\":0,\"sma100dPct\":0,\"sma200dPct\":0,\"ema10d\":0,\"ema50d\":0,\"ema100d\":0,\"ema200d\":0,\"ema10dPct\":0,\"ema50dPct\":0,\"ema100dPct\":0,\"ema200dPct\":0,\"avgScore\":0,\"momScore\":0,\"valScore\":0,\"qualScore\":0,\"volScore\":0,\"durScore\":0,\"drawScore\":0,\"ttmPe\":0,\"pb\":0,\"indpe\":0,\"indpb\":0,\"divYield\":0,\"eps\":0,\"52wHigh\":0,\"52wLow\":0,\"risk\":0,\"maxDrawdown\":0,\"currentDrawdown\":0,\"daysSincePeak\":0,\"riseFromValley\":0,\"max\":0,\"min\":0,\"updated\":\"\",\"scoredOn\":\"\",\"id\":\"\",\"link\":\"\",\"description\":\"\",\"weekly\":[],\"financialSummary\":[]}"
+              ],
+              "expected": "-25",
+              "name": "forecast below price"
+            },
+            {
+              "args": [
+                "undefined"
+              ],
+              "expected": "undefined",
+              "name": "no company"
+            },
+            {
+              "args": [
+                "{\"symbol\":\"\",\"name\":\"\",\"ticker\":\"\",\"isin\":\"\",\"sector\":\"\",\"industry\":\"\",\"subindustry\":\"\",\"type\":\"\",\"exchange\":\"\",\"marketCapLabel\":\"\",\"etfLiqLabel\":\"\",\"price\":0,\"marketCap\":0,\"mrktCapRank\":0,\"momRank\":0,\"faceValue\":0,\"dailyChange\":0,\"weekChange\":0,\"monthChange\":0,\"yearlyChange\":0,\"maxChange\":0,\"forecast\":10,\"forecastProfit\":0,\"sma10d\":0,\"sma50d\":0,\"sma100d\":0,\"sma200d\":0,\"sma10dPct\":0,\"sma50dPct\":0,\"sma100dPct\":0,\"sma200dPct\":0,\"ema10d\":0,\"ema50d\":0,\"ema100d\":0,\"ema200d\":0,\"ema10dPct\":0,\"ema50dPct\":0,\"ema100dPct\":0,\"ema200dPct\":0,\"avgScore\":0,\"momScore\":0,\"valScore\":0,\"qualScore\":0,\"volScore\":0,\"durScore\":0,\"drawScore\":0,\"ttmPe\":0,\"pb\":0,\"indpe\":0,\"indpb\":0,\"divYield\":0,\"eps\":0,\"52wHigh\":0,\"52wLow\":0,\"risk\":0,\"maxDrawdown\":0,\"currentDrawdown\":0,\"daysSincePeak\":0,\"riseFromValley\":0,\"max\":0,\"min\":0,\"updated\":\"\",\"scoredOn\":\"\",\"id\":\"\",\"link\":\"\",\"description\":\"\",\"weekly\":[],\"financialSummary\":[]}"
+              ],
+              "expected": "undefined",
+              "name": "zero price"
+            }
+          ],
+          "description": "Upside to the forecast price in percent: (future price / price - 1) x 100, or undefined while either is missing.",
+          "id": "695872cb-fb13-4249-b306-3ddc4c3c0353",
+          "name": "upside",
+          "params": [
+            {
+              "acceptsUndefined": true,
+              "cardinality": "one",
+              "dataType": {
+                "shapeId": "1413d88a-833d-457c-a2be-556739f6cdc4",
+                "type": "shape"
+              },
+              "id": "b478cc49-623e-4f8c-9ce0-dd93e8acafaa",
+              "name": "company"
+            }
+          ],
+          "returnCardinality": "one",
+          "returnType": {
+            "type": "number"
+          },
+          "returnUndefined": true
+        },
         "77c04cae-347b-40cc-b4d7-3989b8929124": {
           "aiDrafted": true,
           "body": "if (!industries || industries.length === 0) return [];\n\n  const sectorKeys: Record<string, string> = Object.fromEntries(\n    (sectors ?? []).map((sector) => [sector.name, sector.key])\n  );\n  const periods = ['b', 'm', 't', 's', 'n', 'y'] as const;\n  const range: Record<string, { min: number; max: number }> = {};\n  for (const period of periods) {\n    const values = industries\n      .map((industry) => industry.profit?.[period])\n      .filter((value): value is number => typeof value === 'number' && Number.isFinite(value));\n    range[period] = values.length\n      ? { min: Math.min(...values), max: Math.max(...values) }\n      : { min: 0, max: 0 };\n  }\n\n  return industries.map((industry) => {\n    const profit = { ...industry.profit };\n    for (const period of periods) {\n      const value = industry.profit?.[period];\n      const { min, max } = range[period];\n      profit[period] =\n        typeof value !== 'number' || !Number.isFinite(value)\n          ? NaN\n          : max === min\n            ? 0\n            : ((value - min) / (max - min)) * 100;\n    }\n    return { ...industry, profit, sectorKey: (industry.sector && sectorKeys[industry.sector]) || '' };\n  });",
@@ -5179,6 +5233,59 @@
             "type": "shape"
           },
           "tier": "feature"
+        },
+        "e0ef6c5f-595d-4dd3-891b-afa4d0f379db": {
+          "aiDrafted": true,
+          "body": "const line = (company?.description ?? '').split(/\\r?\\n/)[0].trim();\nif (line.length <= 90) {\n  return line;\n}\nreturn line.slice(0, 89).trimEnd() + '…';",
+          "cases": [
+            {
+              "args": [
+                "{\"symbol\":\"\",\"name\":\"\",\"ticker\":\"\",\"isin\":\"\",\"sector\":\"\",\"industry\":\"\",\"subindustry\":\"\",\"type\":\"\",\"exchange\":\"\",\"marketCapLabel\":\"\",\"etfLiqLabel\":\"\",\"price\":0,\"marketCap\":0,\"mrktCapRank\":0,\"momRank\":0,\"faceValue\":0,\"dailyChange\":0,\"weekChange\":0,\"monthChange\":0,\"yearlyChange\":0,\"maxChange\":0,\"forecast\":0,\"forecastProfit\":0,\"sma10d\":0,\"sma50d\":0,\"sma100d\":0,\"sma200d\":0,\"sma10dPct\":0,\"sma50dPct\":0,\"sma100dPct\":0,\"sma200dPct\":0,\"ema10d\":0,\"ema50d\":0,\"ema100d\":0,\"ema200d\":0,\"ema10dPct\":0,\"ema50dPct\":0,\"ema100dPct\":0,\"ema200dPct\":0,\"avgScore\":0,\"momScore\":0,\"valScore\":0,\"qualScore\":0,\"volScore\":0,\"durScore\":0,\"drawScore\":0,\"ttmPe\":0,\"pb\":0,\"indpe\":0,\"indpb\":0,\"divYield\":0,\"eps\":0,\"52wHigh\":0,\"52wLow\":0,\"risk\":0,\"maxDrawdown\":0,\"currentDrawdown\":0,\"daysSincePeak\":0,\"riseFromValley\":0,\"max\":0,\"min\":0,\"updated\":\"\",\"scoredOn\":\"\",\"id\":\"\",\"link\":\"\",\"description\":\"Makes cars.\",\"weekly\":[],\"financialSummary\":[]}"
+              ],
+              "expected": "'Makes cars.'",
+              "name": "short text kept"
+            },
+            {
+              "args": [
+                "{\"symbol\":\"\",\"name\":\"\",\"ticker\":\"\",\"isin\":\"\",\"sector\":\"\",\"industry\":\"\",\"subindustry\":\"\",\"type\":\"\",\"exchange\":\"\",\"marketCapLabel\":\"\",\"etfLiqLabel\":\"\",\"price\":0,\"marketCap\":0,\"mrktCapRank\":0,\"momRank\":0,\"faceValue\":0,\"dailyChange\":0,\"weekChange\":0,\"monthChange\":0,\"yearlyChange\":0,\"maxChange\":0,\"forecast\":0,\"forecastProfit\":0,\"sma10d\":0,\"sma50d\":0,\"sma100d\":0,\"sma200d\":0,\"sma10dPct\":0,\"sma50dPct\":0,\"sma100dPct\":0,\"sma200dPct\":0,\"ema10d\":0,\"ema50d\":0,\"ema100d\":0,\"ema200d\":0,\"ema10dPct\":0,\"ema50dPct\":0,\"ema100dPct\":0,\"ema200dPct\":0,\"avgScore\":0,\"momScore\":0,\"valScore\":0,\"qualScore\":0,\"volScore\":0,\"durScore\":0,\"drawScore\":0,\"ttmPe\":0,\"pb\":0,\"indpe\":0,\"indpb\":0,\"divYield\":0,\"eps\":0,\"52wHigh\":0,\"52wLow\":0,\"risk\":0,\"maxDrawdown\":0,\"currentDrawdown\":0,\"daysSincePeak\":0,\"riseFromValley\":0,\"max\":0,\"min\":0,\"updated\":\"\",\"scoredOn\":\"\",\"id\":\"\",\"link\":\"\",\"description\":\"Line one\\nLine two\",\"weekly\":[],\"financialSummary\":[]}"
+              ],
+              "expected": "'Line one'",
+              "name": "first line only"
+            },
+            {
+              "args": [
+                "{\"symbol\":\"\",\"name\":\"\",\"ticker\":\"\",\"isin\":\"\",\"sector\":\"\",\"industry\":\"\",\"subindustry\":\"\",\"type\":\"\",\"exchange\":\"\",\"marketCapLabel\":\"\",\"etfLiqLabel\":\"\",\"price\":0,\"marketCap\":0,\"mrktCapRank\":0,\"momRank\":0,\"faceValue\":0,\"dailyChange\":0,\"weekChange\":0,\"monthChange\":0,\"yearlyChange\":0,\"maxChange\":0,\"forecast\":0,\"forecastProfit\":0,\"sma10d\":0,\"sma50d\":0,\"sma100d\":0,\"sma200d\":0,\"sma10dPct\":0,\"sma50dPct\":0,\"sma100dPct\":0,\"sma200dPct\":0,\"ema10d\":0,\"ema50d\":0,\"ema100d\":0,\"ema200d\":0,\"ema10dPct\":0,\"ema50dPct\":0,\"ema100dPct\":0,\"ema200dPct\":0,\"avgScore\":0,\"momScore\":0,\"valScore\":0,\"qualScore\":0,\"volScore\":0,\"durScore\":0,\"drawScore\":0,\"ttmPe\":0,\"pb\":0,\"indpe\":0,\"indpb\":0,\"divYield\":0,\"eps\":0,\"52wHigh\":0,\"52wLow\":0,\"risk\":0,\"maxDrawdown\":0,\"currentDrawdown\":0,\"daysSincePeak\":0,\"riseFromValley\":0,\"max\":0,\"min\":0,\"updated\":\"\",\"scoredOn\":\"\",\"id\":\"\",\"link\":\"\",\"description\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"weekly\":[],\"financialSummary\":[]}"
+              ],
+              "expected": "'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…'",
+              "name": "long text clipped"
+            },
+            {
+              "args": [
+                "undefined"
+              ],
+              "expected": "''",
+              "name": "no company"
+            }
+          ],
+          "description": "The company's description as one line: its first line, cut at 90 characters with an ellipsis.",
+          "id": "e0ef6c5f-595d-4dd3-891b-afa4d0f379db",
+          "name": "clipDescription",
+          "params": [
+            {
+              "acceptsUndefined": true,
+              "cardinality": "one",
+              "dataType": {
+                "shapeId": "1413d88a-833d-457c-a2be-556739f6cdc4",
+                "type": "shape"
+              },
+              "id": "221593b3-3b99-42c1-a6c0-49b7f9016589",
+              "name": "company"
+            }
+          ],
+          "returnCardinality": "one",
+          "returnType": {
+            "type": "string"
+          }
         },
         "e5404012-f6a1-4354-bc39-52ee53b1b9ca": {
           "aiDrafted": true,
@@ -10060,6 +10167,17 @@
         }
       ],
       "computeds": {
+        "9edd1823-4b4f-4fc9-ba42-b0d19aab2ee8": {
+          "args": {
+            "221593b3-3b99-42c1-a6c0-49b7f9016589": {
+              "computedId": "ec004f90-b04d-43c8-a653-4ad0c63a4ebc",
+              "source": "computed"
+            }
+          },
+          "functionId": "e0ef6c5f-595d-4dd3-891b-afa4d0f379db",
+          "id": "9edd1823-4b4f-4fc9-ba42-b0d19aab2ee8",
+          "name": "description"
+        },
         "ec004f90-b04d-43c8-a653-4ad0c63a4ebc": {
           "args": {
             "id": {
@@ -10133,6 +10251,136 @@
             ],
             "connective": "all",
             "id": "rn1980",
+            "kind": "group",
+            "negated": false
+          }
+        },
+        "f7e44d87-34ff-4b02-9a02-0cbbbcb48943": {
+          "id": "f7e44d87-34ff-4b02-9a02-0cbbbcb48943",
+          "name": "has_data",
+          "rule": {
+            "children": [
+              {
+                "id": "rn1797574087683",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": ""
+                },
+                "operator": "exists",
+                "path": [
+                  "ec004f90-b04d-43c8-a653-4ad0c63a4ebc"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rn1797574087684",
+            "kind": "group",
+            "negated": false
+          }
+        }
+      }
+    },
+    {
+      "computeds": {
+        "2be2b4fd-8389-4d8b-aa82-c59456c74635": {
+          "args": {
+            "id": {
+              "inputId": "25aa7502-eeaa-48ce-a7cc-d6d6f7beeed2",
+              "source": "input"
+            },
+            "map": {
+              "path": [
+                "c02ba90d-e41b-4175-8986-1dba3f3af5e4"
+              ],
+              "source": "path"
+            }
+          },
+          "id": "2be2b4fd-8389-4d8b-aa82-c59456c74635",
+          "name": "company",
+          "oneFunction": "getFromMap",
+          "returns": {
+            "cardinality": "one",
+            "dataType": {
+              "shapeId": "1413d88a-833d-457c-a2be-556739f6cdc4",
+              "type": "shape"
+            },
+            "optional": true
+          }
+        },
+        "3ae50747-3c39-4aa5-bbb1-744e4dd554aa": {
+          "args": {
+            "b478cc49-623e-4f8c-9ce0-dd93e8acafaa": {
+              "computedId": "2be2b4fd-8389-4d8b-aa82-c59456c74635",
+              "source": "computed"
+            }
+          },
+          "functionId": "695872cb-fb13-4249-b306-3ddc4c3c0353",
+          "id": "3ae50747-3c39-4aa5-bbb1-744e4dd554aa",
+          "name": "upside"
+        }
+      },
+      "featureId": "acef9153-606d-4de2-8699-7c87fa589384",
+      "id": "b99ea462-1b59-4fc5-b077-e2a49dc163a0",
+      "inputs": {
+        "25aa7502-eeaa-48ce-a7cc-d6d6f7beeed2": {
+          "cardinality": "one",
+          "dataType": {
+            "type": "string"
+          },
+          "id": "25aa7502-eeaa-48ce-a7cc-d6d6f7beeed2",
+          "name": "id",
+          "required": true
+        }
+      },
+      "kind": "feature",
+      "name": "company-stats",
+      "variants": {
+        "ba392c15-6945-4e4e-b7e5-998eb8685da4": {
+          "id": "ba392c15-6945-4e4e-b7e5-998eb8685da4",
+          "name": "has_data",
+          "rule": {
+            "children": [
+              {
+                "id": "rn3003",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": ""
+                },
+                "operator": "exists",
+                "path": [
+                  "2be2b4fd-8389-4d8b-aa82-c59456c74635"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rn3004",
+            "kind": "group",
+            "negated": false
+          }
+        },
+        "fa3e67fb-5f40-4abb-8179-c86ae2da5001": {
+          "id": "fa3e67fb-5f40-4abb-8179-c86ae2da5001",
+          "name": "industry_is_not_etf",
+          "rule": {
+            "children": [
+              {
+                "id": "rn3001",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": "ETF"
+                },
+                "operator": "!=",
+                "path": [
+                  "2be2b4fd-8389-4d8b-aa82-c59456c74635",
+                  "3cc120af-135d-4d87-8784-3be4932bef56"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rn3002",
             "kind": "group",
             "negated": false
           }
