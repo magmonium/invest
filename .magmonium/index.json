@@ -10167,6 +10167,17 @@
         }
       ],
       "computeds": {
+        "9edd1823-4b4f-4fc9-ba42-b0d19aab2ee8": {
+          "args": {
+            "221593b3-3b99-42c1-a6c0-49b7f9016589": {
+              "computedId": "ec004f90-b04d-43c8-a653-4ad0c63a4ebc",
+              "source": "computed"
+            }
+          },
+          "functionId": "e0ef6c5f-595d-4dd3-891b-afa4d0f379db",
+          "id": "9edd1823-4b4f-4fc9-ba42-b0d19aab2ee8",
+          "name": "description"
+        },
         "ec004f90-b04d-43c8-a653-4ad0c63a4ebc": {
           "args": {
             "id": {
@@ -10240,6 +10251,30 @@
             ],
             "connective": "all",
             "id": "rn1980",
+            "kind": "group",
+            "negated": false
+          }
+        },
+        "f7e44d87-34ff-4b02-9a02-0cbbbcb48943": {
+          "id": "f7e44d87-34ff-4b02-9a02-0cbbbcb48943",
+          "name": "has_data",
+          "rule": {
+            "children": [
+              {
+                "id": "rn1797574087683",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": ""
+                },
+                "operator": "exists",
+                "path": [
+                  "ec004f90-b04d-43c8-a653-4ad0c63a4ebc"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rn1797574087684",
             "kind": "group",
             "negated": false
           }
