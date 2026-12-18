@@ -154,6 +154,7 @@
         "configs": {},
         "id": "02cce8db-44d0-476a-8b39-157e9fba4da9",
         "parentId": "43e1eddd-2856-483c-abd8-ab100ed960cf",
+        "textSource": "dynamic",
         "type": "text"
       },
       "0518f7c0-3e36-4592-aa4d-a006712537c8": {
@@ -170,8 +171,17 @@
         },
         "childrens": [],
         "configs": {},
+        "formatPipes": [
+          {
+            "name": "percentage"
+          },
+          {
+            "name": "signColor"
+          }
+        ],
         "id": "0518f7c0-3e36-4592-aa4d-a006712537c8",
         "parentId": "8463ceed-8d02-4f52-9cb3-da50b93a1db8",
+        "textSource": "dynamic",
         "type": "text"
       },
       "05a96565-cb49-4a09-9d54-9202ebdef8fc": {
@@ -309,8 +319,14 @@
         },
         "childrens": [],
         "configs": {},
+        "formatPipes": [
+          {
+            "name": "money"
+          }
+        ],
         "id": "1bccdbcd-9930-4b51-a667-446b3442aaa3",
         "parentId": "6a71f84b-63ad-451a-a8b9-63d94d6d33a6",
+        "textSource": "dynamic",
         "type": "text"
       },
       "1c138ec0-f8e0-400e-9dea-acf6a92be373": {
@@ -424,8 +440,14 @@
         },
         "childrens": [],
         "configs": {},
+        "formatPipes": [
+          {
+            "name": "percentage"
+          }
+        ],
         "id": "2df6952b-d1b9-4099-ad5d-48593e15625d",
         "parentId": "68bf2238-1007-49d9-9836-12fb99334c6b",
+        "textSource": "dynamic",
         "type": "text"
       },
       "3338c8ba-e49e-48f7-aac9-33ac9486b48e": {
@@ -446,33 +468,22 @@
             "root": {
               "id": "2be2b4fd-8389-4d8b-aa82-c59456c74635",
               "kind": "screen_computed"
-            },
-            "transform": {
-              "args": [
-                {
-                  "kind": "pipe"
-                },
-                {
-                  "kind": "fixed",
-                  "value": "2"
-                }
-              ],
-              "kind": "call",
-              "pipeParam": 0,
-              "target": {
-                "kind": "native",
-                "ref": {
-                  "group": "number",
-                  "name": "toFixed"
-                }
-              }
             }
           }
         },
         "childrens": [],
         "configs": {},
+        "formatPipes": [
+          {
+            "name": "signColor"
+          },
+          {
+            "name": "compactNumber"
+          }
+        ],
         "id": "3379a0c0-f302-4743-b054-8101c23450fa",
         "parentId": "5137cd30-3473-4838-80d2-171fe6c2d5f8",
+        "textSource": "dynamic",
         "type": "text"
       },
       "33d8fe77-fc68-4d57-82f8-b213b46b795e": {
@@ -498,8 +509,14 @@
         },
         "childrens": [],
         "configs": {},
+        "formatPipes": [
+          {
+            "name": "signColor"
+          }
+        ],
         "id": "33fde99b-f027-4297-a5c6-d2c66e1081cb",
         "parentId": "c3b79fb6-e3a3-4c9d-a84a-b55984b20ddd",
+        "textSource": "dynamic",
         "type": "text"
       },
       "3acfa657-69ce-4196-9d1a-596601789092": {
@@ -612,8 +629,14 @@
         },
         "childrens": [],
         "configs": {},
+        "formatPipes": [
+          {
+            "name": "percentage"
+          }
+        ],
         "id": "4d737506-5221-4b0b-baa4-4565efdf828b",
         "parentId": "33d8fe77-fc68-4d57-82f8-b213b46b795e",
+        "textSource": "dynamic",
         "type": "text"
       },
       "4e9b9198-ff05-4903-8bbf-488be172e2c3": {
@@ -632,6 +655,7 @@
         "configs": {},
         "id": "4e9b9198-ff05-4903-8bbf-488be172e2c3",
         "parentId": "9c780d70-11a5-4c75-9449-25ee4ca17186",
+        "textSource": "dynamic",
         "type": "text"
       },
       "508d0f74-f6b4-40fe-bae8-93825d9f87d3": {
@@ -715,8 +739,14 @@
         },
         "childrens": [],
         "configs": {},
+        "formatPipes": [
+          {
+            "name": "percentage"
+          }
+        ],
         "id": "5d51a6fb-c947-41f0-91f3-f99cd65ce6a0",
         "parentId": "d0023396-9472-4487-813e-8d728404273c",
+        "textSource": "dynamic",
         "type": "text"
       },
       "5e47d8af-77ec-4c86-b7c2-f64c8080dd7f": {
@@ -782,33 +812,19 @@
             "root": {
               "id": "2be2b4fd-8389-4d8b-aa82-c59456c74635",
               "kind": "screen_computed"
-            },
-            "transform": {
-              "args": [
-                {
-                  "kind": "pipe"
-                },
-                {
-                  "kind": "fixed",
-                  "value": "2"
-                }
-              ],
-              "kind": "call",
-              "pipeParam": 0,
-              "target": {
-                "kind": "native",
-                "ref": {
-                  "group": "number",
-                  "name": "toFixed"
-                }
-              }
             }
           }
         },
         "childrens": [],
         "configs": {},
+        "formatPipes": [
+          {
+            "name": "compactNumber"
+          }
+        ],
         "id": "6626a101-a28f-4737-b37c-02fccc2395d4",
         "parentId": "a7cc7e3e-3ad0-4717-830d-77d43302f03a",
+        "textSource": "dynamic",
         "type": "text"
       },
       "68bf2238-1007-49d9-9836-12fb99334c6b": {
@@ -924,33 +940,22 @@
             "root": {
               "id": "2be2b4fd-8389-4d8b-aa82-c59456c74635",
               "kind": "screen_computed"
-            },
-            "transform": {
-              "args": [
-                {
-                  "kind": "pipe"
-                },
-                {
-                  "kind": "fixed",
-                  "value": "2"
-                }
-              ],
-              "kind": "call",
-              "pipeParam": 0,
-              "target": {
-                "kind": "native",
-                "ref": {
-                  "group": "number",
-                  "name": "toFixed"
-                }
-              }
             }
           }
         },
         "childrens": [],
         "configs": {},
+        "formatPipes": [
+          {
+            "name": "signColor"
+          },
+          {
+            "name": "compactNumber"
+          }
+        ],
         "id": "7b26c990-2f08-460a-8206-77a60d1ce623",
         "parentId": "c24fb088-373d-4689-b54c-d3ade6a2ead1",
+        "textSource": "dynamic",
         "type": "text"
       },
       "7c3a2f75-058d-4b54-99b0-d8d45c88e735": {
@@ -1067,8 +1072,14 @@
         "configs": {
           "variant": "footer"
         },
+        "formatPipes": [
+          {
+            "name": "timeAgo"
+          }
+        ],
         "id": "87f30fa0-ac4d-44e3-9764-ecf95387a59b",
         "parentId": "d2f38fc1-a0bc-466f-9907-e0e817cff375",
+        "textSource": "dynamic",
         "type": "text"
       },
       "8815a1c9-fa17-456f-8946-fa6bbd81cc76": {
@@ -1154,8 +1165,14 @@
         },
         "childrens": [],
         "configs": {},
+        "formatPipes": [
+          {
+            "name": "money"
+          }
+        ],
         "id": "a1e99b9e-575a-466c-bdb5-9d5895067936",
         "parentId": "a070caaf-6b5c-48b6-8d76-a3c64b4b2c05",
+        "textSource": "dynamic",
         "type": "text"
       },
       "a7cc7e3e-3ad0-4717-830d-77d43302f03a": {
@@ -1239,8 +1256,17 @@
         },
         "childrens": [],
         "configs": {},
+        "formatPipes": [
+          {
+            "name": "percentage"
+          },
+          {
+            "name": "signColor"
+          }
+        ],
         "id": "b1303354-aa65-45ed-98db-869de289926d",
         "parentId": "080b0460-cd67-40b6-a14c-f722029e5d2d",
+        "textSource": "dynamic",
         "type": "text"
       },
       "b191ad01-185c-4feb-ab5a-b02ceecd88f8": {
@@ -1388,33 +1414,19 @@
             "root": {
               "id": "2be2b4fd-8389-4d8b-aa82-c59456c74635",
               "kind": "screen_computed"
-            },
-            "transform": {
-              "args": [
-                {
-                  "kind": "pipe"
-                },
-                {
-                  "kind": "fixed",
-                  "value": "2"
-                }
-              ],
-              "kind": "call",
-              "pipeParam": 0,
-              "target": {
-                "kind": "native",
-                "ref": {
-                  "group": "number",
-                  "name": "toFixed"
-                }
-              }
             }
           }
         },
         "childrens": [],
         "configs": {},
+        "formatPipes": [
+          {
+            "name": "compactNumber"
+          }
+        ],
         "id": "d5003dbb-59de-40a1-b711-f91b70def785",
         "parentId": "7273a6ed-249e-4417-939b-2c123cabbeed",
+        "textSource": "dynamic",
         "type": "text"
       },
       "db4d0c92-372f-425a-9823-7cc4ee535b4c": {
@@ -1431,8 +1443,17 @@
         },
         "childrens": [],
         "configs": {},
+        "formatPipes": [
+          {
+            "name": "percentage"
+          },
+          {
+            "name": "signColor"
+          }
+        ],
         "id": "db4d0c92-372f-425a-9823-7cc4ee535b4c",
         "parentId": "ff731b4b-63cc-4b99-bd84-d170787f59b0",
+        "textSource": "dynamic",
         "type": "text"
       },
       "de55f732-433d-4afc-bc1e-ea38a9b02ba6": {
@@ -1530,8 +1551,17 @@
         },
         "childrens": [],
         "configs": {},
+        "formatPipes": [
+          {
+            "name": "percentage"
+          },
+          {
+            "name": "signColor"
+          }
+        ],
         "id": "e5435089-0a18-4c3b-a246-f3e518739c1e",
         "parentId": "878c171a-32aa-4aed-a84e-ab918d39fe04",
+        "textSource": "dynamic",
         "type": "text"
       },
       "e974192e-c63b-474d-b868-bcdb5fa949e7": {
@@ -1567,8 +1597,17 @@
         },
         "childrens": [],
         "configs": {},
+        "formatPipes": [
+          {
+            "name": "percentage"
+          },
+          {
+            "name": "signColor"
+          }
+        ],
         "id": "ea99304f-78c3-45a4-838c-71cfd13a4b9a",
         "parentId": "8815a1c9-fa17-456f-8946-fa6bbd81cc76",
+        "textSource": "dynamic",
         "type": "text"
       },
       "f2c5510c-998a-44ba-a044-1f5b78396672": {

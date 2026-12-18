@@ -4733,20 +4733,20 @@
         },
         "695872cb-fb13-4249-b306-3ddc4c3c0353": {
           "aiDrafted": true,
-          "body": "const price = company?.price;\nconst future = company?.forecast;\nif (!price || future === undefined || future === null) {\n  return undefined;\n}\nreturn future / price - 1;",
+          "body": "const price = company?.price;\nconst future = company?.forecast;\nif (!price || future === undefined || future === null) {\n  return undefined;\n}\nreturn (future / price - 1) * 100;",
           "cases": [
             {
               "args": [
                 "{\"symbol\":\"\",\"name\":\"\",\"ticker\":\"\",\"isin\":\"\",\"sector\":\"\",\"industry\":\"\",\"subindustry\":\"\",\"type\":\"\",\"exchange\":\"\",\"marketCapLabel\":\"\",\"etfLiqLabel\":\"\",\"price\":100,\"marketCap\":0,\"mrktCapRank\":0,\"momRank\":0,\"faceValue\":0,\"dailyChange\":0,\"weekChange\":0,\"monthChange\":0,\"yearlyChange\":0,\"maxChange\":0,\"forecast\":125,\"forecastProfit\":0,\"sma10d\":0,\"sma50d\":0,\"sma100d\":0,\"sma200d\":0,\"sma10dPct\":0,\"sma50dPct\":0,\"sma100dPct\":0,\"sma200dPct\":0,\"ema10d\":0,\"ema50d\":0,\"ema100d\":0,\"ema200d\":0,\"ema10dPct\":0,\"ema50dPct\":0,\"ema100dPct\":0,\"ema200dPct\":0,\"avgScore\":0,\"momScore\":0,\"valScore\":0,\"qualScore\":0,\"volScore\":0,\"durScore\":0,\"drawScore\":0,\"ttmPe\":0,\"pb\":0,\"indpe\":0,\"indpb\":0,\"divYield\":0,\"eps\":0,\"52wHigh\":0,\"52wLow\":0,\"risk\":0,\"maxDrawdown\":0,\"currentDrawdown\":0,\"daysSincePeak\":0,\"riseFromValley\":0,\"max\":0,\"min\":0,\"updated\":\"\",\"scoredOn\":\"\",\"id\":\"\",\"link\":\"\",\"description\":\"\",\"weekly\":[],\"financialSummary\":[]}"
               ],
-              "expected": "0.25",
+              "expected": "25",
               "name": "forecast above price"
             },
             {
               "args": [
                 "{\"symbol\":\"\",\"name\":\"\",\"ticker\":\"\",\"isin\":\"\",\"sector\":\"\",\"industry\":\"\",\"subindustry\":\"\",\"type\":\"\",\"exchange\":\"\",\"marketCapLabel\":\"\",\"etfLiqLabel\":\"\",\"price\":200,\"marketCap\":0,\"mrktCapRank\":0,\"momRank\":0,\"faceValue\":0,\"dailyChange\":0,\"weekChange\":0,\"monthChange\":0,\"yearlyChange\":0,\"maxChange\":0,\"forecast\":150,\"forecastProfit\":0,\"sma10d\":0,\"sma50d\":0,\"sma100d\":0,\"sma200d\":0,\"sma10dPct\":0,\"sma50dPct\":0,\"sma100dPct\":0,\"sma200dPct\":0,\"ema10d\":0,\"ema50d\":0,\"ema100d\":0,\"ema200d\":0,\"ema10dPct\":0,\"ema50dPct\":0,\"ema100dPct\":0,\"ema200dPct\":0,\"avgScore\":0,\"momScore\":0,\"valScore\":0,\"qualScore\":0,\"volScore\":0,\"durScore\":0,\"drawScore\":0,\"ttmPe\":0,\"pb\":0,\"indpe\":0,\"indpb\":0,\"divYield\":0,\"eps\":0,\"52wHigh\":0,\"52wLow\":0,\"risk\":0,\"maxDrawdown\":0,\"currentDrawdown\":0,\"daysSincePeak\":0,\"riseFromValley\":0,\"max\":0,\"min\":0,\"updated\":\"\",\"scoredOn\":\"\",\"id\":\"\",\"link\":\"\",\"description\":\"\",\"weekly\":[],\"financialSummary\":[]}"
               ],
-              "expected": "-0.25",
+              "expected": "-25",
               "name": "forecast below price"
             },
             {
@@ -4764,7 +4764,7 @@
               "name": "zero price"
             }
           ],
-          "description": "Upside to the forecast price: future price / price - 1, or undefined while either is missing.",
+          "description": "Upside to the forecast price in percent: (future price / price - 1) x 100, or undefined while either is missing.",
           "id": "695872cb-fb13-4249-b306-3ddc4c3c0353",
           "name": "upside",
           "params": [
