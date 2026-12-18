@@ -10283,6 +10283,112 @@
     },
     {
       "computeds": {
+        "2be2b4fd-8389-4d8b-aa82-c59456c74635": {
+          "args": {
+            "id": {
+              "inputId": "25aa7502-eeaa-48ce-a7cc-d6d6f7beeed2",
+              "source": "input"
+            },
+            "map": {
+              "path": [
+                "c02ba90d-e41b-4175-8986-1dba3f3af5e4"
+              ],
+              "source": "path"
+            }
+          },
+          "id": "2be2b4fd-8389-4d8b-aa82-c59456c74635",
+          "name": "company",
+          "oneFunction": "getFromMap",
+          "returns": {
+            "cardinality": "one",
+            "dataType": {
+              "shapeId": "1413d88a-833d-457c-a2be-556739f6cdc4",
+              "type": "shape"
+            },
+            "optional": true
+          }
+        },
+        "3ae50747-3c39-4aa5-bbb1-744e4dd554aa": {
+          "args": {
+            "b478cc49-623e-4f8c-9ce0-dd93e8acafaa": {
+              "computedId": "2be2b4fd-8389-4d8b-aa82-c59456c74635",
+              "source": "computed"
+            }
+          },
+          "functionId": "695872cb-fb13-4249-b306-3ddc4c3c0353",
+          "id": "3ae50747-3c39-4aa5-bbb1-744e4dd554aa",
+          "name": "upside"
+        }
+      },
+      "featureId": "acef9153-606d-4de2-8699-7c87fa589384",
+      "id": "b99ea462-1b59-4fc5-b077-e2a49dc163a0",
+      "inputs": {
+        "25aa7502-eeaa-48ce-a7cc-d6d6f7beeed2": {
+          "cardinality": "one",
+          "dataType": {
+            "type": "string"
+          },
+          "id": "25aa7502-eeaa-48ce-a7cc-d6d6f7beeed2",
+          "name": "id",
+          "required": true
+        }
+      },
+      "kind": "feature",
+      "name": "company-stats",
+      "variants": {
+        "ba392c15-6945-4e4e-b7e5-998eb8685da4": {
+          "id": "ba392c15-6945-4e4e-b7e5-998eb8685da4",
+          "name": "has_data",
+          "rule": {
+            "children": [
+              {
+                "id": "rn3003",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": ""
+                },
+                "operator": "exists",
+                "path": [
+                  "2be2b4fd-8389-4d8b-aa82-c59456c74635"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rn3004",
+            "kind": "group",
+            "negated": false
+          }
+        },
+        "fa3e67fb-5f40-4abb-8179-c86ae2da5001": {
+          "id": "fa3e67fb-5f40-4abb-8179-c86ae2da5001",
+          "name": "industry_is_not_etf",
+          "rule": {
+            "children": [
+              {
+                "id": "rn3001",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": "ETF"
+                },
+                "operator": "!=",
+                "path": [
+                  "2be2b4fd-8389-4d8b-aa82-c59456c74635",
+                  "3cc120af-135d-4d87-8784-3be4932bef56"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rn3002",
+            "kind": "group",
+            "negated": false
+          }
+        }
+      }
+    },
+    {
+      "computeds": {
         "42cdc759-8ca9-44c5-82ba-129a826a6205": {
           "args": {
             "id": {
