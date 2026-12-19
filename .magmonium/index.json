@@ -14,7 +14,7 @@
     },
     "mode": "new"
   },
-  "codegen": "0.10.84",
+  "codegen": "0.10.85",
   "distinct": [],
   "enums": {
     "4bc51fb3-db70-4ead-ac0d-c48ae741522d": {
@@ -634,6 +634,61 @@
             "type": "shape"
           }
         },
+        "6513ff04-7082-446b-8905-8a799e665a12": {
+          "body": "return sleeveCatalog[id]?.name ?? Object.values(sleeveCatalog).find((row) => row.id === id)?.name ?? id;",
+          "cases": [
+            {
+              "args": [
+                "{}",
+                "'a1'"
+              ],
+              "expected": "'a1'",
+              "name": "falls back to the id"
+            },
+            {
+              "args": [
+                "{\"a1\":{\"id\":\"a1\",\"name\":\"Alpha\",\"entryFilters\":{},\"exitFilters\":{},\"rankField\":\"\",\"rankDesc\":false,\"maxQuantity\":0,\"idx\":{},\"tested\":false,\"entryConfirmation\":0,\"exitConfirmation\":0,\"entryStreak\":{},\"exitStreak\":{},\"heldSet\":{},\"lastRefresh\":\"\",\"entryChanged\":false}}",
+                "'a1'"
+              ],
+              "expected": "'Alpha'",
+              "name": "names a row by its key"
+            },
+            {
+              "args": [
+                "{\"other\":{\"id\":\"a1\",\"name\":\"Alpha\",\"entryFilters\":{},\"exitFilters\":{},\"rankField\":\"\",\"rankDesc\":false,\"maxQuantity\":0,\"idx\":{},\"tested\":false,\"entryConfirmation\":0,\"exitConfirmation\":0,\"entryStreak\":{},\"exitStreak\":{},\"heldSet\":{},\"lastRefresh\":\"\",\"entryChanged\":false}}",
+                "'a1'"
+              ],
+              "expected": "'Alpha'",
+              "name": "finds a row by its id"
+            }
+          ],
+          "description": "Tab title of the sleeve page: the sleeve's name from sleeveCatalog, falling back to the route id.",
+          "id": "6513ff04-7082-446b-8905-8a799e665a12",
+          "name": "sleeveTabTitle",
+          "params": [
+            {
+              "cardinality": "map",
+              "dataType": {
+                "shapeId": "a650670b-5cdd-4256-8dd1-7d7b62fb4928",
+                "type": "shape"
+              },
+              "id": "3c8a444f-6eb9-4aa4-92f7-7d2318187f94",
+              "name": "sleeveCatalog"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "fee8c9f4-f92e-4e0d-b9a5-c9b5cafbc8ba",
+              "name": "id"
+            }
+          ],
+          "returnCardinality": "one",
+          "returnType": {
+            "type": "string"
+          }
+        },
         "6bb16d4f-9c9f-4be6-b579-0e3fa8b1bd8f": {
           "body": "const row = strategyMap?.[id];\nreturn row && isPublished !== undefined ? { ...strategyMap, [id]: { ...row, isPublished } } : { ...(strategyMap ?? {}) };",
           "cases": [
@@ -780,6 +835,61 @@
             "type": "shape"
           }
         },
+        "7dc64e21-169c-4962-b994-5cee5b977d3f": {
+          "body": "return strategyMap[id]?.name ?? Object.values(strategyMap).find((row) => row.id === id)?.name ?? id;",
+          "cases": [
+            {
+              "args": [
+                "{}",
+                "'a1'"
+              ],
+              "expected": "'a1'",
+              "name": "falls back to the id"
+            },
+            {
+              "args": [
+                "{\"a1\":{\"id\":\"a1\",\"name\":\"Alpha\",\"description\":\"\",\"isPublished\":false,\"fallback\":\"\",\"snapshot\":{\"asOf\":\"\",\"value\":0,\"day\":0,\"week\":0,\"month\":0,\"quarter\":0,\"year\":0,\"max\":0,\"cagr\":0,\"marketCap\":{\"small\":{\"quantity\":0,\"share\":0},\"mid\":{\"quantity\":0,\"share\":0},\"large\":{\"quantity\":0,\"share\":0},\"other\":{\"quantity\":0,\"share\":0}},\"sectors\":{},\"instruments\":0},\"chart\":[]}}",
+                "'a1'"
+              ],
+              "expected": "'Alpha'",
+              "name": "names a row by its key"
+            },
+            {
+              "args": [
+                "{\"other\":{\"id\":\"a1\",\"name\":\"Alpha\",\"description\":\"\",\"isPublished\":false,\"fallback\":\"\",\"snapshot\":{\"asOf\":\"\",\"value\":0,\"day\":0,\"week\":0,\"month\":0,\"quarter\":0,\"year\":0,\"max\":0,\"cagr\":0,\"marketCap\":{\"small\":{\"quantity\":0,\"share\":0},\"mid\":{\"quantity\":0,\"share\":0},\"large\":{\"quantity\":0,\"share\":0},\"other\":{\"quantity\":0,\"share\":0}},\"sectors\":{},\"instruments\":0},\"chart\":[]}}",
+                "'a1'"
+              ],
+              "expected": "'Alpha'",
+              "name": "finds a row by its id"
+            }
+          ],
+          "description": "Tab title of the strategy page: the strategy's name from strategyMap, falling back to the route id.",
+          "id": "7dc64e21-169c-4962-b994-5cee5b977d3f",
+          "name": "strategyTabTitle",
+          "params": [
+            {
+              "cardinality": "map",
+              "dataType": {
+                "shapeId": "c58ce880-40c8-44c3-a98d-f117cf9aa810",
+                "type": "shape"
+              },
+              "id": "321f22ed-3957-471a-985a-590572232e87",
+              "name": "strategyMap"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "474d065f-59ff-45c4-88b4-29e2e1184ab4",
+              "name": "id"
+            }
+          ],
+          "returnCardinality": "one",
+          "returnType": {
+            "type": "string"
+          }
+        },
         "995bfa5b-45c0-404c-9210-4324684295a8": {
           "aiDrafted": true,
           "body": "return Object.values(sleeveCatalog).map((s) => ({ value: s.id, label: s.name }));",
@@ -824,6 +934,61 @@
           "returnType": {
             "shapeId": "83a2368b-c8e5-4c4b-ba39-a15f8a950ece",
             "type": "shape"
+          }
+        },
+        "a2f970b4-5a66-4bef-a76f-54e0db780f3a": {
+          "body": "return filterMap[id]?.name ?? Object.values(filterMap).find((row) => row.id === id)?.name ?? id;",
+          "cases": [
+            {
+              "args": [
+                "{}",
+                "'a1'"
+              ],
+              "expected": "'a1'",
+              "name": "falls back to the id"
+            },
+            {
+              "args": [
+                "{\"a1\":{\"id\":\"a1\",\"name\":\"Alpha\",\"field\":\"\",\"operator\":\"\",\"value\":\"\"}}",
+                "'a1'"
+              ],
+              "expected": "'Alpha'",
+              "name": "names a row by its key"
+            },
+            {
+              "args": [
+                "{\"other\":{\"id\":\"a1\",\"name\":\"Alpha\",\"field\":\"\",\"operator\":\"\",\"value\":\"\"}}",
+                "'a1'"
+              ],
+              "expected": "'Alpha'",
+              "name": "finds a row by its id"
+            }
+          ],
+          "description": "Tab title of the filter page: the filter's name from filterMap, falling back to the route id.",
+          "id": "a2f970b4-5a66-4bef-a76f-54e0db780f3a",
+          "name": "filterTabTitle",
+          "params": [
+            {
+              "cardinality": "map",
+              "dataType": {
+                "shapeId": "c58f00db-47e8-4613-9cae-a96103128202",
+                "type": "shape"
+              },
+              "id": "daed3a82-628f-45ce-b941-07d79daa1bf9",
+              "name": "filterMap"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "e86730f4-26d2-41bb-8b8f-4bb38836c4d2",
+              "name": "id"
+            }
+          ],
+          "returnCardinality": "one",
+          "returnType": {
+            "type": "string"
           }
         },
         "d1995fad-7112-44b8-85cd-8dcacaef8c2e": {
@@ -4659,6 +4824,116 @@
             "type": "shape"
           }
         },
+        "57b74c42-60f8-4941-900f-a2d73dc2e46c": {
+          "body": "return sectorMap[id]?.name ?? Object.values(sectorMap).find((row) => row.id === id || row.key === id)?.name ?? id;",
+          "cases": [
+            {
+              "args": [
+                "{}",
+                "'a1'"
+              ],
+              "expected": "'a1'",
+              "name": "falls back to the id"
+            },
+            {
+              "args": [
+                "{\"a1\":{\"id\":\"a1\",\"key\":\"a1\",\"name\":\"Alpha\",\"updated\":\"\",\"count\":0,\"profit\":{\"b\":0,\"m\":0,\"t\":0,\"s\":0,\"n\":0,\"y\":0},\"rank\":{\"b\":0,\"m\":0,\"t\":0,\"s\":0,\"n\":0,\"y\":0},\"score\":0}}",
+                "'a1'"
+              ],
+              "expected": "'Alpha'",
+              "name": "names a row by its key"
+            },
+            {
+              "args": [
+                "{\"other\":{\"id\":\"a1\",\"key\":\"a1\",\"name\":\"Alpha\",\"updated\":\"\",\"count\":0,\"profit\":{\"b\":0,\"m\":0,\"t\":0,\"s\":0,\"n\":0,\"y\":0},\"rank\":{\"b\":0,\"m\":0,\"t\":0,\"s\":0,\"n\":0,\"y\":0},\"score\":0}}",
+                "'a1'"
+              ],
+              "expected": "'Alpha'",
+              "name": "finds a row by its id or key"
+            }
+          ],
+          "description": "Tab title of the sector page: the sector's name from sectorMap, falling back to the route id.",
+          "id": "57b74c42-60f8-4941-900f-a2d73dc2e46c",
+          "name": "sectorTabTitle",
+          "params": [
+            {
+              "cardinality": "map",
+              "dataType": {
+                "shapeId": "db0118dc-ee69-4754-9fd5-fb2887322698",
+                "type": "shape"
+              },
+              "id": "252edb37-0d15-474c-b10e-e67b12666ba5",
+              "name": "sectorMap"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "8d3e58d4-318d-4e4d-bc2f-b1d2533a69ca",
+              "name": "id"
+            }
+          ],
+          "returnCardinality": "one",
+          "returnType": {
+            "type": "string"
+          }
+        },
+        "5f454586-c7b7-401c-a8d3-480fcb9af003": {
+          "body": "return indexMap[id]?.name ?? Object.values(indexMap).find((row) => row.symbol === id)?.name ?? id;",
+          "cases": [
+            {
+              "args": [
+                "{}",
+                "'a1'"
+              ],
+              "expected": "'a1'",
+              "name": "falls back to the id"
+            },
+            {
+              "args": [
+                "{\"a1\":{\"id\":\"\",\"updated\":\"\",\"ticker\":\"\",\"link\":\"\",\"type\":\"\",\"name\":\"Alpha\",\"symbol\":\"a1\",\"exchange\":\"\",\"description\":\"\",\"sector\":\"\",\"momentumScore\":0}}",
+                "'a1'"
+              ],
+              "expected": "'Alpha'",
+              "name": "names a row by its key"
+            },
+            {
+              "args": [
+                "{\"other\":{\"id\":\"\",\"updated\":\"\",\"ticker\":\"\",\"link\":\"\",\"type\":\"\",\"name\":\"Alpha\",\"symbol\":\"a1\",\"exchange\":\"\",\"description\":\"\",\"sector\":\"\",\"momentumScore\":0}}",
+                "'a1'"
+              ],
+              "expected": "'Alpha'",
+              "name": "finds a row by its symbol"
+            }
+          ],
+          "description": "Tab title of the index page: the index's name from indexMap, falling back to the route id.",
+          "id": "5f454586-c7b7-401c-a8d3-480fcb9af003",
+          "name": "indexTabTitle",
+          "params": [
+            {
+              "cardinality": "map",
+              "dataType": {
+                "shapeId": "eb34fbff-711a-4f7a-b67d-26dca35a7412",
+                "type": "shape"
+              },
+              "id": "5343d342-5f25-41f5-9fdd-e0c64f6bd76e",
+              "name": "indexMap"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "c14813ad-3e67-4d05-ad1b-272dc446222a",
+              "name": "id"
+            }
+          ],
+          "returnCardinality": "one",
+          "returnType": {
+            "type": "string"
+          }
+        },
         "5fc01177-6f53-4317-9648-d95fd0798c79": {
           "aiDrafted": true,
           "body": "const industries = sectorIndustryMap?.[id]?.industries;\n  if (!industries || industries.length === 0) return [];\n\n  const periods = ['b', 'm', 't', 's', 'n', 'y'] as const;\n  const range: Record<string, { min: number; max: number }> = {};\n  for (const period of periods) {\n    const values = industries\n      .map((industry) => industry.profit?.[period])\n      .filter((value): value is number => typeof value === 'number' && Number.isFinite(value));\n    range[period] = values.length\n      ? { min: Math.min(...values), max: Math.max(...values) }\n      : { min: 0, max: 0 };\n  }\n\n  return industries.map((industry) => {\n    const profit = { ...industry.profit };\n    for (const period of periods) {\n      const value = industry.profit?.[period];\n      const { min, max } = range[period];\n      profit[period] =\n        typeof value !== 'number' || !Number.isFinite(value)\n          ? NaN\n          : max === min\n            ? 0\n            : ((value - min) / (max - min)) * 100;\n    }\n    return { ...industry, profit };\n  });",
@@ -5418,6 +5693,116 @@
           "returnType": {
             "shapeId": "28923b52-e29b-4bce-be6a-72f5205537a6",
             "type": "shape"
+          }
+        },
+        "e7246251-2589-4e41-b56d-049716b49413": {
+          "body": "return industryMap[id]?.name ?? Object.values(industryMap).find((row) => row.id === id || row.key === id)?.name ?? id;",
+          "cases": [
+            {
+              "args": [
+                "{}",
+                "'a1'"
+              ],
+              "expected": "'a1'",
+              "name": "falls back to the id"
+            },
+            {
+              "args": [
+                "{\"a1\":{\"id\":\"a1\",\"key\":\"a1\",\"name\":\"Alpha\",\"sector\":\"\",\"updated\":\"\",\"count\":0,\"profit\":{\"b\":0,\"m\":0,\"t\":0,\"s\":0,\"n\":0,\"y\":0},\"rank\":{\"b\":0,\"m\":0,\"t\":0,\"s\":0,\"n\":0,\"y\":0},\"score\":0}}",
+                "'a1'"
+              ],
+              "expected": "'Alpha'",
+              "name": "names a row by its key"
+            },
+            {
+              "args": [
+                "{\"other\":{\"id\":\"a1\",\"key\":\"a1\",\"name\":\"Alpha\",\"sector\":\"\",\"updated\":\"\",\"count\":0,\"profit\":{\"b\":0,\"m\":0,\"t\":0,\"s\":0,\"n\":0,\"y\":0},\"rank\":{\"b\":0,\"m\":0,\"t\":0,\"s\":0,\"n\":0,\"y\":0},\"score\":0}}",
+                "'a1'"
+              ],
+              "expected": "'Alpha'",
+              "name": "finds a row by its id or key"
+            }
+          ],
+          "description": "Tab title of the industry page: the industry's name from industryMap, falling back to the route id.",
+          "id": "e7246251-2589-4e41-b56d-049716b49413",
+          "name": "industryTabTitle",
+          "params": [
+            {
+              "cardinality": "map",
+              "dataType": {
+                "shapeId": "525552af-515d-43eb-89e5-42e49f53f614",
+                "type": "shape"
+              },
+              "id": "efe9924c-329c-411f-a97b-ec5c1a536e2d",
+              "name": "industryMap"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "5a45a253-7696-48d0-937c-597e25821a68",
+              "name": "id"
+            }
+          ],
+          "returnCardinality": "one",
+          "returnType": {
+            "type": "string"
+          }
+        },
+        "ed710f11-9c27-4d77-9521-5434a2526e35": {
+          "body": "return companyMap[id]?.name ?? Object.values(companyMap).find((row) => row.symbol === id)?.name ?? id;",
+          "cases": [
+            {
+              "args": [
+                "{}",
+                "'a1'"
+              ],
+              "expected": "'a1'",
+              "name": "falls back to the id"
+            },
+            {
+              "args": [
+                "{\"a1\":{\"symbol\":\"a1\",\"name\":\"Alpha\",\"ticker\":\"\",\"isin\":\"\",\"sector\":\"\",\"industry\":\"\",\"subindustry\":\"\",\"type\":\"\",\"exchange\":\"\",\"marketCapLabel\":\"\",\"etfLiqLabel\":\"\",\"price\":0,\"marketCap\":0,\"mrktCapRank\":0,\"momRank\":0,\"faceValue\":0,\"dailyChange\":0,\"weekChange\":0,\"monthChange\":0,\"yearlyChange\":0,\"maxChange\":0,\"forecast\":0,\"forecastProfit\":0,\"sma10d\":0,\"sma50d\":0,\"sma100d\":0,\"sma200d\":0,\"sma10dPct\":0,\"sma50dPct\":0,\"sma100dPct\":0,\"sma200dPct\":0,\"ema10d\":0,\"ema50d\":0,\"ema100d\":0,\"ema200d\":0,\"ema10dPct\":0,\"ema50dPct\":0,\"ema100dPct\":0,\"ema200dPct\":0,\"avgScore\":0,\"momScore\":0,\"valScore\":0,\"qualScore\":0,\"volScore\":0,\"durScore\":0,\"drawScore\":0,\"ttmPe\":0,\"pb\":0,\"indpe\":0,\"indpb\":0,\"divYield\":0,\"eps\":0,\"52wHigh\":0,\"52wLow\":0,\"risk\":0,\"maxDrawdown\":0,\"currentDrawdown\":0,\"daysSincePeak\":0,\"riseFromValley\":0,\"max\":0,\"min\":0,\"updated\":\"\",\"scoredOn\":\"\",\"id\":\"\",\"link\":\"\",\"description\":\"\",\"weekly\":[],\"financialSummary\":[]}}",
+                "'a1'"
+              ],
+              "expected": "'Alpha'",
+              "name": "names a row by its key"
+            },
+            {
+              "args": [
+                "{\"other\":{\"symbol\":\"a1\",\"name\":\"Alpha\",\"ticker\":\"\",\"isin\":\"\",\"sector\":\"\",\"industry\":\"\",\"subindustry\":\"\",\"type\":\"\",\"exchange\":\"\",\"marketCapLabel\":\"\",\"etfLiqLabel\":\"\",\"price\":0,\"marketCap\":0,\"mrktCapRank\":0,\"momRank\":0,\"faceValue\":0,\"dailyChange\":0,\"weekChange\":0,\"monthChange\":0,\"yearlyChange\":0,\"maxChange\":0,\"forecast\":0,\"forecastProfit\":0,\"sma10d\":0,\"sma50d\":0,\"sma100d\":0,\"sma200d\":0,\"sma10dPct\":0,\"sma50dPct\":0,\"sma100dPct\":0,\"sma200dPct\":0,\"ema10d\":0,\"ema50d\":0,\"ema100d\":0,\"ema200d\":0,\"ema10dPct\":0,\"ema50dPct\":0,\"ema100dPct\":0,\"ema200dPct\":0,\"avgScore\":0,\"momScore\":0,\"valScore\":0,\"qualScore\":0,\"volScore\":0,\"durScore\":0,\"drawScore\":0,\"ttmPe\":0,\"pb\":0,\"indpe\":0,\"indpb\":0,\"divYield\":0,\"eps\":0,\"52wHigh\":0,\"52wLow\":0,\"risk\":0,\"maxDrawdown\":0,\"currentDrawdown\":0,\"daysSincePeak\":0,\"riseFromValley\":0,\"max\":0,\"min\":0,\"updated\":\"\",\"scoredOn\":\"\",\"id\":\"\",\"link\":\"\",\"description\":\"\",\"weekly\":[],\"financialSummary\":[]}}",
+                "'a1'"
+              ],
+              "expected": "'Alpha'",
+              "name": "finds a row by its symbol"
+            }
+          ],
+          "description": "Tab title of the company page: the company's name from companyMap, falling back to the route id.",
+          "id": "ed710f11-9c27-4d77-9521-5434a2526e35",
+          "name": "companyTabTitle",
+          "params": [
+            {
+              "cardinality": "map",
+              "dataType": {
+                "shapeId": "1413d88a-833d-457c-a2be-556739f6cdc4",
+                "type": "shape"
+              },
+              "id": "848b9f9b-971c-48b7-9345-5a602c0f5d39",
+              "name": "companyMap"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "0968dafb-2504-48c6-ab44-50b0ab1e0e4e",
+              "name": "id"
+            }
+          ],
+          "returnCardinality": "one",
+          "returnType": {
+            "type": "string"
           }
         },
         "eed8548d-8033-425e-b471-736c58be07dc": {
@@ -9553,7 +9938,7 @@
     }
   },
   "npmAllowlist": {},
-  "one": "0.4.208",
+  "one": "0.4.209",
   "screens": [
     {
       "computeds": {

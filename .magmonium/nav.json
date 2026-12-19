@@ -50,7 +50,15 @@
       "linkKind": "url",
       "navId": "root_default_filter",
       "pageId": "c4aa093e-5880-4e39-bedb-68fdd294ed0d",
-      "presentation": "static"
+      "presentation": "static",
+      "tabSubtitleSource": {
+        "key": "screening-filters",
+        "mode": "translated"
+      },
+      "tabTitleSource": {
+        "key": "filter",
+        "mode": "translated"
+      }
     },
     "root_default_filter_id": {
       "children": [],
@@ -64,6 +72,27 @@
         "computedId": "e1d256fd-903e-42e1-b9de-1abbda052166",
         "featureId": "76e38aaa-d234-4aa1-b5fa-5b4595e714e2",
         "kind": "computed"
+      },
+      "tabSubtitleSource": {
+        "key": "filter",
+        "mode": "translated"
+      },
+      "tabTitleSource": {
+        "args": {
+          "daed3a82-628f-45ce-b941-07d79daa1bf9": {
+            "path": [
+              "407d1c9b-3f4d-457e-a289-9ac03882762a"
+            ],
+            "source": "path"
+          },
+          "e86730f4-26d2-41bb-8b8f-4bb38836c4d2": {
+            "navId": "root_default_filter_id",
+            "source": "nav-param"
+          }
+        },
+        "featureId": "76e38aaa-d234-4aa1-b5fa-5b4595e714e2",
+        "functionId": "a2f970b4-5a66-4bef-a76f-54e0db780f3a",
+        "mode": "function"
       }
     },
     "root_default_index": {
@@ -76,7 +105,15 @@
       "linkKind": "url",
       "navId": "root_default_index",
       "pageId": "113ab67d-7504-459c-861a-2e683fc83891",
-      "presentation": "static"
+      "presentation": "static",
+      "tabSubtitleSource": {
+        "key": "market-indices",
+        "mode": "translated"
+      },
+      "tabTitleSource": {
+        "key": "index",
+        "mode": "translated"
+      }
     },
     "root_default_index_default": {
       "children": [],
@@ -99,6 +136,27 @@
         "computedId": "ca4667bb-3c68-4a41-a4f3-5ae43e3a7dd8",
         "featureId": "acef9153-606d-4de2-8699-7c87fa589384",
         "kind": "computed"
+      },
+      "tabSubtitleSource": {
+        "key": "index",
+        "mode": "translated"
+      },
+      "tabTitleSource": {
+        "args": {
+          "5343d342-5f25-41f5-9fdd-e0c64f6bd76e": {
+            "path": [
+              "e5e30d28-369a-42fb-abe6-516e96fd51ba"
+            ],
+            "source": "path"
+          },
+          "c14813ad-3e67-4d05-ad1b-272dc446222a": {
+            "navId": "root_default_index_id",
+            "source": "nav-param"
+          }
+        },
+        "featureId": "acef9153-606d-4de2-8699-7c87fa589384",
+        "functionId": "5f454586-c7b7-401c-a8d3-480fcb9af003",
+        "mode": "function"
       }
     },
     "root_default_industry": {
@@ -111,7 +169,15 @@
       "linkKind": "url",
       "navId": "root_default_industry",
       "pageId": "a01cd96f-6b39-4e71-bf5b-2f932ff1d329",
-      "presentation": "static"
+      "presentation": "static",
+      "tabSubtitleSource": {
+        "key": "industries",
+        "mode": "translated"
+      },
+      "tabTitleSource": {
+        "key": "industry",
+        "mode": "translated"
+      }
     },
     "root_default_industry_default": {
       "children": [],
@@ -128,7 +194,28 @@
       "navId": "root_default_industry_id",
       "pageId": "66dccb87-ce1a-4a9b-8878-86e248712c2c",
       "param": "id",
-      "presentation": "dynamic"
+      "presentation": "dynamic",
+      "tabSubtitleSource": {
+        "key": "industry",
+        "mode": "translated"
+      },
+      "tabTitleSource": {
+        "args": {
+          "5a45a253-7696-48d0-937c-597e25821a68": {
+            "navId": "root_default_industry_id",
+            "source": "nav-param"
+          },
+          "efe9924c-329c-411f-a97b-ec5c1a536e2d": {
+            "path": [
+              "09901ae3-b5c2-4535-9257-9f541bdf0781"
+            ],
+            "source": "path"
+          }
+        },
+        "featureId": "acef9153-606d-4de2-8699-7c87fa589384",
+        "functionId": "e7246251-2589-4e41-b56d-049716b49413",
+        "mode": "function"
+      }
     },
     "root_default_instrument": {
       "children": [
@@ -140,7 +227,15 @@
       "linkKind": "url",
       "navId": "root_default_instrument",
       "pageId": "1b9fbe2d-3242-4f27-9229-e78ac2e60242",
-      "presentation": "static"
+      "presentation": "static",
+      "tabSubtitleSource": {
+        "key": "companies",
+        "mode": "translated"
+      },
+      "tabTitleSource": {
+        "key": "instrument",
+        "mode": "translated"
+      }
     },
     "root_default_instrument_default": {
       "children": [],
@@ -164,6 +259,27 @@
         "computedId": "3494be03-6780-4361-b3a0-7bb9162748d9",
         "featureId": "acef9153-606d-4de2-8699-7c87fa589384",
         "kind": "computed"
+      },
+      "tabSubtitleSource": {
+        "key": "company",
+        "mode": "translated"
+      },
+      "tabTitleSource": {
+        "args": {
+          "0968dafb-2504-48c6-ab44-50b0ab1e0e4e": {
+            "navId": "root_default_instrument_with-ticker",
+            "source": "nav-param"
+          },
+          "848b9f9b-971c-48b7-9345-5a602c0f5d39": {
+            "path": [
+              "c02ba90d-e41b-4175-8986-1dba3f3af5e4"
+            ],
+            "source": "path"
+          }
+        },
+        "featureId": "acef9153-606d-4de2-8699-7c87fa589384",
+        "functionId": "ed710f11-9c27-4d77-9521-5434a2526e35",
+        "mode": "function"
       }
     },
     "root_default_portfolio": {
@@ -174,6 +290,10 @@
       "navId": "root_default_portfolio",
       "pageId": "f2080d4b-2023-4399-9d2b-0206c2307a5a",
       "presentation": "static",
+      "tabSubtitleSource": {
+        "key": "holdings",
+        "mode": "translated"
+      },
       "tabTitleSource": {
         "key": "my-portfolio",
         "mode": "translated"
@@ -189,7 +309,15 @@
       "linkKind": "url",
       "navId": "root_default_sector",
       "pageId": "b58fb7a3-eae1-4cc8-8cdb-b3e592d7e328",
-      "presentation": "static"
+      "presentation": "static",
+      "tabSubtitleSource": {
+        "key": "market-sectors",
+        "mode": "translated"
+      },
+      "tabTitleSource": {
+        "key": "sector",
+        "mode": "translated"
+      }
     },
     "root_default_sector_default": {
       "children": [],
@@ -206,7 +334,28 @@
       "navId": "root_default_sector_id",
       "pageId": "d01de74c-b02c-4dfd-8cdb-dc69ec442b66",
       "param": "id",
-      "presentation": "dynamic"
+      "presentation": "dynamic",
+      "tabSubtitleSource": {
+        "key": "sector",
+        "mode": "translated"
+      },
+      "tabTitleSource": {
+        "args": {
+          "252edb37-0d15-474c-b10e-e67b12666ba5": {
+            "path": [
+              "ff2d8ec8-cade-45e6-a2e2-bf63be93337f"
+            ],
+            "source": "path"
+          },
+          "8d3e58d4-318d-4e4d-bc2f-b1d2533a69ca": {
+            "navId": "root_default_sector_id",
+            "source": "nav-param"
+          }
+        },
+        "featureId": "acef9153-606d-4de2-8699-7c87fa589384",
+        "functionId": "57b74c42-60f8-4941-900f-a2d73dc2e46c",
+        "mode": "function"
+      }
     },
     "root_default_sleeve": {
       "children": [
@@ -217,7 +366,15 @@
       "linkKind": "url",
       "navId": "root_default_sleeve",
       "pageId": "4b733fbd-b68a-4bad-ab80-d18d533924d5",
-      "presentation": "static"
+      "presentation": "static",
+      "tabSubtitleSource": {
+        "key": "strategy-sleeves",
+        "mode": "translated"
+      },
+      "tabTitleSource": {
+        "key": "sleeve",
+        "mode": "translated"
+      }
     },
     "root_default_sleeve_id": {
       "children": [],
@@ -231,6 +388,27 @@
         "computedId": "57a3ac3a-bdc3-449e-8c3a-58763be9ae7d",
         "featureId": "76e38aaa-d234-4aa1-b5fa-5b4595e714e2",
         "kind": "computed"
+      },
+      "tabSubtitleSource": {
+        "key": "sleeve",
+        "mode": "translated"
+      },
+      "tabTitleSource": {
+        "args": {
+          "3c8a444f-6eb9-4aa4-92f7-7d2318187f94": {
+            "path": [
+              "47dfd9ee-e79d-4b3e-8406-5333fc1b0749"
+            ],
+            "source": "path"
+          },
+          "fee8c9f4-f92e-4e0d-b9a5-c9b5cafbc8ba": {
+            "navId": "root_default_sleeve_id",
+            "source": "nav-param"
+          }
+        },
+        "featureId": "76e38aaa-d234-4aa1-b5fa-5b4595e714e2",
+        "functionId": "6513ff04-7082-446b-8905-8a799e665a12",
+        "mode": "function"
       }
     },
     "root_default_strategy": {
@@ -243,7 +421,15 @@
       "linkKind": "url",
       "navId": "root_default_strategy",
       "pageId": "1d8a5675-597f-42e4-962a-71b05c02a54f",
-      "presentation": "static"
+      "presentation": "static",
+      "tabSubtitleSource": {
+        "key": "investment-strategies",
+        "mode": "translated"
+      },
+      "tabTitleSource": {
+        "key": "strategy",
+        "mode": "translated"
+      }
     },
     "root_default_strategy_default": {
       "children": [],
@@ -268,6 +454,27 @@
         "computedId": "1afa9294-3815-49ed-8192-2cb24b8db3b1",
         "featureId": "76e38aaa-d234-4aa1-b5fa-5b4595e714e2",
         "kind": "computed"
+      },
+      "tabSubtitleSource": {
+        "key": "strategy",
+        "mode": "translated"
+      },
+      "tabTitleSource": {
+        "args": {
+          "321f22ed-3957-471a-985a-590572232e87": {
+            "path": [
+              "ff1de145-1162-42e4-b8c7-bec696b90d2a"
+            ],
+            "source": "path"
+          },
+          "474d065f-59ff-45c4-88b4-29e2e1184ab4": {
+            "navId": "root_default_strategy_id",
+            "source": "nav-param"
+          }
+        },
+        "featureId": "76e38aaa-d234-4aa1-b5fa-5b4595e714e2",
+        "functionId": "7dc64e21-169c-4962-b994-5cee5b977d3f",
+        "mode": "function"
       }
     },
     "root_default_strategy_id_configuration": {
@@ -277,7 +484,15 @@
       "linkKind": "url",
       "navId": "root_default_strategy_id_configuration",
       "pageId": "cbdf72b1-8dcf-4a4e-914d-b81ca65946ef",
-      "presentation": "static"
+      "presentation": "static",
+      "tabSubtitleSource": {
+        "key": "strategy-settings",
+        "mode": "translated"
+      },
+      "tabTitleSource": {
+        "key": "configuration",
+        "mode": "translated"
+      }
     },
     "root_default_strategy_id_default": {
       "children": [],
