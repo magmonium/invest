@@ -635,34 +635,46 @@
           }
         },
         "6513ff04-7082-446b-8905-8a799e665a12": {
-          "body": "return sleeveCatalog[id]?.name ?? Object.values(sleeveCatalog).find((row) => row.id === id)?.name ?? id;",
+          "body": "const name = sleeveCatalog[id]?.name ?? Object.values(sleeveCatalog).find((row) => row.id === id)?.name ?? id;\n  return subtitle ? `${name} · ${subtitle}` : name;",
           "cases": [
             {
               "args": [
                 "{}",
-                "'a1'"
+                "'a1'",
+                "'Company'"
               ],
-              "expected": "'a1'",
+              "expected": "'a1 · Company'",
               "name": "falls back to the id"
             },
             {
               "args": [
                 "{\"a1\":{\"id\":\"a1\",\"name\":\"Alpha\",\"entryFilters\":{},\"exitFilters\":{},\"rankField\":\"\",\"rankDesc\":false,\"maxQuantity\":0,\"idx\":{},\"tested\":false,\"entryConfirmation\":0,\"exitConfirmation\":0,\"entryStreak\":{},\"exitStreak\":{},\"heldSet\":{},\"lastRefresh\":\"\",\"entryChanged\":false}}",
-                "'a1'"
+                "'a1'",
+                "'Company'"
               ],
-              "expected": "'Alpha'",
+              "expected": "'Alpha · Company'",
               "name": "names a row by its key"
             },
             {
               "args": [
                 "{\"other\":{\"id\":\"a1\",\"name\":\"Alpha\",\"entryFilters\":{},\"exitFilters\":{},\"rankField\":\"\",\"rankDesc\":false,\"maxQuantity\":0,\"idx\":{},\"tested\":false,\"entryConfirmation\":0,\"exitConfirmation\":0,\"entryStreak\":{},\"exitStreak\":{},\"heldSet\":{},\"lastRefresh\":\"\",\"entryChanged\":false}}",
-                "'a1'"
+                "'a1'",
+                "'Company'"
               ],
-              "expected": "'Alpha'",
+              "expected": "'Alpha · Company'",
               "name": "finds a row by its id"
+            },
+            {
+              "args": [
+                "{}",
+                "'a1'",
+                "''"
+              ],
+              "expected": "'a1'",
+              "name": "no subtitle leaves the name alone"
             }
           ],
-          "description": "Tab title of the sleeve page: the sleeve's name from sleeveCatalog, falling back to the route id.",
+          "description": "Tab title of the sleeve page: the sleeve's name from sleeveCatalog, falling back to the route id, followed by its subtitle (e.g. \"Apple · Company\").",
           "id": "6513ff04-7082-446b-8905-8a799e665a12",
           "name": "sleeveTabTitle",
           "params": [
@@ -682,6 +694,14 @@
               },
               "id": "fee8c9f4-f92e-4e0d-b9a5-c9b5cafbc8ba",
               "name": "id"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "2cbb2d61-815c-4524-8df8-6b84beb62841",
+              "name": "subtitle"
             }
           ],
           "returnCardinality": "one",
@@ -836,34 +856,46 @@
           }
         },
         "7dc64e21-169c-4962-b994-5cee5b977d3f": {
-          "body": "return strategyMap[id]?.name ?? Object.values(strategyMap).find((row) => row.id === id)?.name ?? id;",
+          "body": "const name = strategyMap[id]?.name ?? Object.values(strategyMap).find((row) => row.id === id)?.name ?? id;\n  return subtitle ? `${name} · ${subtitle}` : name;",
           "cases": [
             {
               "args": [
                 "{}",
-                "'a1'"
+                "'a1'",
+                "'Company'"
               ],
-              "expected": "'a1'",
+              "expected": "'a1 · Company'",
               "name": "falls back to the id"
             },
             {
               "args": [
                 "{\"a1\":{\"id\":\"a1\",\"name\":\"Alpha\",\"description\":\"\",\"isPublished\":false,\"fallback\":\"\",\"snapshot\":{\"asOf\":\"\",\"value\":0,\"day\":0,\"week\":0,\"month\":0,\"quarter\":0,\"year\":0,\"max\":0,\"cagr\":0,\"marketCap\":{\"small\":{\"quantity\":0,\"share\":0},\"mid\":{\"quantity\":0,\"share\":0},\"large\":{\"quantity\":0,\"share\":0},\"other\":{\"quantity\":0,\"share\":0}},\"sectors\":{},\"instruments\":0},\"chart\":[]}}",
-                "'a1'"
+                "'a1'",
+                "'Company'"
               ],
-              "expected": "'Alpha'",
+              "expected": "'Alpha · Company'",
               "name": "names a row by its key"
             },
             {
               "args": [
                 "{\"other\":{\"id\":\"a1\",\"name\":\"Alpha\",\"description\":\"\",\"isPublished\":false,\"fallback\":\"\",\"snapshot\":{\"asOf\":\"\",\"value\":0,\"day\":0,\"week\":0,\"month\":0,\"quarter\":0,\"year\":0,\"max\":0,\"cagr\":0,\"marketCap\":{\"small\":{\"quantity\":0,\"share\":0},\"mid\":{\"quantity\":0,\"share\":0},\"large\":{\"quantity\":0,\"share\":0},\"other\":{\"quantity\":0,\"share\":0}},\"sectors\":{},\"instruments\":0},\"chart\":[]}}",
-                "'a1'"
+                "'a1'",
+                "'Company'"
               ],
-              "expected": "'Alpha'",
+              "expected": "'Alpha · Company'",
               "name": "finds a row by its id"
+            },
+            {
+              "args": [
+                "{}",
+                "'a1'",
+                "''"
+              ],
+              "expected": "'a1'",
+              "name": "no subtitle leaves the name alone"
             }
           ],
-          "description": "Tab title of the strategy page: the strategy's name from strategyMap, falling back to the route id.",
+          "description": "Tab title of the strategy page: the strategy's name from strategyMap, falling back to the route id, followed by its subtitle (e.g. \"Apple · Company\").",
           "id": "7dc64e21-169c-4962-b994-5cee5b977d3f",
           "name": "strategyTabTitle",
           "params": [
@@ -883,6 +915,14 @@
               },
               "id": "474d065f-59ff-45c4-88b4-29e2e1184ab4",
               "name": "id"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "702f1a10-e628-46b8-a403-50e834c6221a",
+              "name": "subtitle"
             }
           ],
           "returnCardinality": "one",
@@ -937,34 +977,46 @@
           }
         },
         "a2f970b4-5a66-4bef-a76f-54e0db780f3a": {
-          "body": "return filterMap[id]?.name ?? Object.values(filterMap).find((row) => row.id === id)?.name ?? id;",
+          "body": "const name = filterMap[id]?.name ?? Object.values(filterMap).find((row) => row.id === id)?.name ?? id;\n  return subtitle ? `${name} · ${subtitle}` : name;",
           "cases": [
             {
               "args": [
                 "{}",
-                "'a1'"
+                "'a1'",
+                "'Company'"
               ],
-              "expected": "'a1'",
+              "expected": "'a1 · Company'",
               "name": "falls back to the id"
             },
             {
               "args": [
                 "{\"a1\":{\"id\":\"a1\",\"name\":\"Alpha\",\"field\":\"\",\"operator\":\"\",\"value\":\"\"}}",
-                "'a1'"
+                "'a1'",
+                "'Company'"
               ],
-              "expected": "'Alpha'",
+              "expected": "'Alpha · Company'",
               "name": "names a row by its key"
             },
             {
               "args": [
                 "{\"other\":{\"id\":\"a1\",\"name\":\"Alpha\",\"field\":\"\",\"operator\":\"\",\"value\":\"\"}}",
-                "'a1'"
+                "'a1'",
+                "'Company'"
               ],
-              "expected": "'Alpha'",
+              "expected": "'Alpha · Company'",
               "name": "finds a row by its id"
+            },
+            {
+              "args": [
+                "{}",
+                "'a1'",
+                "''"
+              ],
+              "expected": "'a1'",
+              "name": "no subtitle leaves the name alone"
             }
           ],
-          "description": "Tab title of the filter page: the filter's name from filterMap, falling back to the route id.",
+          "description": "Tab title of the filter page: the filter's name from filterMap, falling back to the route id, followed by its subtitle (e.g. \"Apple · Company\").",
           "id": "a2f970b4-5a66-4bef-a76f-54e0db780f3a",
           "name": "filterTabTitle",
           "params": [
@@ -984,6 +1036,14 @@
               },
               "id": "e86730f4-26d2-41bb-8b8f-4bb38836c4d2",
               "name": "id"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "26c3af9c-f47b-49fc-933d-307be884b5c7",
+              "name": "subtitle"
             }
           ],
           "returnCardinality": "one",
@@ -4825,34 +4885,46 @@
           }
         },
         "57b74c42-60f8-4941-900f-a2d73dc2e46c": {
-          "body": "return sectorMap[id]?.name ?? Object.values(sectorMap).find((row) => row.id === id || row.key === id)?.name ?? id;",
+          "body": "const name = sectorMap[id]?.name ?? Object.values(sectorMap).find((row) => row.id === id || row.key === id)?.name ?? id;\n  return subtitle ? `${name} · ${subtitle}` : name;",
           "cases": [
             {
               "args": [
                 "{}",
-                "'a1'"
+                "'a1'",
+                "'Company'"
               ],
-              "expected": "'a1'",
+              "expected": "'a1 · Company'",
               "name": "falls back to the id"
             },
             {
               "args": [
                 "{\"a1\":{\"id\":\"a1\",\"key\":\"a1\",\"name\":\"Alpha\",\"updated\":\"\",\"count\":0,\"profit\":{\"b\":0,\"m\":0,\"t\":0,\"s\":0,\"n\":0,\"y\":0},\"rank\":{\"b\":0,\"m\":0,\"t\":0,\"s\":0,\"n\":0,\"y\":0},\"score\":0}}",
-                "'a1'"
+                "'a1'",
+                "'Company'"
               ],
-              "expected": "'Alpha'",
+              "expected": "'Alpha · Company'",
               "name": "names a row by its key"
             },
             {
               "args": [
                 "{\"other\":{\"id\":\"a1\",\"key\":\"a1\",\"name\":\"Alpha\",\"updated\":\"\",\"count\":0,\"profit\":{\"b\":0,\"m\":0,\"t\":0,\"s\":0,\"n\":0,\"y\":0},\"rank\":{\"b\":0,\"m\":0,\"t\":0,\"s\":0,\"n\":0,\"y\":0},\"score\":0}}",
-                "'a1'"
+                "'a1'",
+                "'Company'"
               ],
-              "expected": "'Alpha'",
+              "expected": "'Alpha · Company'",
               "name": "finds a row by its id or key"
+            },
+            {
+              "args": [
+                "{}",
+                "'a1'",
+                "''"
+              ],
+              "expected": "'a1'",
+              "name": "no subtitle leaves the name alone"
             }
           ],
-          "description": "Tab title of the sector page: the sector's name from sectorMap, falling back to the route id.",
+          "description": "Tab title of the sector page: the sector's name from sectorMap, falling back to the route id, followed by its subtitle (e.g. \"Apple · Company\").",
           "id": "57b74c42-60f8-4941-900f-a2d73dc2e46c",
           "name": "sectorTabTitle",
           "params": [
@@ -4872,6 +4944,14 @@
               },
               "id": "8d3e58d4-318d-4e4d-bc2f-b1d2533a69ca",
               "name": "id"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "fd739f0c-b60b-413b-af56-6b47595d045c",
+              "name": "subtitle"
             }
           ],
           "returnCardinality": "one",
@@ -4880,34 +4960,46 @@
           }
         },
         "5f454586-c7b7-401c-a8d3-480fcb9af003": {
-          "body": "return indexMap[id]?.name ?? Object.values(indexMap).find((row) => row.symbol === id)?.name ?? id;",
+          "body": "const name = indexMap[id]?.name ?? Object.values(indexMap).find((row) => row.symbol === id)?.name ?? id;\n  return subtitle ? `${name} · ${subtitle}` : name;",
           "cases": [
             {
               "args": [
                 "{}",
-                "'a1'"
+                "'a1'",
+                "'Company'"
               ],
-              "expected": "'a1'",
+              "expected": "'a1 · Company'",
               "name": "falls back to the id"
             },
             {
               "args": [
                 "{\"a1\":{\"id\":\"\",\"updated\":\"\",\"ticker\":\"\",\"link\":\"\",\"type\":\"\",\"name\":\"Alpha\",\"symbol\":\"a1\",\"exchange\":\"\",\"description\":\"\",\"sector\":\"\",\"momentumScore\":0}}",
-                "'a1'"
+                "'a1'",
+                "'Company'"
               ],
-              "expected": "'Alpha'",
+              "expected": "'Alpha · Company'",
               "name": "names a row by its key"
             },
             {
               "args": [
                 "{\"other\":{\"id\":\"\",\"updated\":\"\",\"ticker\":\"\",\"link\":\"\",\"type\":\"\",\"name\":\"Alpha\",\"symbol\":\"a1\",\"exchange\":\"\",\"description\":\"\",\"sector\":\"\",\"momentumScore\":0}}",
-                "'a1'"
+                "'a1'",
+                "'Company'"
               ],
-              "expected": "'Alpha'",
+              "expected": "'Alpha · Company'",
               "name": "finds a row by its symbol"
+            },
+            {
+              "args": [
+                "{}",
+                "'a1'",
+                "''"
+              ],
+              "expected": "'a1'",
+              "name": "no subtitle leaves the name alone"
             }
           ],
-          "description": "Tab title of the index page: the index's name from indexMap, falling back to the route id.",
+          "description": "Tab title of the index page: the index's name from indexMap, falling back to the route id, followed by its subtitle (e.g. \"Apple · Company\").",
           "id": "5f454586-c7b7-401c-a8d3-480fcb9af003",
           "name": "indexTabTitle",
           "params": [
@@ -4927,6 +5019,14 @@
               },
               "id": "c14813ad-3e67-4d05-ad1b-272dc446222a",
               "name": "id"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "655f9115-9916-43e9-a955-8674816d3355",
+              "name": "subtitle"
             }
           ],
           "returnCardinality": "one",
@@ -5696,34 +5796,46 @@
           }
         },
         "e7246251-2589-4e41-b56d-049716b49413": {
-          "body": "return industryMap[id]?.name ?? Object.values(industryMap).find((row) => row.id === id || row.key === id)?.name ?? id;",
+          "body": "const name = industryMap[id]?.name ?? Object.values(industryMap).find((row) => row.id === id || row.key === id)?.name ?? id;\n  return subtitle ? `${name} · ${subtitle}` : name;",
           "cases": [
             {
               "args": [
                 "{}",
-                "'a1'"
+                "'a1'",
+                "'Company'"
               ],
-              "expected": "'a1'",
+              "expected": "'a1 · Company'",
               "name": "falls back to the id"
             },
             {
               "args": [
                 "{\"a1\":{\"id\":\"a1\",\"key\":\"a1\",\"name\":\"Alpha\",\"sector\":\"\",\"updated\":\"\",\"count\":0,\"profit\":{\"b\":0,\"m\":0,\"t\":0,\"s\":0,\"n\":0,\"y\":0},\"rank\":{\"b\":0,\"m\":0,\"t\":0,\"s\":0,\"n\":0,\"y\":0},\"score\":0}}",
-                "'a1'"
+                "'a1'",
+                "'Company'"
               ],
-              "expected": "'Alpha'",
+              "expected": "'Alpha · Company'",
               "name": "names a row by its key"
             },
             {
               "args": [
                 "{\"other\":{\"id\":\"a1\",\"key\":\"a1\",\"name\":\"Alpha\",\"sector\":\"\",\"updated\":\"\",\"count\":0,\"profit\":{\"b\":0,\"m\":0,\"t\":0,\"s\":0,\"n\":0,\"y\":0},\"rank\":{\"b\":0,\"m\":0,\"t\":0,\"s\":0,\"n\":0,\"y\":0},\"score\":0}}",
-                "'a1'"
+                "'a1'",
+                "'Company'"
               ],
-              "expected": "'Alpha'",
+              "expected": "'Alpha · Company'",
               "name": "finds a row by its id or key"
+            },
+            {
+              "args": [
+                "{}",
+                "'a1'",
+                "''"
+              ],
+              "expected": "'a1'",
+              "name": "no subtitle leaves the name alone"
             }
           ],
-          "description": "Tab title of the industry page: the industry's name from industryMap, falling back to the route id.",
+          "description": "Tab title of the industry page: the industry's name from industryMap, falling back to the route id, followed by its subtitle (e.g. \"Apple · Company\").",
           "id": "e7246251-2589-4e41-b56d-049716b49413",
           "name": "industryTabTitle",
           "params": [
@@ -5743,6 +5855,14 @@
               },
               "id": "5a45a253-7696-48d0-937c-597e25821a68",
               "name": "id"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "efb5c9d1-1fa3-4f72-9c0c-9c4ec8531081",
+              "name": "subtitle"
             }
           ],
           "returnCardinality": "one",
@@ -5751,34 +5871,46 @@
           }
         },
         "ed710f11-9c27-4d77-9521-5434a2526e35": {
-          "body": "return companyMap[id]?.name ?? Object.values(companyMap).find((row) => row.symbol === id)?.name ?? id;",
+          "body": "const name = companyMap[id]?.name ?? Object.values(companyMap).find((row) => row.symbol === id)?.name ?? id;\n  return subtitle ? `${name} · ${subtitle}` : name;",
           "cases": [
             {
               "args": [
                 "{}",
-                "'a1'"
+                "'a1'",
+                "'Company'"
               ],
-              "expected": "'a1'",
+              "expected": "'a1 · Company'",
               "name": "falls back to the id"
             },
             {
               "args": [
                 "{\"a1\":{\"symbol\":\"a1\",\"name\":\"Alpha\",\"ticker\":\"\",\"isin\":\"\",\"sector\":\"\",\"industry\":\"\",\"subindustry\":\"\",\"type\":\"\",\"exchange\":\"\",\"marketCapLabel\":\"\",\"etfLiqLabel\":\"\",\"price\":0,\"marketCap\":0,\"mrktCapRank\":0,\"momRank\":0,\"faceValue\":0,\"dailyChange\":0,\"weekChange\":0,\"monthChange\":0,\"yearlyChange\":0,\"maxChange\":0,\"forecast\":0,\"forecastProfit\":0,\"sma10d\":0,\"sma50d\":0,\"sma100d\":0,\"sma200d\":0,\"sma10dPct\":0,\"sma50dPct\":0,\"sma100dPct\":0,\"sma200dPct\":0,\"ema10d\":0,\"ema50d\":0,\"ema100d\":0,\"ema200d\":0,\"ema10dPct\":0,\"ema50dPct\":0,\"ema100dPct\":0,\"ema200dPct\":0,\"avgScore\":0,\"momScore\":0,\"valScore\":0,\"qualScore\":0,\"volScore\":0,\"durScore\":0,\"drawScore\":0,\"ttmPe\":0,\"pb\":0,\"indpe\":0,\"indpb\":0,\"divYield\":0,\"eps\":0,\"52wHigh\":0,\"52wLow\":0,\"risk\":0,\"maxDrawdown\":0,\"currentDrawdown\":0,\"daysSincePeak\":0,\"riseFromValley\":0,\"max\":0,\"min\":0,\"updated\":\"\",\"scoredOn\":\"\",\"id\":\"\",\"link\":\"\",\"description\":\"\",\"weekly\":[],\"financialSummary\":[]}}",
-                "'a1'"
+                "'a1'",
+                "'Company'"
               ],
-              "expected": "'Alpha'",
+              "expected": "'Alpha · Company'",
               "name": "names a row by its key"
             },
             {
               "args": [
                 "{\"other\":{\"symbol\":\"a1\",\"name\":\"Alpha\",\"ticker\":\"\",\"isin\":\"\",\"sector\":\"\",\"industry\":\"\",\"subindustry\":\"\",\"type\":\"\",\"exchange\":\"\",\"marketCapLabel\":\"\",\"etfLiqLabel\":\"\",\"price\":0,\"marketCap\":0,\"mrktCapRank\":0,\"momRank\":0,\"faceValue\":0,\"dailyChange\":0,\"weekChange\":0,\"monthChange\":0,\"yearlyChange\":0,\"maxChange\":0,\"forecast\":0,\"forecastProfit\":0,\"sma10d\":0,\"sma50d\":0,\"sma100d\":0,\"sma200d\":0,\"sma10dPct\":0,\"sma50dPct\":0,\"sma100dPct\":0,\"sma200dPct\":0,\"ema10d\":0,\"ema50d\":0,\"ema100d\":0,\"ema200d\":0,\"ema10dPct\":0,\"ema50dPct\":0,\"ema100dPct\":0,\"ema200dPct\":0,\"avgScore\":0,\"momScore\":0,\"valScore\":0,\"qualScore\":0,\"volScore\":0,\"durScore\":0,\"drawScore\":0,\"ttmPe\":0,\"pb\":0,\"indpe\":0,\"indpb\":0,\"divYield\":0,\"eps\":0,\"52wHigh\":0,\"52wLow\":0,\"risk\":0,\"maxDrawdown\":0,\"currentDrawdown\":0,\"daysSincePeak\":0,\"riseFromValley\":0,\"max\":0,\"min\":0,\"updated\":\"\",\"scoredOn\":\"\",\"id\":\"\",\"link\":\"\",\"description\":\"\",\"weekly\":[],\"financialSummary\":[]}}",
-                "'a1'"
+                "'a1'",
+                "'Company'"
               ],
-              "expected": "'Alpha'",
+              "expected": "'Alpha · Company'",
               "name": "finds a row by its symbol"
+            },
+            {
+              "args": [
+                "{}",
+                "'a1'",
+                "''"
+              ],
+              "expected": "'a1'",
+              "name": "no subtitle leaves the name alone"
             }
           ],
-          "description": "Tab title of the company page: the company's name from companyMap, falling back to the route id.",
+          "description": "Tab title of the company page: the company's name from companyMap, falling back to the route id, followed by its subtitle (e.g. \"Apple · Company\").",
           "id": "ed710f11-9c27-4d77-9521-5434a2526e35",
           "name": "companyTabTitle",
           "params": [
@@ -5798,6 +5930,14 @@
               },
               "id": "0968dafb-2504-48c6-ab44-50b0ab1e0e4e",
               "name": "id"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "d5502e57-729c-42c4-94a9-3842b135f42b",
+              "name": "subtitle"
             }
           ],
           "returnCardinality": "one",
