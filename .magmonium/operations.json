@@ -792,6 +792,721 @@
     },
     {
       "domain": "finance",
+      "id": "get /finance/v1/config",
+      "operationId": "finance_config_bootstrap",
+      "params": [],
+      "path": "/finance/v1/config",
+      "responses": [
+        {
+          "cardinality": "one",
+          "code": "200",
+          "dataType": {
+            "shapeId": "30304a85-15c5-5abf-bdd4-af9be920dee5",
+            "type": "shape"
+          },
+          "description": "Bootstrap payload",
+          "doc": {
+            "description": "Bootstrap payload — same shape for GET, POST, PUT and PATCH.",
+            "members": [
+              {
+                "description": "Portfolio-wide totals plus the Rebalance Plan action counts.",
+                "members": [
+                  {
+                    "description": "Subscribed Strategy id, or null when unsubscribed.",
+                    "members": [],
+                    "name": "strategy",
+                    "required": false,
+                    "type": "string"
+                  },
+                  {
+                    "description": "Minimum hold period in days before a holding may be sold (default 15).",
+                    "members": [],
+                    "name": "minimumHold",
+                    "required": false,
+                    "type": "number"
+                  },
+                  {
+                    "description": "Sum of average buy price x quantity over all holdings.",
+                    "members": [],
+                    "name": "investedValue",
+                    "required": false,
+                    "type": "number"
+                  },
+                  {
+                    "description": "Sum of live price x quantity over all held rows.",
+                    "members": [],
+                    "name": "currentValue",
+                    "required": false,
+                    "type": "number"
+                  },
+                  {
+                    "description": "currentValue - investedValue.",
+                    "members": [],
+                    "name": "pnl",
+                    "required": false,
+                    "type": "number"
+                  },
+                  {
+                    "description": "pnl as a percentage of investedValue (0 when nothing is invested).",
+                    "members": [],
+                    "name": "pnlPct",
+                    "required": false,
+                    "type": "number"
+                  },
+                  {
+                    "description": "Trading cash the plan may spend (`adjustAmount`).",
+                    "members": [],
+                    "name": "cashAvailable",
+                    "required": false,
+                    "type": "number"
+                  },
+                  {
+                    "description": "Number of distinct held symbols.",
+                    "members": [],
+                    "name": "count",
+                    "required": false,
+                    "type": "integer"
+                  },
+                  {
+                    "members": [],
+                    "name": "buy",
+                    "required": false,
+                    "type": "integer"
+                  },
+                  {
+                    "members": [],
+                    "name": "sell",
+                    "required": false,
+                    "type": "integer"
+                  },
+                  {
+                    "members": [],
+                    "name": "rebalance",
+                    "required": false,
+                    "type": "integer"
+                  },
+                  {
+                    "members": [],
+                    "name": "owned",
+                    "required": false,
+                    "type": "integer"
+                  },
+                  {
+                    "members": [],
+                    "name": "deferred",
+                    "required": false,
+                    "type": "integer"
+                  },
+                  {
+                    "description": "Symbol of the Strategy's Fallback, which receives the cash left after the buy passes (ADR 0021). Null when the Strategy names none.",
+                    "members": [],
+                    "name": "fallback",
+                    "required": false,
+                    "type": "string"
+                  },
+                  {
+                    "description": "Cash the Plan leaves parked — poured into the Fallback, or idle when there is no Fallback (ADR 0021, 0022).",
+                    "members": [],
+                    "name": "unclaimedCash",
+                    "required": false,
+                    "type": "number"
+                  },
+                  {
+                    "description": "Trading cash left once every Row executes (cashAvailable - net spend, floored at 0). With a priced Fallback only the dust below one Fallback unit.",
+                    "members": [],
+                    "name": "cashAfterPlan",
+                    "required": false,
+                    "type": "number"
+                  },
+                  {
+                    "description": "Rebalance Zone width in percent applied to this Plan (default 60; ADR 0022, 0028).",
+                    "members": [],
+                    "name": "rebalanceZone",
+                    "required": false,
+                    "type": "number"
+                  }
+                ],
+                "name": "summary",
+                "required": false,
+                "type": "object"
+              },
+              {
+                "description": "Every Instrument currently held.",
+                "members": [
+                  {
+                    "members": [],
+                    "name": "symbol",
+                    "required": false,
+                    "type": "string"
+                  },
+                  {
+                    "description": "Instrument id.",
+                    "members": [],
+                    "name": "id",
+                    "required": false,
+                    "type": "string"
+                  },
+                  {
+                    "members": [],
+                    "name": "quantity",
+                    "required": false,
+                    "type": "number"
+                  },
+                  {
+                    "description": "Average buy price.",
+                    "members": [],
+                    "name": "price",
+                    "required": false,
+                    "type": "number"
+                  },
+                  {
+                    "description": "When the position was opened; drives the minimumHold sell lock.",
+                    "members": [],
+                    "name": "heldAt",
+                    "required": false,
+                    "type": "string($date-time)"
+                  }
+                ],
+                "name": "portfolio",
+                "required": false,
+                "type": "object[]"
+              },
+              {
+                "description": "One Row per symbol in (held union targeted union Fallback), sorted by symbol.",
+                "members": [
+                  {
+                    "members": [],
+                    "name": "symbol",
+                    "required": false,
+                    "type": "string"
+                  },
+                  {
+                    "description": "buy — new position; sell — Untracked Holding (no longer targeted nor the Fallback), sold in full with no Hold Lock (ADR 0026); rebalance — outside the Rebalance Zone, back to Ideal Quantity in one trade; owned — held as is (inside the Rebalance Zone, live exit Streak, no price, or over the zone but Hold Locked); deferred — not held and not bought (live exit Streak, or cash could not fund the Minimum Quantity without a part-fill). Null for a non-held, untargeted symbol.",
+                    "enumValues": [
+                      "buy",
+                      "sell",
+                      "rebalance",
+                      "owned",
+                      "deferred"
+                    ],
+                    "members": [],
+                    "name": "action",
+                    "required": false,
+                    "type": "string"
+                  },
+                  {
+                    "description": "Quantity held today.",
+                    "members": [],
+                    "name": "quantity",
+                    "required": false,
+                    "type": "number"
+                  },
+                  {
+                    "description": "Quantity the plan targets after the fill passes.",
+                    "members": [],
+                    "name": "idealQuantity",
+                    "required": false,
+                    "type": "number"
+                  },
+                  {
+                    "description": "idealQuantity - quantity. Negative = sell down.",
+                    "members": [],
+                    "name": "deltaQuantity",
+                    "required": false,
+                    "type": "number"
+                  },
+                  {
+                    "description": "Band floor; a buy is never part-filled below it.",
+                    "members": [],
+                    "name": "minQuantity",
+                    "required": false,
+                    "type": "number"
+                  },
+                  {
+                    "description": "Band ceiling; idealQuantity never exceeds it.",
+                    "members": [],
+                    "name": "maxQuantity",
+                    "required": false,
+                    "type": "number"
+                  },
+                  {
+                    "members": [],
+                    "name": "currentPrice",
+                    "required": false,
+                    "type": "number"
+                  },
+                  {
+                    "description": "When currentPrice was taken (UTC): intraday refresh every 30 min in market hours, else the last close. Null when never stamped.",
+                    "members": [],
+                    "name": "priceAsOf",
+                    "required": false,
+                    "type": "string($date-time)"
+                  },
+                  {
+                    "members": [],
+                    "name": "currentValue",
+                    "required": false,
+                    "type": "number"
+                  },
+                  {
+                    "description": "Average buy price x quantity; null when not held.",
+                    "members": [],
+                    "name": "investedValue",
+                    "required": false,
+                    "type": "number"
+                  },
+                  {
+                    "description": "Share of the whole portfolio pot (holdings + trading cash).",
+                    "members": [],
+                    "name": "allocationPct",
+                    "required": false,
+                    "type": "number"
+                  },
+                  {
+                    "members": [],
+                    "name": "pnl",
+                    "required": false,
+                    "type": "number"
+                  },
+                  {
+                    "members": [],
+                    "name": "pnlPct",
+                    "required": false,
+                    "type": "number"
+                  }
+                ],
+                "name": "rebalance",
+                "required": false,
+                "type": "object[]"
+              }
+            ],
+            "name": "",
+            "required": true,
+            "type": "object"
+          },
+          "shapes": [
+            {
+              "id": "0134153d-5a43-5fbb-87c4-5eaf618da91d",
+              "keys": [
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "string"
+                  },
+                  "id": "c2ff6e76-df85-5fa4-a11e-52f83b303ed6",
+                  "name": "strategy"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "bf79f208-e88f-50ae-a1ec-363ac57d3e28",
+                  "name": "minimumHold"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "8f5e2c10-43d8-5a46-9c9b-ef62784f6eb0",
+                  "name": "investedValue"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "46aa6855-2589-54c3-8e9d-6a470c4cadf5",
+                  "name": "currentValue"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "ea8390bb-e9a6-516d-8fc4-ff79493baf9b",
+                  "name": "pnl"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "81160706-fc3b-57c8-acdd-03a43db91ca6",
+                  "name": "pnlPct"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "ef99aed3-d907-54a1-a11f-bfcdbbc03273",
+                  "name": "cashAvailable"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "7621dcd2-64a4-5774-a596-74d04cbc45b2",
+                  "name": "count"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "cdb68b81-dc45-54eb-aa15-300f2ee91361",
+                  "name": "buy"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "feb8a8bf-5171-5985-942b-99b12144f31f",
+                  "name": "sell"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "0ed48d86-4270-54d4-b148-e51039a4f266",
+                  "name": "rebalance"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "3e3f0a3c-0e59-59fe-a4c7-04a24118841c",
+                  "name": "owned"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "7b03b60c-50f6-572a-ab0f-f10e9b5eb56c",
+                  "name": "deferred"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "string"
+                  },
+                  "id": "6546e489-2b7a-503b-9927-43c7877fbbe9",
+                  "name": "fallback"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "360f86e6-0a1b-5d0c-b99a-c8d834507d86",
+                  "name": "unclaimedCash"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "12c12519-b94a-5d9b-9409-a4cf33ec0b79",
+                  "name": "cashAfterPlan"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "768466e8-0ce8-5452-8d8b-59b65fbd4888",
+                  "name": "rebalanceZone"
+                }
+              ],
+              "name": "finance-config-bootstrap-response-summary",
+              "origin": {
+                "code": "200",
+                "path": "/finance/v1/config",
+                "pointer": [
+                  "summary"
+                ],
+                "verb": "get"
+              }
+            },
+            {
+              "id": "c182dec2-79e4-5354-a3fe-3b00a415b722",
+              "keys": [
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "string"
+                  },
+                  "id": "3ae6a36a-505c-5b4c-8630-9cf08013ab4a",
+                  "name": "symbol"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "string"
+                  },
+                  "id": "f0a74797-efc5-5865-bae0-1eb91d07a177",
+                  "name": "id"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "682b9e93-6fed-573d-8a92-a4c97a02a973",
+                  "name": "quantity"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "e9db053b-f3e0-5ee5-a98f-80a1eeb7dc9b",
+                  "name": "price"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "string"
+                  },
+                  "id": "9ef3c3fc-625a-5df2-9227-3c0ee5fd641c",
+                  "name": "heldAt"
+                }
+              ],
+              "name": "finance-config-bootstrap-response-portfolio",
+              "origin": {
+                "code": "200",
+                "path": "/finance/v1/config",
+                "pointer": [
+                  "portfolio"
+                ],
+                "verb": "get"
+              }
+            },
+            {
+              "id": "29c66cfa-cac9-557c-aced-0840a634ebda",
+              "keys": [
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "string"
+                  },
+                  "id": "99e8ca22-5b08-5454-868b-7230a2f2b082",
+                  "name": "symbol"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "string"
+                  },
+                  "id": "acac87c0-26a1-51ba-a655-45965cfe3120",
+                  "name": "action"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "9ab6685b-749e-5195-b905-cf098303dcbb",
+                  "name": "quantity"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "32cdda42-b3a0-5c98-b679-284cf9841d62",
+                  "name": "idealQuantity"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "50c1def9-c676-5d1f-baa8-a46bba47b819",
+                  "name": "deltaQuantity"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "164b241f-02aa-50a1-84e6-f84deae8ff3f",
+                  "name": "minQuantity"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "4bc88de9-c102-5fb7-8c2e-71ab765ff509",
+                  "name": "maxQuantity"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "804876fc-eab8-516a-bd97-dd56d8102d9c",
+                  "name": "currentPrice"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "string"
+                  },
+                  "id": "5687f1a2-3cbf-5238-918d-a15cff667e82",
+                  "name": "priceAsOf"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "032e4b70-0886-5b0a-8583-323e89ade910",
+                  "name": "currentValue"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "5a182b33-038f-539d-a4e9-bfa94279bd53",
+                  "name": "investedValue"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "a511f30f-9d32-55ad-95a0-5ce146a164af",
+                  "name": "allocationPct"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "854fc75c-97fd-5b42-9dbe-675e4dbaea3c",
+                  "name": "pnl"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "306ee663-f4ee-5881-a256-552d1ba9cd83",
+                  "name": "pnlPct"
+                }
+              ],
+              "name": "finance-config-bootstrap-response-rebalance",
+              "origin": {
+                "code": "200",
+                "path": "/finance/v1/config",
+                "pointer": [
+                  "rebalance"
+                ],
+                "verb": "get"
+              }
+            },
+            {
+              "id": "30304a85-15c5-5abf-bdd4-af9be920dee5",
+              "keys": [
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "shapeId": "0134153d-5a43-5fbb-87c4-5eaf618da91d",
+                    "type": "shape"
+                  },
+                  "id": "b0b85f75-e2f8-5c37-9f09-b0730ea7bdd5",
+                  "name": "summary"
+                },
+                {
+                  "cardinality": "many",
+                  "dataType": {
+                    "shapeId": "c182dec2-79e4-5354-a3fe-3b00a415b722",
+                    "type": "shape"
+                  },
+                  "id": "26fc27b1-9141-579f-9e23-904335d9b611",
+                  "name": "portfolio"
+                },
+                {
+                  "cardinality": "many",
+                  "dataType": {
+                    "shapeId": "29c66cfa-cac9-557c-aced-0840a634ebda",
+                    "type": "shape"
+                  },
+                  "id": "03ee5c5e-4628-51a0-90e6-2db45534f6be",
+                  "name": "rebalance"
+                }
+              ],
+              "name": "finance-config-bootstrap-response",
+              "origin": {
+                "code": "200",
+                "path": "/finance/v1/config",
+                "pointer": [],
+                "verb": "get"
+              }
+            }
+          ],
+          "tier": "anonymous",
+          "unmapped": []
+        },
+        {
+          "cardinality": "one",
+          "code": "401",
+          "description": "Unauthorized — missing or invalid credentials.",
+          "shapes": [],
+          "tier": "undescribed",
+          "unmapped": []
+        },
+        {
+          "cardinality": "one",
+          "code": "403",
+          "description": "Forbidden — authentication failed, or the caller has no `finance` app access.",
+          "shapes": [],
+          "tier": "undescribed",
+          "unmapped": []
+        },
+        {
+          "cardinality": "one",
+          "code": "405",
+          "description": "Method not allowed.",
+          "shapes": [],
+          "tier": "undescribed",
+          "unmapped": []
+        },
+        {
+          "cardinality": "one",
+          "code": "406",
+          "description": "Not acceptable — a Portfolio already exists for this user (POST), or a required value is missing.",
+          "shapes": [],
+          "tier": "undescribed",
+          "unmapped": []
+        },
+        {
+          "cardinality": "one",
+          "code": "409",
+          "description": "Conflict — business rule violated (e.g. invalid id).",
+          "shapes": [],
+          "tier": "undescribed",
+          "unmapped": []
+        }
+      ],
+      "segments": [
+        "config"
+      ],
+      "summary": "Read the bootstrap payload",
+      "verb": "get"
+    },
+    {
+      "domain": "finance",
       "id": "get /finance/v1/dashboard",
       "operationId": "finance_v1_dashboard_list",
       "params": [],
@@ -14173,7 +14888,7 @@
           "cardinality": "many",
           "code": "200",
           "dataType": {
-            "shapeId": "336323f1-4fb4-5223-9196-a31f2b455d91",
+            "shapeId": "91de6478-b446-572e-a748-4f528b41a098",
             "type": "shape"
           },
           "description": "Ranking chart (array of rows), or `null` when no match.",
@@ -14226,22 +14941,58 @@
                 "name": "score",
                 "required": true,
                 "type": "number"
+              },
+              {
+                "members": [],
+                "name": "wPct",
+                "required": true,
+                "type": "number($percent)"
+              },
+              {
+                "members": [],
+                "name": "mPct",
+                "required": true,
+                "type": "number($percent)"
+              },
+              {
+                "members": [],
+                "name": "qPct",
+                "required": true,
+                "type": "number($percent)"
+              },
+              {
+                "members": [],
+                "name": "hPct",
+                "required": true,
+                "type": "number($percent)"
+              },
+              {
+                "members": [],
+                "name": "yPct",
+                "required": true,
+                "type": "number($percent)"
+              },
+              {
+                "members": [],
+                "name": "y2Pct",
+                "required": true,
+                "type": "number($percent)"
               }
             ],
             "name": "",
             "required": true,
-            "type": "[symbol: string, w: number, m: number, q: number, h: number, y: number, y2: number, score: number][]"
+            "type": "[symbol: string, w: number, m: number, q: number, h: number, y: number, y2: number, score: number, wPct: number($percent), mPct: number($percent), qPct: number($percent), hPct: number($percent), yPct: number($percent), y2Pct: number($percent)][]"
           },
           "shapes": [
             {
-              "id": "336323f1-4fb4-5223-9196-a31f2b455d91",
+              "id": "91de6478-b446-572e-a748-4f528b41a098",
               "keys": [
                 {
                   "cardinality": "one",
                   "dataType": {
                     "type": "string"
                   },
-                  "id": "57b47b45-7cdc-5a87-896c-4acbc8109165",
+                  "id": "5fe93934-275b-5dd2-b4c0-4cae6e5f8c54",
                   "name": "symbol"
                 },
                 {
@@ -14249,7 +15000,7 @@
                   "dataType": {
                     "type": "number"
                   },
-                  "id": "56b479b2-7bdc-58f4-886c-4938c7108fd2",
+                  "id": "60e93ac7-285b-5f65-b5c0-4e416f5f8de7",
                   "name": "w"
                 },
                 {
@@ -14257,7 +15008,7 @@
                   "dataType": {
                     "type": "number"
                   },
-                  "id": "55b4781f-7edc-5dad-8b6c-4df1c6108e3f",
+                  "id": "61e93c5a-255b-5aac-b2c0-4988705f8f7a",
                   "name": "m"
                 },
                 {
@@ -14265,7 +15016,7 @@
                   "dataType": {
                     "type": "number"
                   },
-                  "id": "54b4768c-7ddc-5c1a-8a6c-4c5ec5108cac",
+                  "id": "62e93ded-265b-5c3f-b3c0-4b1b715f910d",
                   "name": "q"
                 },
                 {
@@ -14273,7 +15024,7 @@
                   "dataType": {
                     "type": "number"
                   },
-                  "id": "53b474f9-78dc-543b-8d6c-5117c4108b19",
+                  "id": "5be932e8-235b-5786-b8c0-52fa6a5f8608",
                   "name": "h"
                 },
                 {
@@ -14281,7 +15032,7 @@
                   "dataType": {
                     "type": "number"
                   },
-                  "id": "52b47366-77dc-52a8-8c6c-4f84c3108986",
+                  "id": "5ce9347b-245b-5919-b9c0-548d6b5f879b",
                   "name": "y"
                 },
                 {
@@ -14289,7 +15040,7 @@
                   "dataType": {
                     "type": "number"
                   },
-                  "id": "51b471d3-7adc-5761-8f6c-543dc21087f3",
+                  "id": "5de9360e-215b-5460-b6c0-4fd46c5f892e",
                   "name": "y2"
                 },
                 {
@@ -14297,8 +15048,56 @@
                   "dataType": {
                     "type": "number"
                   },
-                  "id": "50b47040-79dc-55ce-8e6c-52aac1108660",
+                  "id": "5ee937a1-225b-55f3-b7c0-51676d5f8ac1",
                   "name": "score"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "57e92c9c-2f5b-5a6a-acc0-4016665f7fbc",
+                  "name": "wPct"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "58e92e2f-305b-5bfd-adc0-41a9675f814f",
+                  "name": "mPct"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "8627d2d5-dd87-52cf-8ebb-7be32a6c4975",
+                  "name": "qPct"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "8527d142-dc87-513c-8dbb-7a50296c47e2",
+                  "name": "hPct"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "8427cfaf-df87-55f5-90bb-7f09286c464f",
+                  "name": "yPct"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "8327ce1c-de87-5462-8fbb-7d76276c44bc",
+                  "name": "y2Pct"
                 }
               ],
               "name": "finance-ranking-update-response",

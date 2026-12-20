@@ -182,7 +182,7 @@
             "path": [],
             "root": {
               "kind": "app",
-              "property": "appName"
+              "property": "appTabTitle"
             }
           }
         },
@@ -354,17 +354,8 @@
           "label": {
             "path": [],
             "root": {
-              "kind": "none"
-            },
-            "source": "function",
-            "transform": {
-              "args": [],
-              "kind": "call",
-              "pipeParam": -1,
-              "target": {
-                "functionId": "8c59a183-aac8-4829-afcd-9febf6142749",
-                "kind": "pure"
-              }
+              "kind": "app",
+              "property": "appTabSubtitle"
             }
           }
         },
@@ -373,22 +364,10 @@
           "color": "textSecondary",
           "variant": "bold"
         },
-        "formatPipes": [
-          {
-            "args": {
-              "format": {
-                "kind": "literal",
-                "value": "fullDate"
-              }
-            },
-            "name": "date"
-          }
-        ],
         "id": "c6644fdc-305a-4969-9c93-2b4630697f15",
         "parentId": "3d77a293-ffdb-4349-8a72-4f7d009f2600",
-        "textSource": "function",
-        "type": "text",
-        "variantKind": "screen"
+        "textSource": "dynamic",
+        "type": "text"
       },
       "cf6ffe60-a8c6-4e3c-a9ac-38a725547184": {
         "childrens": [
