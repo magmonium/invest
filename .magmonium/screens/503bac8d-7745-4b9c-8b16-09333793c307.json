@@ -516,6 +516,18 @@
         "parentId": "c5846753-60ec-456d-9aec-0b97b4bebe1c",
         "type": "section_table_cell"
       },
+      "322895c7-2ae6-4e6d-b876-5ed35e51c035": {
+        "childrens": [
+          "f2371c0b-0cc5-49a9-800c-66980fb5a684"
+        ],
+        "configs": {
+          "maxWidth": "1.75em",
+          "minHeight": "0.625em"
+        },
+        "id": "322895c7-2ae6-4e6d-b876-5ed35e51c035",
+        "parentId": "d32877ee-d1f1-456c-a7cc-e016694f13f0",
+        "type": "flex"
+      },
       "32a9d36e-baac-4a8d-a381-8d537cd03b3d": {
         "bindings": {
           "label": {
@@ -1527,7 +1539,7 @@
       },
       "b87ba7e4-4a62-4085-a65a-cb024ffb49ec": {
         "childrens": [
-          "f2371c0b-0cc5-49a9-800c-66980fb5a684"
+          "d32877ee-d1f1-456c-a7cc-e016694f13f0"
         ],
         "configs": {},
         "id": "b87ba7e4-4a62-4085-a65a-cb024ffb49ec",
@@ -1794,6 +1806,18 @@
         "parentId": "54f8706f-e060-4d60-9a6d-26894054b8d6",
         "source": "raw",
         "type": "section"
+      },
+      "d32877ee-d1f1-456c-a7cc-e016694f13f0": {
+        "childrens": [
+          "322895c7-2ae6-4e6d-b876-5ed35e51c035"
+        ],
+        "configs": {
+          "alignItems": "center",
+          "justify": "center"
+        },
+        "id": "d32877ee-d1f1-456c-a7cc-e016694f13f0",
+        "parentId": "b87ba7e4-4a62-4085-a65a-cb024ffb49ec",
+        "type": "flex"
       },
       "d6057ab5-b8df-408a-a86f-94cf052de669": {
         "childrens": [
@@ -2082,10 +2106,11 @@
         "childrens": [],
         "configs": {
           "fromColor": "error",
+          "radius": "full",
           "toColor": "success"
         },
         "id": "f2371c0b-0cc5-49a9-800c-66980fb5a684",
-        "parentId": "b87ba7e4-4a62-4085-a65a-cb024ffb49ec",
+        "parentId": "322895c7-2ae6-4e6d-b876-5ed35e51c035",
         "type": "heat_swatch"
       },
       "f8ab2862-9922-4d42-a72c-215364bc6d00": {
