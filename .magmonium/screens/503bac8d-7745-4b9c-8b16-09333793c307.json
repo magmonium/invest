@@ -562,8 +562,18 @@
       "45c07270-f77a-4680-9da2-9e9d7b3fcda0": {
         "childrens": [],
         "configs": {
+          "fullWidth": true,
           "label": "show-more",
-          "variant": "secondary"
+          "variant": "ghost"
+        },
+        "directives": {
+          "mPadding": {
+            "configs": {
+              "mPadding": "",
+              "mPaddingX": "",
+              "mPaddingY": "0.75"
+            }
+          }
         },
         "id": "45c07270-f77a-4680-9da2-9e9d7b3fcda0",
         "outputScreenWrites": {
@@ -1583,6 +1593,15 @@
           "alignX": "center",
           "md": "12",
           "xs": "12"
+        },
+        "directives": {
+          "mPadding": {
+            "configs": {
+              "mPadding": "1",
+              "mPaddingX": "",
+              "mPaddingY": ""
+            }
+          }
         },
         "id": "cb724ef8-eef0-4ad3-a348-7c80ecea0c91",
         "parentId": "a5653586-c987-49d2-8d53-aa351d0d5302",
