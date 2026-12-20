@@ -15,7 +15,15 @@
     "mode": "new"
   },
   "codegen": "0.10.90",
-  "distinct": [],
+  "distinct": [
+    {
+      "ids": [
+        "24203135-3fed-4704-bbf5-36bc7e413a1e",
+        "4e87c8bf-4512-4d6a-a442-4f2f63d07b33"
+      ],
+      "kind": "shapes"
+    }
+  ],
   "enums": {
     "4bc51fb3-db70-4ead-ac0d-c48ae741522d": {
       "fileName": "type",
@@ -6486,6 +6494,22 @@
           ],
           "verb": "get"
         },
+        "63f7e719-8d3e-48f3-9ecc-0866b96f4615": {
+          "id": "63f7e719-8d3e-48f3-9ecc-0866b96f4615",
+          "inputs": [],
+          "name": "getFinanceConfig",
+          "path": "/finance/v1/config",
+          "response": [
+            {
+              "code": "200",
+              "propertyId": "e983404e-8305-463d-8d7e-373ab26e058a",
+              "source": [
+                "portfolio"
+              ]
+            }
+          ],
+          "verb": "get"
+        },
         "74c67822-1f95-4a66-97eb-2be78f9660f0": {
           "conditions": [
             {
@@ -6904,6 +6928,15 @@
           },
           "id": "e5e30d28-369a-42fb-abe6-516e96fd51ba",
           "name": "indexMap"
+        },
+        "e983404e-8305-463d-8d7e-373ab26e058a": {
+          "cardinality": "many",
+          "dataType": {
+            "shapeId": "4e87c8bf-4512-4d6a-a442-4f2f63d07b33",
+            "type": "shape"
+          },
+          "id": "e983404e-8305-463d-8d7e-373ab26e058a",
+          "name": "holdings"
         },
         "f7eeef6c-d75c-45d4-aa76-8001b3222cc8": {
           "cardinality": "map",
@@ -7725,6 +7758,60 @@
             }
           ],
           "name": "momentum-row"
+        },
+        "4e87c8bf-4512-4d6a-a442-4f2f63d07b33": {
+          "id": "4e87c8bf-4512-4d6a-a442-4f2f63d07b33",
+          "keys": [
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "c8636723-12db-4348-8c14-4da0ee265ee6",
+              "name": "symbol"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "5e6bb638-e96d-4946-82e5-e9382fe3a3f7",
+              "name": "id"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "ff633224-afc0-4991-9336-870592fe84e1",
+              "name": "quantity"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "6e0e05c6-872d-45e5-9c06-0b18c1551688",
+              "name": "price"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "2f4566fc-127c-4ccd-9aeb-77f48a04758a",
+              "name": "heldAt"
+            }
+          ],
+          "name": "holding",
+          "origin": {
+            "code": "200",
+            "path": "/finance/v1/config",
+            "pointer": [
+              "portfolio"
+            ],
+            "verb": "get"
+          }
         },
         "519ad41b-b3fc-41d2-80f6-97c606770154": {
           "id": "519ad41b-b3fc-41d2-80f6-97c606770154",
@@ -13951,6 +14038,12 @@
           ],
           "id": "c4262f64-a791-4b02-b465-0995863b9353",
           "methodId": "06cc0f93-8b99-4a09-9ffb-d11be83ecbcd",
+          "when": "once"
+        },
+        {
+          "args": [],
+          "id": "77df4cfd-bcb6-404c-b7fe-0e33b397abbb",
+          "methodId": "63f7e719-8d3e-48f3-9ecc-0866b96f4615",
           "when": "once"
         }
       ],
