@@ -270,6 +270,18 @@
   },
   "state": {
     "controlMap": {
+      "0277786c-92c0-4136-9396-d55b0e0633ff": {
+        "childrens": [
+          "62119add-6041-4748-8672-9922c57114eb"
+        ],
+        "configs": {
+          "md": "6",
+          "xs": "12"
+        },
+        "id": "0277786c-92c0-4136-9396-d55b0e0633ff",
+        "parentId": "fe778420-a4f5-4d20-a644-aa1f70847e4e",
+        "type": "col"
+      },
       "0324c13c-4478-4908-88f2-c35cb1babe98": {
         "childrens": [
           "c874dcf2-6c58-48fa-8af3-3f0e46457ef6"
@@ -416,7 +428,7 @@
           "ee5ba22f-8996-41d7-aa42-2aa884c2f40b"
         ],
         "configs": {
-          "md": "3",
+          "md": "6",
           "sm": "6",
           "xs": "12"
         },
@@ -594,8 +606,11 @@
           "9557f0af-2ee5-4ae6-aaf3-bc91f74bb0f9",
           "0c5423f9-6be7-4d9e-97bb-c5a44b4650f6"
         ],
-        "configs": {},
+        "configs": {
+          "variant": "noBorder"
+        },
         "id": "45f82644-e1d7-4b92-8a2d-b05d97cf55c7",
+        "parentId": "b1a9ad89-45ca-4ac9-9b85-3e33826d11c9",
         "type": "section"
       },
       "47d17046-c3bd-4d5c-8b09-ed9b334e58e1": {
@@ -617,7 +632,7 @@
           "443e91e7-45b3-44fe-bcc5-52741f0867f8"
         ],
         "configs": {
-          "md": "3",
+          "md": "6",
           "sm": "6",
           "xs": "12"
         },
@@ -786,8 +801,11 @@
           "6c2a303b-b161-4a07-ab9a-cb2955ec3ac9",
           "a5653586-c987-49d2-8d53-aa351d0d5302"
         ],
-        "configs": {},
+        "configs": {
+          "variant": "noBorder"
+        },
         "id": "62119add-6041-4748-8672-9922c57114eb",
+        "parentId": "0277786c-92c0-4136-9396-d55b0e0633ff",
         "type": "section"
       },
       "662f5764-78b4-4b07-b565-c4ff8ac05093": {
@@ -898,6 +916,14 @@
           }
         },
         "type": "repeat"
+      },
+      "7bd7e05e-584f-44e0-bf95-b17a1428d63c": {
+        "childrens": [
+          "fe778420-a4f5-4d20-a644-aa1f70847e4e"
+        ],
+        "configs": {},
+        "id": "7bd7e05e-584f-44e0-bf95-b17a1428d63c",
+        "type": "section"
       },
       "7c5ffba3-aa69-451d-ab30-bbd62d78a442": {
         "childrens": [
@@ -1111,7 +1137,7 @@
           "cbca1992-3e66-4a54-b232-2a8400f93250"
         ],
         "configs": {
-          "md": "3",
+          "md": "6",
           "sm": "6",
           "xs": "12"
         },
@@ -1389,6 +1415,18 @@
         "id": "ae6b7dcb-af97-4b2a-9d77-806d0d7742d8",
         "parentId": "c198c0d0-d432-492e-9d45-2b299357300c",
         "type": "section_table_cell"
+      },
+      "b1a9ad89-45ca-4ac9-9b85-3e33826d11c9": {
+        "childrens": [
+          "45f82644-e1d7-4b92-8a2d-b05d97cf55c7"
+        ],
+        "configs": {
+          "md": "6",
+          "xs": "12"
+        },
+        "id": "b1a9ad89-45ca-4ac9-9b85-3e33826d11c9",
+        "parentId": "fe778420-a4f5-4d20-a644-aa1f70847e4e",
+        "type": "col"
       },
       "b34015d6-af3e-482b-ac57-1df9dd582bca": {
         "bindings": {
@@ -1935,7 +1973,7 @@
           "26df41fc-56e3-4c22-8fb9-a6605f2b57a0"
         ],
         "configs": {
-          "md": "3",
+          "md": "6",
           "sm": "6",
           "xs": "12"
         },
@@ -2088,6 +2126,16 @@
         "parentId": "ee5ba22f-8996-41d7-aa42-2aa884c2f40b",
         "type": "section_header"
       },
+      "fe778420-a4f5-4d20-a644-aa1f70847e4e": {
+        "childrens": [
+          "b1a9ad89-45ca-4ac9-9b85-3e33826d11c9",
+          "0277786c-92c0-4136-9396-d55b0e0633ff"
+        ],
+        "configs": {},
+        "id": "fe778420-a4f5-4d20-a644-aa1f70847e4e",
+        "parentId": "7bd7e05e-584f-44e0-bf95-b17a1428d63c",
+        "type": "row"
+      },
       "fee9ba28-b247-414c-9c90-e37a4273f25e": {
         "childrens": [
           "cccccccc-d7da-4698-bd52-0b024dc0012b"
@@ -2104,8 +2152,7 @@
     "labelSamples": {},
     "pathSamples": {},
     "rootControlIds": [
-      "45f82644-e1d7-4b92-8a2d-b05d97cf55c7",
-      "62119add-6041-4748-8672-9922c57114eb"
+      "7bd7e05e-584f-44e0-bf95-b17a1428d63c"
     ],
     "selectedLayerId": 0
   },
