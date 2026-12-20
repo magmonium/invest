@@ -367,6 +367,19 @@
         "textSource": "dynamic",
         "type": "text"
       },
+      "0dac7bd2-eb2c-4e98-8ae0-ea13ab39d5c6": {
+        "childrens": [
+          "4993900f-09ac-4bb6-baaa-325650800a18",
+          "4095f705-9cdb-40e3-8ecb-d8b135f8ecca"
+        ],
+        "configs": {
+          "alignItems": "center",
+          "gap": "0.5"
+        },
+        "id": "0dac7bd2-eb2c-4e98-8ae0-ea13ab39d5c6",
+        "parentId": "3a2f8da2-55d5-4f5b-a4b3-b378304493a1",
+        "type": "flex"
+      },
       "0f448cc6-7219-44b8-914e-61b54a5825e8": {
         "bindings": {
           "label": {
@@ -518,6 +531,28 @@
         "source": "raw",
         "type": "flex"
       },
+      "260eb035-488a-4a64-ad87-cb348902040c": {
+        "bindings": {
+          "name": {
+            "path": [
+              "52fad3ea-8b67-467b-80fd-8170a3716800"
+            ],
+            "root": {
+              "alias": "item",
+              "kind": "alias",
+              "repeatId": "68a18e28-1c67-4763-8420-fd31e641271d"
+            }
+          }
+        },
+        "childrens": [],
+        "configs": {
+          "icon": "account_balance_wallet",
+          "size": 1
+        },
+        "id": "260eb035-488a-4a64-ad87-cb348902040c",
+        "parentId": "c67f2cec-b5e4-4350-8d7e-99d47b151a9d",
+        "type": "icon"
+      },
       "26df41fc-56e3-4c22-8fb9-a6605f2b57a0": {
         "childrens": [
           "3eb40703-6658-40d0-9df3-339551686389",
@@ -623,7 +658,7 @@
       },
       "3a2f8da2-55d5-4f5b-a4b3-b378304493a1": {
         "childrens": [
-          "4993900f-09ac-4bb6-baaa-325650800a18"
+          "0dac7bd2-eb2c-4e98-8ae0-ea13ab39d5c6"
         ],
         "configs": {},
         "id": "3a2f8da2-55d5-4f5b-a4b3-b378304493a1",
@@ -657,6 +692,28 @@
         "id": "3eb40703-6658-40d0-9df3-339551686389",
         "parentId": "26df41fc-56e3-4c22-8fb9-a6605f2b57a0",
         "type": "section_header"
+      },
+      "4095f705-9cdb-40e3-8ecb-d8b135f8ecca": {
+        "bindings": {
+          "name": {
+            "path": [
+              "52fad3ea-8b67-467b-80fd-8170a3716800"
+            ],
+            "root": {
+              "alias": "item",
+              "kind": "alias",
+              "repeatId": "73ef76ed-299a-4530-9956-8800fd9a651d"
+            }
+          }
+        },
+        "childrens": [],
+        "configs": {
+          "icon": "account_balance_wallet",
+          "size": 1
+        },
+        "id": "4095f705-9cdb-40e3-8ecb-d8b135f8ecca",
+        "parentId": "0dac7bd2-eb2c-4e98-8ae0-ea13ab39d5c6",
+        "type": "icon"
       },
       "45c07270-f77a-4680-9da2-9e9d7b3fcda0": {
         "childrens": [],
@@ -732,7 +789,7 @@
           }
         },
         "id": "4993900f-09ac-4bb6-baaa-325650800a18",
-        "parentId": "3a2f8da2-55d5-4f5b-a4b3-b378304493a1",
+        "parentId": "0dac7bd2-eb2c-4e98-8ae0-ea13ab39d5c6",
         "textSource": "dynamic",
         "type": "text"
       },
@@ -747,9 +804,22 @@
         "parentId": "9e2367d1-0538-4a7b-8501-96a6ed67e925",
         "type": "section_table_row"
       },
+      "4e37090a-5ac5-42aa-9ec5-bb1fb9503a95": {
+        "childrens": [
+          "b7d39430-494d-4708-a080-0def18ea6c72",
+          "6efa5424-6b22-476c-aaa8-dcd25b80db37"
+        ],
+        "configs": {
+          "alignItems": "center",
+          "gap": "0.5"
+        },
+        "id": "4e37090a-5ac5-42aa-9ec5-bb1fb9503a95",
+        "parentId": "8c010164-33ba-46a0-a72d-1320b99fd33c",
+        "type": "flex"
+      },
       "4fa37c13-c804-4163-ba4e-7ea7887a6cf1": {
         "childrens": [
-          "6f6d076f-b985-4749-97e0-d1d6ec5b243a"
+          "dc574b54-3938-4db6-ac0c-49f35d3b6eb5"
         ],
         "configs": {
           "name": "4fa37c13-c804-4163-ba4e-7ea7887a6cf1"
@@ -767,6 +837,19 @@
         "id": "507d0b75-5614-4a3a-a8ac-9f60e998524e",
         "parentId": "26df41fc-56e3-4c22-8fb9-a6605f2b57a0",
         "type": "row"
+      },
+      "5282228e-af42-4bd6-b541-179a5f53423b": {
+        "childrens": [
+          "958e79d0-8fd6-419e-a521-87d79e32f824",
+          "8bff5172-0db9-4359-beb7-0b4f6dafbab1"
+        ],
+        "configs": {
+          "alignItems": "center",
+          "gap": "0.5"
+        },
+        "id": "5282228e-af42-4bd6-b541-179a5f53423b",
+        "parentId": "e4e32b46-08a2-446b-ac62-636ae95396f0",
+        "type": "flex"
       },
       "5341037e-3624-4700-aca4-2ea6a1e5a945": {
         "bindings": {
@@ -873,11 +956,34 @@
           "b6f9a4a1-e743-4d41-8b46-aa3fdbb0ea5c",
           "8393ab4e-d46d-43ce-9605-1d0a3966ed4c",
           "6c2a303b-b161-4a07-ab9a-cb2955ec3ac9",
+          "9d13f628-520b-4030-a39d-5de27d3c30cb",
           "a5653586-c987-49d2-8d53-aa351d0d5302"
         ],
         "configs": {},
         "id": "62119add-6041-4748-8672-9922c57114eb",
         "type": "section"
+      },
+      "63b70fb5-cdb5-4c03-b8e9-2258269526fb": {
+        "bindings": {
+          "name": {
+            "path": [
+              "52fad3ea-8b67-467b-80fd-8170a3716800"
+            ],
+            "root": {
+              "alias": "item",
+              "kind": "alias",
+              "repeatId": "fb6980ee-ae87-4463-9674-b615c0e66741"
+            }
+          }
+        },
+        "childrens": [],
+        "configs": {
+          "icon": "account_balance_wallet",
+          "size": 1
+        },
+        "id": "63b70fb5-cdb5-4c03-b8e9-2258269526fb",
+        "parentId": "dc574b54-3938-4db6-ac0c-49f35d3b6eb5",
+        "type": "icon"
       },
       "662f5764-78b4-4b07-b565-c4ff8ac05093": {
         "bindings": {
@@ -941,6 +1047,28 @@
         "type": "variant_branch",
         "variantKind": "screen"
       },
+      "6efa5424-6b22-476c-aaa8-dcd25b80db37": {
+        "bindings": {
+          "name": {
+            "path": [
+              "0db8966c-2a41-4000-92f7-d8a32932e433"
+            ],
+            "root": {
+              "alias": "item",
+              "kind": "alias",
+              "repeatId": "80fe5355-f3b5-4136-a8e6-6881b8fe49fb"
+            }
+          }
+        },
+        "childrens": [],
+        "configs": {
+          "icon": "account_balance_wallet",
+          "size": 1
+        },
+        "id": "6efa5424-6b22-476c-aaa8-dcd25b80db37",
+        "parentId": "4e37090a-5ac5-42aa-9ec5-bb1fb9503a95",
+        "type": "icon"
+      },
       "6f6d076f-b985-4749-97e0-d1d6ec5b243a": {
         "bindings": {
           "label": {
@@ -985,7 +1113,7 @@
           }
         },
         "id": "6f6d076f-b985-4749-97e0-d1d6ec5b243a",
-        "parentId": "4fa37c13-c804-4163-ba4e-7ea7887a6cf1",
+        "parentId": "dc574b54-3938-4db6-ac0c-49f35d3b6eb5",
         "source": "raw",
         "textSource": "dynamic",
         "type": "text"
@@ -1086,6 +1214,18 @@
             "join": "and"
           }
         ]
+      },
+      "8021d346-8879-4f15-a9dc-b5b02ac57bd5": {
+        "childrens": [
+          "8a0f1fab-a3c1-4f62-99b1-423f0ac32748"
+        ],
+        "configs": {
+          "md": "12",
+          "xs": "12"
+        },
+        "id": "8021d346-8879-4f15-a9dc-b5b02ac57bd5",
+        "parentId": "9d13f628-520b-4030-a39d-5de27d3c30cb",
+        "type": "col"
       },
       "80bc901b-e8ab-4d60-88e8-a6db17375b54": {
         "childrens": [
@@ -1188,6 +1328,19 @@
         "textSource": "dynamic",
         "type": "text"
       },
+      "8a0f1fab-a3c1-4f62-99b1-423f0ac32748": {
+        "childrens": [
+          "f3f3ef8b-98c4-4e57-8fb9-26d4dcf6e32d",
+          "dd495f2d-3643-4fac-af70-50827626c453"
+        ],
+        "configs": {
+          "alignItems": "center",
+          "gap": "0.5"
+        },
+        "id": "8a0f1fab-a3c1-4f62-99b1-423f0ac32748",
+        "parentId": "8021d346-8879-4f15-a9dc-b5b02ac57bd5",
+        "type": "flex"
+      },
       "8a4d72b0-5da2-4009-9989-56b97a0f3950": {
         "childrens": [
           "32a9d36e-baac-4a8d-a381-8d537cd03b3d"
@@ -1209,9 +1362,31 @@
         "parentId": "7dac31e8-2aa5-46a6-b53b-8e7399c9a73a",
         "type": "row"
       },
+      "8bff5172-0db9-4359-beb7-0b4f6dafbab1": {
+        "bindings": {
+          "name": {
+            "path": [
+              "52fad3ea-8b67-467b-80fd-8170a3716800"
+            ],
+            "root": {
+              "alias": "item",
+              "kind": "alias",
+              "repeatId": "9e2367d1-0538-4a7b-8501-96a6ed67e925"
+            }
+          }
+        },
+        "childrens": [],
+        "configs": {
+          "icon": "account_balance_wallet",
+          "size": 1
+        },
+        "id": "8bff5172-0db9-4359-beb7-0b4f6dafbab1",
+        "parentId": "5282228e-af42-4bd6-b541-179a5f53423b",
+        "type": "icon"
+      },
       "8c010164-33ba-46a0-a72d-1320b99fd33c": {
         "childrens": [
-          "b7d39430-494d-4708-a080-0def18ea6c72"
+          "4e37090a-5ac5-42aa-9ec5-bb1fb9503a95"
         ],
         "configs": {},
         "id": "8c010164-33ba-46a0-a72d-1320b99fd33c",
@@ -1356,7 +1531,7 @@
           }
         },
         "id": "958e79d0-8fd6-419e-a521-87d79e32f824",
-        "parentId": "e4e32b46-08a2-446b-ac62-636ae95396f0",
+        "parentId": "5282228e-af42-4bd6-b541-179a5f53423b",
         "textSource": "dynamic",
         "type": "text"
       },
@@ -1429,6 +1604,15 @@
         "id": "9c9454f2-dbe9-4b35-a64f-e8dadb29cb85",
         "parentId": "13362095-4d58-40e4-b3fa-05b9739334f9",
         "type": "skeleton"
+      },
+      "9d13f628-520b-4030-a39d-5de27d3c30cb": {
+        "childrens": [
+          "8021d346-8879-4f15-a9dc-b5b02ac57bd5"
+        ],
+        "configs": {},
+        "id": "9d13f628-520b-4030-a39d-5de27d3c30cb",
+        "parentId": "62119add-6041-4748-8672-9922c57114eb",
+        "type": "row"
       },
       "9dbaeb67-caad-4181-ba67-50ef98b88469": {
         "childrens": [
@@ -1569,7 +1753,7 @@
           }
         },
         "id": "b7d39430-494d-4708-a080-0def18ea6c72",
-        "parentId": "8c010164-33ba-46a0-a72d-1320b99fd33c",
+        "parentId": "4e37090a-5ac5-42aa-9ec5-bb1fb9503a95",
         "textSource": "dynamic",
         "type": "text"
       },
@@ -1626,6 +1810,19 @@
         "id": "c5846753-60ec-456d-9aec-0b97b4bebe1c",
         "parentId": "80fe5355-f3b5-4136-a8e6-6881b8fe49fb",
         "type": "section_table_row"
+      },
+      "c67f2cec-b5e4-4350-8d7e-99d47b151a9d": {
+        "childrens": [
+          "e088693d-a9cf-4337-ac8e-1ee145c866ab",
+          "260eb035-488a-4a64-ad87-cb348902040c"
+        ],
+        "configs": {
+          "alignItems": "center",
+          "gap": "0.5"
+        },
+        "id": "c67f2cec-b5e4-4350-8d7e-99d47b151a9d",
+        "parentId": "d985e0cf-4b73-44b0-a40b-464ab368fda1",
+        "type": "flex"
       },
       "c874dcf2-6c58-48fa-8af3-3f0e46457ef6": {
         "childrens": [
@@ -1887,7 +2084,7 @@
       },
       "d985e0cf-4b73-44b0-a40b-464ab368fda1": {
         "childrens": [
-          "e088693d-a9cf-4337-ac8e-1ee145c866ab"
+          "c67f2cec-b5e4-4350-8d7e-99d47b151a9d"
         ],
         "configs": {
           "name": "d985e0cf-4b73-44b0-a40b-464ab368fda1"
@@ -1923,6 +2120,29 @@
         "id": "db7e2c4e-3e8e-4009-ae80-d17d45251100",
         "parentId": "1727d646-9b12-4a0a-a0df-57388f8187e1",
         "textSource": "dynamic",
+        "type": "text"
+      },
+      "dc574b54-3938-4db6-ac0c-49f35d3b6eb5": {
+        "childrens": [
+          "6f6d076f-b985-4749-97e0-d1d6ec5b243a",
+          "63b70fb5-cdb5-4c03-b8e9-2258269526fb"
+        ],
+        "configs": {
+          "alignItems": "center",
+          "gap": "0.5"
+        },
+        "id": "dc574b54-3938-4db6-ac0c-49f35d3b6eb5",
+        "parentId": "4fa37c13-c804-4163-ba4e-7ea7887a6cf1",
+        "type": "flex"
+      },
+      "dd495f2d-3643-4fac-af70-50827626c453": {
+        "childrens": [],
+        "configs": {
+          "label": "in-your-portfolio",
+          "variant": "footer"
+        },
+        "id": "dd495f2d-3643-4fac-af70-50827626c453",
+        "parentId": "8a0f1fab-a3c1-4f62-99b1-423f0ac32748",
         "type": "text"
       },
       "ddd280f3-5c56-4fd3-81e5-669ed996596c": {
@@ -1981,7 +2201,7 @@
           }
         },
         "id": "e088693d-a9cf-4337-ac8e-1ee145c866ab",
-        "parentId": "d985e0cf-4b73-44b0-a40b-464ab368fda1",
+        "parentId": "c67f2cec-b5e4-4350-8d7e-99d47b151a9d",
         "source": "raw",
         "textSource": "dynamic",
         "type": "text"
@@ -2043,7 +2263,7 @@
       },
       "e4e32b46-08a2-446b-ac62-636ae95396f0": {
         "childrens": [
-          "958e79d0-8fd6-419e-a521-87d79e32f824"
+          "5282228e-af42-4bd6-b541-179a5f53423b"
         ],
         "configs": {},
         "id": "e4e32b46-08a2-446b-ac62-636ae95396f0",
@@ -2148,6 +2368,16 @@
         "id": "f2371c0b-0cc5-49a9-800c-66980fb5a684",
         "parentId": "322895c7-2ae6-4e6d-b876-5ed35e51c035",
         "type": "heat_swatch"
+      },
+      "f3f3ef8b-98c4-4e57-8fb9-26d4dcf6e32d": {
+        "childrens": [],
+        "configs": {
+          "icon": "account_balance_wallet",
+          "size": 1
+        },
+        "id": "f3f3ef8b-98c4-4e57-8fb9-26d4dcf6e32d",
+        "parentId": "8a0f1fab-a3c1-4f62-99b1-423f0ac32748",
+        "type": "icon"
       },
       "f8ab2862-9922-4d42-a72c-215364bc6d00": {
         "bindings": {
