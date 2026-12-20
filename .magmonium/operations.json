@@ -14173,7 +14173,7 @@
           "cardinality": "many",
           "code": "200",
           "dataType": {
-            "shapeId": "336323f1-4fb4-5223-9196-a31f2b455d91",
+            "shapeId": "91de6478-b446-572e-a748-4f528b41a098",
             "type": "shape"
           },
           "description": "Ranking chart (array of rows), or `null` when no match.",
@@ -14226,22 +14226,58 @@
                 "name": "score",
                 "required": true,
                 "type": "number"
+              },
+              {
+                "members": [],
+                "name": "wPct",
+                "required": true,
+                "type": "number($percent)"
+              },
+              {
+                "members": [],
+                "name": "mPct",
+                "required": true,
+                "type": "number($percent)"
+              },
+              {
+                "members": [],
+                "name": "qPct",
+                "required": true,
+                "type": "number($percent)"
+              },
+              {
+                "members": [],
+                "name": "hPct",
+                "required": true,
+                "type": "number($percent)"
+              },
+              {
+                "members": [],
+                "name": "yPct",
+                "required": true,
+                "type": "number($percent)"
+              },
+              {
+                "members": [],
+                "name": "y2Pct",
+                "required": true,
+                "type": "number($percent)"
               }
             ],
             "name": "",
             "required": true,
-            "type": "[symbol: string, w: number, m: number, q: number, h: number, y: number, y2: number, score: number][]"
+            "type": "[symbol: string, w: number, m: number, q: number, h: number, y: number, y2: number, score: number, wPct: number($percent), mPct: number($percent), qPct: number($percent), hPct: number($percent), yPct: number($percent), y2Pct: number($percent)][]"
           },
           "shapes": [
             {
-              "id": "336323f1-4fb4-5223-9196-a31f2b455d91",
+              "id": "91de6478-b446-572e-a748-4f528b41a098",
               "keys": [
                 {
                   "cardinality": "one",
                   "dataType": {
                     "type": "string"
                   },
-                  "id": "57b47b45-7cdc-5a87-896c-4acbc8109165",
+                  "id": "5fe93934-275b-5dd2-b4c0-4cae6e5f8c54",
                   "name": "symbol"
                 },
                 {
@@ -14249,7 +14285,7 @@
                   "dataType": {
                     "type": "number"
                   },
-                  "id": "56b479b2-7bdc-58f4-886c-4938c7108fd2",
+                  "id": "60e93ac7-285b-5f65-b5c0-4e416f5f8de7",
                   "name": "w"
                 },
                 {
@@ -14257,7 +14293,7 @@
                   "dataType": {
                     "type": "number"
                   },
-                  "id": "55b4781f-7edc-5dad-8b6c-4df1c6108e3f",
+                  "id": "61e93c5a-255b-5aac-b2c0-4988705f8f7a",
                   "name": "m"
                 },
                 {
@@ -14265,7 +14301,7 @@
                   "dataType": {
                     "type": "number"
                   },
-                  "id": "54b4768c-7ddc-5c1a-8a6c-4c5ec5108cac",
+                  "id": "62e93ded-265b-5c3f-b3c0-4b1b715f910d",
                   "name": "q"
                 },
                 {
@@ -14273,7 +14309,7 @@
                   "dataType": {
                     "type": "number"
                   },
-                  "id": "53b474f9-78dc-543b-8d6c-5117c4108b19",
+                  "id": "5be932e8-235b-5786-b8c0-52fa6a5f8608",
                   "name": "h"
                 },
                 {
@@ -14281,7 +14317,7 @@
                   "dataType": {
                     "type": "number"
                   },
-                  "id": "52b47366-77dc-52a8-8c6c-4f84c3108986",
+                  "id": "5ce9347b-245b-5919-b9c0-548d6b5f879b",
                   "name": "y"
                 },
                 {
@@ -14289,7 +14325,7 @@
                   "dataType": {
                     "type": "number"
                   },
-                  "id": "51b471d3-7adc-5761-8f6c-543dc21087f3",
+                  "id": "5de9360e-215b-5460-b6c0-4fd46c5f892e",
                   "name": "y2"
                 },
                 {
@@ -14297,8 +14333,56 @@
                   "dataType": {
                     "type": "number"
                   },
-                  "id": "50b47040-79dc-55ce-8e6c-52aac1108660",
+                  "id": "5ee937a1-225b-55f3-b7c0-51676d5f8ac1",
                   "name": "score"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "57e92c9c-2f5b-5a6a-acc0-4016665f7fbc",
+                  "name": "wPct"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "58e92e2f-305b-5bfd-adc0-41a9675f814f",
+                  "name": "mPct"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "8627d2d5-dd87-52cf-8ebb-7be32a6c4975",
+                  "name": "qPct"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "8527d142-dc87-513c-8dbb-7a50296c47e2",
+                  "name": "hPct"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "8427cfaf-df87-55f5-90bb-7f09286c464f",
+                  "name": "yPct"
+                },
+                {
+                  "cardinality": "one",
+                  "dataType": {
+                    "type": "number"
+                  },
+                  "id": "8327ce1c-de87-5462-8fbb-7d76276c44bc",
+                  "name": "y2Pct"
                 }
               ],
               "name": "finance-ranking-update-response",
