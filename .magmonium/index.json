@@ -4721,7 +4721,7 @@
         },
         "3fa3e556-bc63-4cd2-98ec-9dd70c0098b1": {
           "aiDrafted": true,
-          "body": "const items = rankingMap[id];\n  if (!items || items.length === 0) {\n    return [];\n  }\n\n  const numericKeys: Array<1 | 2 | 3 | 4 | 5 | 6 | 7> = [1, 2, 3, 4, 5, 6, 7];\n\n  const minMax: Record<number, { min: number; max: number }> = {\n    1: { min: Infinity, max: -Infinity },\n    2: { min: Infinity, max: -Infinity },\n    3: { min: Infinity, max: -Infinity },\n    4: { min: Infinity, max: -Infinity },\n    5: { min: Infinity, max: -Infinity },\n    6: { min: Infinity, max: -Infinity },\n    7: { min: Infinity, max: -Infinity },\n  };\n\n  for (const item of items) {\n    for (const key of numericKeys) {\n      const val = item[key];\n      if (typeof val === 'number' && Number.isFinite(val)) {\n        if (val < minMax[key].min) minMax[key].min = val;\n        if (val > minMax[key].max) minMax[key].max = val;\n      }\n    }\n  }\n\n  const normalized: FinanceRankingUpdateResponse[] = items.map((item) => {\n    const normalize = (key: 1 | 2 | 3 | 4 | 5 | 6 | 7): number => {\n      const val = item[key];\n      const { min, max } = minMax[key];\n      if (typeof val !== 'number' || !Number.isFinite(val) || min === Infinity || !Number.isFinite(min)) {\n        return 0;\n      }\n      if (max === min) {\n        return 100;\n      }\n      return ((val - min) / (max - min)) * 100;\n    };\n\n    return [\n      item[0],\n      normalize(1),\n      normalize(2),\n      normalize(3),\n      normalize(4),\n      normalize(5),\n      normalize(6),\n      normalize(7),\n    ] as FinanceRankingUpdateResponse;\n  });\n\n  return normalized.sort((a, b) => b[7] - a[7]);",
+          "body": "const items = rankingMap[id];\n  if (!items || items.length === 0) {\n    return [];\n  }\n\n  const numericKeys: Array<1 | 2 | 3 | 4 | 5 | 6 | 7> = [1, 2, 3, 4, 5, 6, 7];\n\n  const minMax: Record<number, { min: number; max: number }> = {\n    1: { min: Infinity, max: -Infinity },\n    2: { min: Infinity, max: -Infinity },\n    3: { min: Infinity, max: -Infinity },\n    4: { min: Infinity, max: -Infinity },\n    5: { min: Infinity, max: -Infinity },\n    6: { min: Infinity, max: -Infinity },\n    7: { min: Infinity, max: -Infinity },\n  };\n\n  for (const item of items) {\n    for (const key of numericKeys) {\n      const val = item[key];\n      if (typeof val === 'number' && Number.isFinite(val)) {\n        if (val < minMax[key].min) minMax[key].min = val;\n        if (val > minMax[key].max) minMax[key].max = val;\n      }\n    }\n  }\n\n  const normalized: FinanceRankingUpdateResponse[] = items.map((item) => {\n    const normalize = (key: 1 | 2 | 3 | 4 | 5 | 6 | 7): number => {\n      const val = item[key];\n      const { min, max } = minMax[key];\n      if (typeof val !== 'number' || !Number.isFinite(val) || min === Infinity || !Number.isFinite(min)) {\n        return 0;\n      }\n      if (max === min) {\n        return 100;\n      }\n      return ((val - min) / (max - min)) * 100;\n    };\n\n    return [\n      item[0],\n      normalize(1),\n      normalize(2),\n      normalize(3),\n      normalize(4),\n      normalize(5),\n      normalize(6),\n      normalize(7),\n      item[8],\n      item[9],\n      item[10],\n      item[11],\n      item[12],\n      item[13],\n    ] as FinanceRankingUpdateResponse;\n  });\n\n  return normalized.sort((a, b) => b[7] - a[7]);",
           "cases": [
             {
               "args": [
@@ -4734,17 +4734,17 @@
             {
               "args": [
                 "\"tech\"",
-                "{ \"tech\": [[\"AAPL\", 10, 20, 30, 40, 50, 60, 70]] }"
+                "{ \"tech\": [[\"AAPL\", 10, 20, 30, 40, 50, 60, 70, 0, 0, 0, 0, 0, 0]] }"
               ],
-              "expected": "[[\"AAPL\", 100, 100, 100, 100, 100, 100, 100]]",
+              "expected": "[[\"AAPL\", 100, 100, 100, 100, 100, 100, 100, 0, 0, 0, 0, 0, 0]]",
               "name": "handles single item with max equal to min"
             },
             {
               "args": [
                 "\"tech\"",
-                "{ \"tech\": [[\"AAPL\", 10, 20, 30, 40, 50, 60, 70], [\"MSFT\", 20, 30, 40, 50, 60, 70, 80]] }"
+                "{ \"tech\": [[\"AAPL\", 10, 20, 30, 40, 50, 60, 70, 0, 0, 0, 0, 0, 0], [\"MSFT\", 20, 30, 40, 50, 60, 70, 80, 0, 0, 0, 0, 0, 0]] }"
               ],
-              "expected": "[[\"MSFT\", 100, 100, 100, 100, 100, 100, 100], [\"AAPL\", 0, 0, 0, 0, 0, 0, 0]]",
+              "expected": "[[\"MSFT\", 100, 100, 100, 100, 100, 100, 100, 0, 0, 0, 0, 0, 0], [\"AAPL\", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]",
               "name": "calculates min-max normalized percentages and sorts descending by score"
             },
             {
@@ -5315,7 +5315,7 @@
         },
         "94ec0572-4d3a-41b7-91c7-a313d4e13c8b": {
           "aiDrafted": true,
-          "body": "const entries = rankingMap[id];\n  if (!entries) return undefined;\n\n  const filtered = entries.filter((row) => typeof row[0] === 'string' && !/\\d/.test(row[0]));\n  if (filtered.length === 0) return [];\n\n  const indices: Array<1 | 2 | 3 | 4 | 5 | 6 | 7> = [1, 2, 3, 4, 5, 6, 7];\n  const minMax: Record<number, { min: number; max: number }> = {};\n\n  for (const idx of indices) {\n    let min = Infinity;\n    let max = -Infinity;\n    for (const row of filtered) {\n      const val = row[idx];\n      if (typeof val === 'number' && Number.isFinite(val)) {\n        if (val < min) min = val;\n        if (val > max) max = val;\n      }\n    }\n    if (min === Infinity) {\n      min = 0;\n      max = 0;\n    }\n    minMax[idx] = { min, max };\n  }\n\n  const normalized: FinanceRankingUpdateResponse[] = filtered.map((row) => {\n    const newRow: FinanceRankingUpdateResponse = [row[0], 0, 0, 0, 0, 0, 0, 0];\n    for (const idx of indices) {\n      const { min, max } = minMax[idx];\n      const val = row[idx];\n      if (typeof val !== 'number' || !Number.isFinite(val)) {\n        newRow[idx] = NaN;\n      } else if (max === min) {\n        newRow[idx] = 0;\n      } else {\n        newRow[idx] = ((val - min) / (max - min)) * 100;\n      }\n    }\n    return newRow;\n  });\n\n  return normalized.sort((a, b) => {\n    const av = a[7];\n    const bv = b[7];\n    if (!Number.isFinite(av) && !Number.isFinite(bv)) return 0;\n    if (!Number.isFinite(av)) return 1;\n    if (!Number.isFinite(bv)) return -1;\n    return bv - av;\n  });",
+          "body": "const entries = rankingMap[id];\n  if (!entries) return undefined;\n\n  const filtered = entries.filter((row) => typeof row[0] === 'string' && !/\\d/.test(row[0]));\n  if (filtered.length === 0) return [];\n\n  const indices: Array<1 | 2 | 3 | 4 | 5 | 6 | 7> = [1, 2, 3, 4, 5, 6, 7];\n  const minMax: Record<number, { min: number; max: number }> = {};\n\n  for (const idx of indices) {\n    let min = Infinity;\n    let max = -Infinity;\n    for (const row of filtered) {\n      const val = row[idx];\n      if (typeof val === 'number' && Number.isFinite(val)) {\n        if (val < min) min = val;\n        if (val > max) max = val;\n      }\n    }\n    if (min === Infinity) {\n      min = 0;\n      max = 0;\n    }\n    minMax[idx] = { min, max };\n  }\n\n  const normalized: FinanceRankingUpdateResponse[] = filtered.map((row) => {\n    const newRow: FinanceRankingUpdateResponse = [row[0], 0, 0, 0, 0, 0, 0, 0, row[8], row[9], row[10], row[11], row[12], row[13]];\n    for (const idx of indices) {\n      const { min, max } = minMax[idx];\n      const val = row[idx];\n      if (typeof val !== 'number' || !Number.isFinite(val)) {\n        newRow[idx] = NaN;\n      } else if (max === min) {\n        newRow[idx] = 0;\n      } else {\n        newRow[idx] = ((val - min) / (max - min)) * 100;\n      }\n    }\n    return newRow;\n  });\n\n  return normalized.sort((a, b) => {\n    const av = a[7];\n    const bv = b[7];\n    if (!Number.isFinite(av) && !Number.isFinite(bv)) return 0;\n    if (!Number.isFinite(av)) return 1;\n    if (!Number.isFinite(bv)) return -1;\n    return bv - av;\n  });",
           "cases": [
             {
               "args": [
@@ -5336,17 +5336,17 @@
             {
               "args": [
                 "\"AAA\"",
-                "{ \"AAA\": [[\"A\", 0, 5, 10, 2, 4, 8, 1], [\"B\", 10, 5, 20, 8, 4, 8, 3]] }"
+                "{ \"AAA\": [[\"A\", 0, 5, 10, 2, 4, 8, 1, 0, 0, 0, 0, 0, 0], [\"B\", 10, 5, 20, 8, 4, 8, 3, 0, 0, 0, 0, 0, 0]] }"
               ],
-              "expected": "[[\"B\", 100, 0, 100, 100, 0, 0, 100], [\"A\", 0, 0, 0, 0, 0, 0, 0]]",
+              "expected": "[[\"B\", 100, 0, 100, 100, 0, 0, 100, 0, 0, 0, 0, 0, 0], [\"A\", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]",
               "name": "normalizes and sorts by score descending"
             },
             {
               "args": [
                 "\"N\"",
-                "{ \"N\": [[\"A1\", 1, 2, 3, 4, 5, 6, 7], [\"B\", 10, 20, 30, 40, 50, 60, 70]] }"
+                "{ \"N\": [[\"A1\", 1, 2, 3, 4, 5, 6, 7, 0, 0, 0, 0, 0, 0], [\"B\", 10, 20, 30, 40, 50, 60, 70, 0, 0, 0, 0, 0, 0]] }"
               ],
-              "expected": "[[\"B\", 0, 0, 0, 0, 0, 0, 0]]",
+              "expected": "[[\"B\", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]",
               "name": "filters out symbols containing digits"
             }
           ],
