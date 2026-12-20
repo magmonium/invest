@@ -4568,6 +4568,52 @@
           },
           "tier": "feature"
         },
+        "190640ba-1099-470c-9696-372ba4cedf2d": {
+          "aiDrafted": true,
+          "body": "const day = dashboard?.nifty?.day;\nif (day === undefined || day === null) return 'NIFTY 100';\nreturn `NIFTY 100 ${day > 0 ? '+' : ''}${day.toFixed(2)}%`;",
+          "cases": [
+            {
+              "args": [
+                "{\"nifty\": {\"value\": 1, \"day\": 0.4234, \"week\": 0}, \"midcap\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"smallcap\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"gold\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"silver\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"portfolio\": {\"value\": 1, \"day\": 0, \"week\": 0}}"
+              ],
+              "expected": "'NIFTY 100 +0.42%'",
+              "name": "signs a gain"
+            },
+            {
+              "args": [
+                "{\"nifty\": {\"value\": 1, \"day\": -1.5, \"week\": 0}, \"midcap\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"smallcap\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"gold\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"silver\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"portfolio\": {\"value\": 1, \"day\": 0, \"week\": 0}}"
+              ],
+              "expected": "'NIFTY 100 -1.50%'",
+              "name": "keeps a loss's minus"
+            },
+            {
+              "args": [
+                "undefined"
+              ],
+              "expected": "'NIFTY 100'",
+              "name": "falls back before the dashboard loads"
+            }
+          ],
+          "description": "Tab subtitle of the instrument page: NIFTY 100's 1-day % change from the dashboard, signed.",
+          "id": "190640ba-1099-470c-9696-372ba4cedf2d",
+          "name": "niftyDayTabSubtitle",
+          "params": [
+            {
+              "acceptsUndefined": true,
+              "cardinality": "one",
+              "dataType": {
+                "shapeId": "d915fca1-7809-4470-8692-899dcaec5c57",
+                "type": "shape"
+              },
+              "id": "9e483d0a-46c3-43fc-8670-e6876d8cc99a",
+              "name": "dashboard"
+            }
+          ],
+          "returnCardinality": "one",
+          "returnType": {
+            "type": "string"
+          }
+        },
         "1bb2ad2a-903f-478f-a787-d77658b47a65": {
           "aiDrafted": true,
           "body": "if (!industry) return industryMap ?? {};\n  return { ...(industryMap ?? {}), [key]: industry };",
@@ -14097,6 +14143,12 @@
           "args": [],
           "id": "77df4cfd-bcb6-404c-b7fe-0e33b397abbb",
           "methodId": "63f7e719-8d3e-48f3-9ecc-0866b96f4615",
+          "when": "once"
+        },
+        {
+          "args": [],
+          "id": "c732451e-74e6-4a54-9fdc-8648ff799dd6",
+          "methodId": "f4b24e25-b956-4270-9153-6baeeb28a029",
           "when": "once"
         }
       ],
