@@ -25,24 +25,13 @@
         "childrens": [],
         "configs": {},
         "id": "144ddda3-51d1-4706-a88a-25242a0be0f7",
-        "parentId": "4eea48ee-f995-4768-9df0-453bbc857e0f",
-        "screenId": "d10a19c9-8f19-4215-ac7d-473fba34e7c2",
-        "screenInputs": {
-          "25eccd3a-679b-4a2b-8a27-d1e6def9a91f": {
-            "kind": "static",
-            "value": "NIFTY 100"
-          },
-          "39757484-69ff-4f2d-9dd4-7e0b043a5cc2": {
-            "enumId": "4bc51fb3-db70-4ead-ac0d-c48ae741522d",
-            "kind": "enum-member",
-            "memberId": "f15c37e5-a3a7-47e0-8566-e89cb4be974e"
-          }
-        },
+        "parentId": "dddddddd-0000-4000-8000-000000000001",
+        "screenId": "503bac8d-7745-4b9c-8b16-09333793c307",
         "type": "screen"
       },
       "4eea48ee-f995-4768-9df0-453bbc857e0f": {
         "childrens": [
-          "144ddda3-51d1-4706-a88a-25242a0be0f7"
+          "dddddddd-0000-4000-8000-000000000001"
         ],
         "configs": {},
         "id": "4eea48ee-f995-4768-9df0-453bbc857e0f",
@@ -62,7 +51,7 @@
           }
         },
         "id": "956c4925-41ab-444a-b9d1-9400dc1b3d43",
-        "parentId": "cf80f709-7ded-43e0-8676-821a7bcdda87",
+        "parentId": "dddddddd-0000-4000-8000-000000000002",
         "screenId": "27501aeb-64c9-4d8f-8265-feb47e395863",
         "screenInputs": {
           "947f79a5-8f45-40ed-9452-1ec85b7a4d82": {
@@ -78,7 +67,7 @@
       },
       "cf80f709-7ded-43e0-8676-821a7bcdda87": {
         "childrens": [
-          "956c4925-41ab-444a-b9d1-9400dc1b3d43"
+          "dddddddd-0000-4000-8000-000000000002"
         ],
         "configs": {},
         "id": "cf80f709-7ded-43e0-8676-821a7bcdda87",
@@ -93,6 +82,30 @@
         "configs": {},
         "id": "d541a1f1-d9a3-4ab9-8741-43d89b482022",
         "type": "section"
+      },
+      "dddddddd-0000-4000-8000-000000000001": {
+        "childrens": [
+          "144ddda3-51d1-4706-a88a-25242a0be0f7"
+        ],
+        "configs": {
+          "md": "12",
+          "xs": "12"
+        },
+        "id": "dddddddd-0000-4000-8000-000000000001",
+        "parentId": "4eea48ee-f995-4768-9df0-453bbc857e0f",
+        "type": "col"
+      },
+      "dddddddd-0000-4000-8000-000000000002": {
+        "childrens": [
+          "956c4925-41ab-444a-b9d1-9400dc1b3d43"
+        ],
+        "configs": {
+          "md": "12",
+          "xs": "12"
+        },
+        "id": "dddddddd-0000-4000-8000-000000000002",
+        "parentId": "cf80f709-7ded-43e0-8676-821a7bcdda87",
+        "type": "col"
       }
     },
     "labelSamples": {},
