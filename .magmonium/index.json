@@ -5186,16 +5186,17 @@
         },
         "87911e2f-c3eb-4d98-aeaf-60e6dad0a00e": {
           "aiDrafted": true,
-          "body": "const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);\n  const round = (v: number): number => Math.round(v * 10) / 10;\n  const rows = (rankingMap[id] ?? [])\n    .filter((r) => num(r[8]) && num(r[9]) && num(r[11]) && num(r[12]))\n    .map((r) => ({ symbol: r[0], short: round((r[8] as number) + (r[9] as number)), long: round((r[11] as number) + (r[12] as number)) }));\n  const inQuadrant = rows.filter((r) =>\n    quadrant === 'leading' ? r.short >= 0 && r.long >= 0\n    : quadrant === 'improving' ? r.short >= 0 && r.long < 0\n    : quadrant === 'weakening' ? r.short < 0 && r.long >= 0\n    : quadrant === 'lagging' ? r.short < 0 && r.long < 0\n    : false);\n  const key = (r: { short: number; long: number }): number =>\n    quadrant === 'leading' ? -(r.short + r.long)\n    : quadrant === 'improving' ? -r.short\n    : quadrant === 'weakening' ? r.short\n    : r.short + r.long;\n  const sorted = [...inQuadrant].sort((a, b) => key(a) - key(b));\n  return limit > 0 ? sorted.slice(0, limit) : sorted;",
+          "body": "const held = new Set((holdings ?? []).map((h) => h.symbol));\n  const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);\n  const round = (v: number): number => Math.round(v * 10) / 10;\n  const rows = (rankingMap[id] ?? [])\n    .filter((r) => num(r[8]) && num(r[9]) && num(r[11]) && num(r[12]))\n    .map((r) => ({ symbol: r[0], short: round((r[8] as number) + (r[9] as number)), long: round((r[11] as number) + (r[12] as number)) }));\n  const inQuadrant = rows.filter((r) =>\n    quadrant === 'leading' ? r.short >= 0 && r.long >= 0\n    : quadrant === 'improving' ? r.short >= 0 && r.long < 0\n    : quadrant === 'weakening' ? r.short < 0 && r.long >= 0\n    : quadrant === 'lagging' ? r.short < 0 && r.long < 0\n    : false);\n  const key = (r: { short: number; long: number }): number =>\n    quadrant === 'leading' ? -(r.short + r.long)\n    : quadrant === 'improving' ? -r.short\n    : quadrant === 'weakening' ? r.short\n    : r.short + r.long;\n  const sorted = [...inQuadrant].sort((a, b) => key(a) - key(b)).map((r) => ({ ...r, ownedIcon: held.has(r.symbol) ? 'account_balance_wallet' : '' }));\n  return limit > 0 ? sorted.slice(0, limit) : sorted;",
           "cases": [
             {
               "args": [
                 "\"N\"",
                 "{ \"N\": [[\"AAA\", 0, 0, 0, 0, 0, 0, 50, 1, 2, 0, 5, 6, 0], [\"BBB\", 0, 0, 0, 0, 0, 0, 50, 3, 4, 0, 1, 1, 0], [\"CCC\", 0, 0, 0, 0, 0, 0, 50, 1, 1, 0, -5, -6, 0], [\"DDD\", 0, 0, 0, 0, 0, 0, 50, -1, -2, 0, 3, 4, 0], [\"EEE\", 0, 0, 0, 0, 0, 0, 50, -2, -2, 0, -1, -1, 0]] }",
                 "\"leading\"",
-                "0"
+                "0",
+                "[{ symbol: \"AAA\", id: \"1\", quantity: 2, price: 10, heldAt: \"2026-01-01\" }]"
               ],
-              "expected": "[{ symbol: \"AAA\", short: 3, long: 11 }, { symbol: \"BBB\", short: 7, long: 2 }]",
+              "expected": "[{ symbol: \"AAA\", short: 3, long: 11, ownedIcon: \"account_balance_wallet\" }, { symbol: \"BBB\", short: 7, long: 2, ownedIcon: \"\" }]",
               "name": "leading, strongest first"
             },
             {
@@ -5203,9 +5204,10 @@
                 "\"N\"",
                 "{ \"N\": [[\"AAA\", 0, 0, 0, 0, 0, 0, 50, 1, 2, 0, 5, 6, 0], [\"BBB\", 0, 0, 0, 0, 0, 0, 50, 3, 4, 0, 1, 1, 0], [\"CCC\", 0, 0, 0, 0, 0, 0, 50, 1, 1, 0, -5, -6, 0], [\"DDD\", 0, 0, 0, 0, 0, 0, 50, -1, -2, 0, 3, 4, 0], [\"EEE\", 0, 0, 0, 0, 0, 0, 50, -2, -2, 0, -1, -1, 0]] }",
                 "\"leading\"",
-                "1"
+                "1",
+                "undefined"
               ],
-              "expected": "[{ symbol: \"AAA\", short: 3, long: 11 }]",
+              "expected": "[{ symbol: \"AAA\", short: 3, long: 11, ownedIcon: \"\" }]",
               "name": "limit cuts the list"
             },
             {
@@ -5213,9 +5215,10 @@
                 "\"N\"",
                 "{ \"N\": [[\"AAA\", 0, 0, 0, 0, 0, 0, 50, 1, 2, 0, 5, 6, 0], [\"BBB\", 0, 0, 0, 0, 0, 0, 50, 3, 4, 0, 1, 1, 0], [\"CCC\", 0, 0, 0, 0, 0, 0, 50, 1, 1, 0, -5, -6, 0], [\"DDD\", 0, 0, 0, 0, 0, 0, 50, -1, -2, 0, 3, 4, 0], [\"EEE\", 0, 0, 0, 0, 0, 0, 50, -2, -2, 0, -1, -1, 0]] }",
                 "\"weakening\"",
-                "8"
+                "8",
+                "undefined"
               ],
-              "expected": "[{ symbol: \"DDD\", short: -3, long: 7 }]",
+              "expected": "[{ symbol: \"DDD\", short: -3, long: 7, ownedIcon: \"\" }]",
               "name": "improving, weakening, lagging"
             },
             {
@@ -5223,13 +5226,14 @@
                 "\"X\"",
                 "{}",
                 "\"leading\"",
-                "8"
+                "8",
+                "undefined"
               ],
               "expected": "[]",
               "name": "missing id answers empty"
             }
           ],
-          "description": "Stocks of one momentum quadrant (short = weekly + monthly %, long = half-yearly + yearly %), strongest first, at most `limit` (0 = all).",
+          "description": "Stocks of one momentum quadrant (short = weekly + monthly %, long = half-yearly + yearly %), strongest first, at most `limit` (0 = all). ownedIcon names the wallet glyph for a held symbol.",
           "id": "87911e2f-c3eb-4d98-aeaf-60e6dad0a00e",
           "name": "momentumQuadrant",
           "params": [
@@ -5265,6 +5269,16 @@
               },
               "id": "0c9db17e-5980-4d21-8552-7f40f5321305",
               "name": "limit"
+            },
+            {
+              "acceptsUndefined": true,
+              "cardinality": "many",
+              "dataType": {
+                "shapeId": "4e87c8bf-4512-4d6a-a442-4f2f63d07b33",
+                "type": "shape"
+              },
+              "id": "0a0416e3-ee48-4e3b-973c-07b394a40153",
+              "name": "holdings"
             }
           ],
           "returnCardinality": "many",
@@ -5430,30 +5444,43 @@
         },
         "aa380f1b-6571-4aa9-b319-87aa8873bda7": {
           "aiDrafted": true,
-          "body": "const col = 8 + Math.min(Math.max(Math.trunc(timeframe ?? 1), 0), 4);\n  const items = (rankingMap[id] ?? [])\n    .flatMap((r) => {\n      const v: unknown = r[col];\n      return typeof v === 'number' && Number.isFinite(v) ? [{ symbol: r[0], pct: v }] : [];\n    })\n    .sort((a, b) => b.pct - a.pct);\n  const max = items.reduce((m, r) => Math.max(m, Math.abs(r.pct)), 0);\n  const ranked = items.map((r, i) => ({\n    rank: i + 1,\n    symbol: r.symbol,\n    pct: Math.round(r.pct * 10) / 10,\n    heat: max > 0 ? Math.round(((r.pct + max) / (2 * max)) * 100) : 50,\n  }));\n  return showAll || ranked.length <= 15 ? ranked : [...ranked.slice(0, 10), ...ranked.slice(-5)];",
+          "body": "const held = new Set((holdings ?? []).map((h) => h.symbol));\n  const col = 8 + Math.min(Math.max(Math.trunc(timeframe ?? 1), 0), 4);\n  const items = (rankingMap[id] ?? [])\n    .flatMap((r) => {\n      const v: unknown = r[col];\n      return typeof v === 'number' && Number.isFinite(v) ? [{ symbol: r[0], pct: v }] : [];\n    })\n    .sort((a, b) => b.pct - a.pct);\n  const max = items.reduce((m, r) => Math.max(m, Math.abs(r.pct)), 0);\n  const ranked = items.map((r, i) => ({\n    rank: i + 1,\n    symbol: r.symbol,\n    pct: Math.round(r.pct * 10) / 10,\n    heat: max > 0 ? Math.round(((r.pct + max) / (2 * max)) * 100) : 50,\n    ownedIcon: held.has(r.symbol) ? 'account_balance_wallet' : '',\n  }));\n  return showAll || ranked.length <= 15 ? ranked : [...ranked.slice(0, 10), ...ranked.slice(-5)];",
           "cases": [
             {
               "args": [
                 "\"N\"",
                 "{ \"N\": [[\"AAA\", 0, 0, 0, 0, 0, 0, 50, 1, 2, 0, 5, 6, 0], [\"BBB\", 0, 0, 0, 0, 0, 0, 50, 3, 4, 0, 1, 1, 0], [\"CCC\", 0, 0, 0, 0, 0, 0, 50, 1, 1, 0, -5, -6, 0], [\"DDD\", 0, 0, 0, 0, 0, 0, 50, -1, -2, 0, 3, 4, 0], [\"EEE\", 0, 0, 0, 0, 0, 0, 50, -2, -2, 0, -1, -1, 0]] }",
                 "1",
-                "false"
+                "false",
+                "[{ symbol: \"AAA\", id: \"1\", quantity: 2, price: 10, heldAt: \"2026-01-01\" }]"
               ],
-              "expected": "[{ rank: 1, symbol: \"BBB\", pct: 4, heat: 100 }, { rank: 2, symbol: \"AAA\", pct: 2, heat: 75 }, { rank: 3, symbol: \"CCC\", pct: 1, heat: 63 }, { rank: 4, symbol: \"DDD\", pct: -2, heat: 25 }, { rank: 5, symbol: \"EEE\", pct: -2, heat: 25 }]",
-              "name": "monthly, best first"
+              "expected": "[{ rank: 1, symbol: \"BBB\", pct: 4, heat: 100, ownedIcon: \"\" }, { rank: 2, symbol: \"AAA\", pct: 2, heat: 75, ownedIcon: \"account_balance_wallet\" }, { rank: 3, symbol: \"CCC\", pct: 1, heat: 63, ownedIcon: \"\" }, { rank: 4, symbol: \"DDD\", pct: -2, heat: 25, ownedIcon: \"\" }, { rank: 5, symbol: \"EEE\", pct: -2, heat: 25, ownedIcon: \"\" }]",
+              "name": "monthly, best first, AAA held"
             },
             {
               "args": [
                 "\"X\"",
                 "{}",
                 "1",
-                "false"
+                "false",
+                "[]"
               ],
               "expected": "[]",
               "name": "missing id"
+            },
+            {
+              "args": [
+                "\"N\"",
+                "{ \"N\": [[\"AAA\", 0, 0, 0, 0, 0, 0, 50, 1, 2, 0, 5, 6, 0]] }",
+                "1",
+                "false",
+                "undefined"
+              ],
+              "expected": "[{ rank: 1, symbol: \"AAA\", pct: 2, heat: 100, ownedIcon: \"\" }]",
+              "name": "holdings not loaded"
             }
           ],
-          "description": "Ranks stocks by one timeframe's % return (0 weekly … 4 yearly): top 10 and bottom 5, or all when showAll; heat is 0–100 around zero.",
+          "description": "Ranks stocks by one timeframe's % return (0 weekly … 4 yearly): top 10 and bottom 5, or all when showAll; heat is 0–100 around zero; ownedIcon names the wallet glyph for a held symbol.",
           "id": "aa380f1b-6571-4aa9-b319-87aa8873bda7",
           "name": "momentumLeaderboard",
           "params": [
@@ -5489,6 +5516,16 @@
               },
               "id": "be2900ad-1921-4a32-9d41-2b5d07c6c020",
               "name": "showAll"
+            },
+            {
+              "acceptsUndefined": true,
+              "cardinality": "many",
+              "dataType": {
+                "shapeId": "4e87c8bf-4512-4d6a-a442-4f2f63d07b33",
+                "type": "shape"
+              },
+              "id": "9666f796-0222-4244-b930-4c8518aeb08f",
+              "name": "holdings"
             }
           ],
           "returnCardinality": "many",
@@ -7755,6 +7792,14 @@
               },
               "id": "5c4e3a0a-ed01-463c-8b4b-d198a35072fb",
               "name": "long"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "52fad3ea-8b67-467b-80fd-8170a3716800",
+              "name": "ownedIcon"
             }
           ],
           "name": "momentum-row"
@@ -8244,6 +8289,14 @@
               },
               "id": "0b3e9207-676b-4538-bb6b-c2e3e079c192",
               "name": "heat"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "0db8966c-2a41-4000-92f7-d8a32932e433",
+              "name": "ownedIcon"
             }
           ],
           "name": "leaderboard-row"
@@ -14071,6 +14124,12 @@
         },
         "68cd7608-ff69-414e-b645-91e4d02e450a": {
           "args": {
+            "0a0416e3-ee48-4e3b-973c-07b394a40153": {
+              "path": [
+                "e983404e-8305-463d-8d7e-373ab26e058a"
+              ],
+              "source": "path"
+            },
             "0b3499eb-2063-4ac9-a53d-39bbc24ffa4f": {
               "source": "fixed",
               "value": "lagging"
@@ -14117,6 +14176,12 @@
         },
         "851146e0-bbf6-4265-9a93-817fbed6865e": {
           "args": {
+            "0a0416e3-ee48-4e3b-973c-07b394a40153": {
+              "path": [
+                "e983404e-8305-463d-8d7e-373ab26e058a"
+              ],
+              "source": "path"
+            },
             "0b3499eb-2063-4ac9-a53d-39bbc24ffa4f": {
               "source": "fixed",
               "value": "improving"
@@ -14153,6 +14218,12 @@
         },
         "9bf6a8a4-7ca2-46ff-acc7-be73d8e58123": {
           "args": {
+            "0a0416e3-ee48-4e3b-973c-07b394a40153": {
+              "path": [
+                "e983404e-8305-463d-8d7e-373ab26e058a"
+              ],
+              "source": "path"
+            },
             "0b3499eb-2063-4ac9-a53d-39bbc24ffa4f": {
               "source": "fixed",
               "value": "weakening"
@@ -14220,6 +14291,12 @@
         },
         "c81e0d33-900b-4884-a89e-49f7bf564a47": {
           "args": {
+            "0a0416e3-ee48-4e3b-973c-07b394a40153": {
+              "path": [
+                "e983404e-8305-463d-8d7e-373ab26e058a"
+              ],
+              "source": "path"
+            },
             "0b3499eb-2063-4ac9-a53d-39bbc24ffa4f": {
               "source": "fixed",
               "value": "leading"
@@ -14256,6 +14333,12 @@
             "7271ef09-b304-4ab5-bd2a-b6a5b559f319": {
               "path": [
                 "36c5f927-734f-424d-acf0-6e316466034a"
+              ],
+              "source": "path"
+            },
+            "9666f796-0222-4244-b930-4c8518aeb08f": {
+              "path": [
+                "e983404e-8305-463d-8d7e-373ab26e058a"
               ],
               "source": "path"
             },
