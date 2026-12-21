@@ -1,0 +1,148 @@
+{
+  "meta": {
+    "featureId": "bbad551b-72b3-4fde-86f9-afa810cbc40c",
+    "id": "5caa1514-4a09-43a3-8d14-2872dc8410e6",
+    "kind": "feature",
+    "name": "health"
+  },
+  "state": {
+    "controlMap": {
+      "09a82837-ad53-4e93-9211-bf4daba92256": {
+        "childrens": [
+          "2f3a0d6b-b9a0-46ed-a39e-b32774f46f9e"
+        ],
+        "configs": {},
+        "id": "09a82837-ad53-4e93-9211-bf4daba92256",
+        "parentId": "e046f042-dd6f-4e51-b728-40f655c6032a",
+        "type": "row"
+      },
+      "0a061d9d-89d6-4a2d-8a42-02cbce32b316": {
+        "childrens": [
+          "bd5d5f10-3f3f-49bb-be51-c5ef11682654"
+        ],
+        "configs": {},
+        "id": "0a061d9d-89d6-4a2d-8a42-02cbce32b316",
+        "parentId": "bc5f1412-f442-4a2d-9ede-bedb3e3f64e5",
+        "type": "row"
+      },
+      "2f3a0d6b-b9a0-46ed-a39e-b32774f46f9e": {
+        "childrens": [
+          "a1239883-2e6d-46eb-86df-af7fb0b11ae4"
+        ],
+        "configs": {
+          "md": "12",
+          "xs": "12"
+        },
+        "id": "2f3a0d6b-b9a0-46ed-a39e-b32774f46f9e",
+        "parentId": "09a82837-ad53-4e93-9211-bf4daba92256",
+        "type": "col"
+      },
+      "36479d50-d80a-4b82-a930-139d89ae9f9c": {
+        "childrens": [
+          "98560aeb-d2b3-4f62-87d8-09d2f8d11003"
+        ],
+        "configs": {
+          "variant": "noBorder"
+        },
+        "id": "36479d50-d80a-4b82-a930-139d89ae9f9c",
+        "parentId": "bd5d5f10-3f3f-49bb-be51-c5ef11682654",
+        "type": "section"
+      },
+      "510da3eb-ed02-4f10-b17e-08bcb6de3c72": {
+        "childrens": [],
+        "configs": {},
+        "id": "510da3eb-ed02-4f10-b17e-08bcb6de3c72",
+        "parentId": "c6d457c2-d4dd-4e27-9c8c-fcc09f304ec7",
+        "type": "branch_arm",
+        "variants": [
+          {
+            "id": "094e928d-e800-4487-b712-0a89cb19db66",
+            "join": "and"
+          }
+        ]
+      },
+      "9211da3e-e4f7-4e87-afe1-9c2c23b03432": {
+        "childrens": [
+          "c6d457c2-d4dd-4e27-9c8c-fcc09f304ec7"
+        ],
+        "configs": {},
+        "id": "9211da3e-e4f7-4e87-afe1-9c2c23b03432",
+        "type": "section"
+      },
+      "98560aeb-d2b3-4f62-87d8-09d2f8d11003": {
+        "childrens": [],
+        "configs": {
+          "label": "portfolio-health"
+        },
+        "id": "98560aeb-d2b3-4f62-87d8-09d2f8d11003",
+        "parentId": "36479d50-d80a-4b82-a930-139d89ae9f9c",
+        "type": "section_header"
+      },
+      "a1239883-2e6d-46eb-86df-af7fb0b11ae4": {
+        "childrens": [],
+        "configs": {
+          "count": 4,
+          "shape": "card"
+        },
+        "id": "a1239883-2e6d-46eb-86df-af7fb0b11ae4",
+        "parentId": "2f3a0d6b-b9a0-46ed-a39e-b32774f46f9e",
+        "type": "skeleton"
+      },
+      "bc5f1412-f442-4a2d-9ede-bedb3e3f64e5": {
+        "armKind": "default",
+        "childrens": [
+          "0a061d9d-89d6-4a2d-8a42-02cbce32b316"
+        ],
+        "configs": {},
+        "id": "bc5f1412-f442-4a2d-9ede-bedb3e3f64e5",
+        "parentId": "c6d457c2-d4dd-4e27-9c8c-fcc09f304ec7",
+        "type": "branch_arm"
+      },
+      "bd5d5f10-3f3f-49bb-be51-c5ef11682654": {
+        "childrens": [
+          "36479d50-d80a-4b82-a930-139d89ae9f9c"
+        ],
+        "configs": {
+          "md": "12",
+          "xs": "12"
+        },
+        "id": "bd5d5f10-3f3f-49bb-be51-c5ef11682654",
+        "parentId": "0a061d9d-89d6-4a2d-8a42-02cbce32b316",
+        "type": "col"
+      },
+      "c6d457c2-d4dd-4e27-9c8c-fcc09f304ec7": {
+        "childrens": [
+          "e046f042-dd6f-4e51-b728-40f655c6032a",
+          "510da3eb-ed02-4f10-b17e-08bcb6de3c72",
+          "bc5f1412-f442-4a2d-9ede-bedb3e3f64e5"
+        ],
+        "configs": {},
+        "id": "c6d457c2-d4dd-4e27-9c8c-fcc09f304ec7",
+        "parentId": "9211da3e-e4f7-4e87-afe1-9c2c23b03432",
+        "type": "variant_branch"
+      },
+      "e046f042-dd6f-4e51-b728-40f655c6032a": {
+        "childrens": [
+          "09a82837-ad53-4e93-9211-bf4daba92256"
+        ],
+        "configs": {},
+        "id": "e046f042-dd6f-4e51-b728-40f655c6032a",
+        "parentId": "c6d457c2-d4dd-4e27-9c8c-fcc09f304ec7",
+        "type": "branch_arm",
+        "variants": [
+          {
+            "id": "__busy__",
+            "join": "and"
+          }
+        ]
+      }
+    },
+    "labelSamples": {},
+    "pathSamples": {},
+    "rootControlIds": [
+      "9211da3e-e4f7-4e87-afe1-9c2c23b03432"
+    ],
+    "selectedLayerId": 0
+  },
+  "v": 33
+}
