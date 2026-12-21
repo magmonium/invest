@@ -10422,6 +10422,30 @@
         }
       },
       "variants": {
+        "094e928d-e800-4487-b712-0a89cb19db66": {
+          "id": "094e928d-e800-4487-b712-0a89cb19db66",
+          "name": "no_portfolio",
+          "rule": {
+            "children": [
+              {
+                "id": "rn1985",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": ""
+                },
+                "operator": "not_exists",
+                "path": [
+                  "443aba23-a361-4aa3-868a-479123e6cf06"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rn1984",
+            "kind": "group",
+            "negated": false
+          }
+        },
         "5be67125-4073-41b2-86e2-5c06f8314f24": {
           "id": "5be67125-4073-41b2-86e2-5c06f8314f24",
           "name": "is_sell",
@@ -10878,32 +10902,6 @@
           "id": "6c591b33-f4a0-40c1-83a0-dea14f67717b",
           "kind": "plain",
           "name": "direction"
-        }
-      },
-      "variants": {
-        "922fb4a0-0d32-415a-bd41-51346017dc12": {
-          "id": "922fb4a0-0d32-415a-bd41-51346017dc12",
-          "name": "no_portfolio",
-          "rule": {
-            "children": [
-              {
-                "id": "rn1985",
-                "kind": "check",
-                "operand": {
-                  "kind": "literal",
-                  "value": ""
-                },
-                "operator": "not_exists",
-                "path": [
-                  "443aba23-a361-4aa3-868a-479123e6cf06"
-                ]
-              }
-            ],
-            "connective": "all",
-            "id": "rn1984",
-            "kind": "group",
-            "negated": false
-          }
         }
       }
     },
