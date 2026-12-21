@@ -15155,6 +15155,101 @@
       "id": "cb7dc7e8-e3ed-4636-9043-2fe60565ab1a",
       "kind": "feature",
       "name": "portfolio-day"
+    },
+    {
+      "featureId": "bbad551b-72b3-4fde-86f9-afa810cbc40c",
+      "id": "306b4957-9d85-4dc0-89c1-0ff8a3a9b406",
+      "inputs": {
+        "fbf6d369-6198-4d58-aefb-cee6e5ef25f5": {
+          "cardinality": "one",
+          "dataType": {
+            "shapeId": "fdca8068-baf3-4cb6-a5c9-83a2eadcf716",
+            "type": "shape"
+          },
+          "id": "fbf6d369-6198-4d58-aefb-cee6e5ef25f5",
+          "name": "row",
+          "required": true
+        }
+      },
+      "kind": "feature",
+      "name": "action-card",
+      "variants": {
+        "0b88c57d-f9fa-4c85-a78a-8b4ea9033ff4": {
+          "id": "0b88c57d-f9fa-4c85-a78a-8b4ea9033ff4",
+          "name": "needs_cash",
+          "rule": {
+            "children": [
+              {
+                "id": "rn9106",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": 0
+                },
+                "operator": "<",
+                "path": [
+                  "fbf6d369-6198-4d58-aefb-cee6e5ef25f5",
+                  "2d5a7c9e-3f4b-4a0c-9d8e-7f6a5b4c3d03"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rn9105",
+            "kind": "group",
+            "negated": false
+          }
+        },
+        "9b6f9d73-828a-40f3-a649-a0a1318d7304": {
+          "id": "9b6f9d73-828a-40f3-a649-a0a1318d7304",
+          "name": "over_target",
+          "rule": {
+            "children": [
+              {
+                "id": "rn9102",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": "over-target"
+                },
+                "operator": "==",
+                "path": [
+                  "fbf6d369-6198-4d58-aefb-cee6e5ef25f5",
+                  "8bd7a30e-6adc-4e73-b2a1-2ef096adb4e2"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rn9101",
+            "kind": "group",
+            "negated": false
+          }
+        },
+        "d23c59a7-21fa-4850-8a6d-a7cf4ef9d71d": {
+          "id": "d23c59a7-21fa-4850-8a6d-a7cf4ef9d71d",
+          "name": "under_target",
+          "rule": {
+            "children": [
+              {
+                "id": "rn9104",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": "under-target"
+                },
+                "operator": "==",
+                "path": [
+                  "fbf6d369-6198-4d58-aefb-cee6e5ef25f5",
+                  "8bd7a30e-6adc-4e73-b2a1-2ef096adb4e2"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rn9103",
+            "kind": "group",
+            "negated": false
+          }
+        }
+      }
     }
   ],
   "sharedShapes": {},
