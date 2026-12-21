@@ -73,6 +73,29 @@
         "textSource": "dynamic",
         "type": "text"
       },
+      "16bcac72-9930-47ad-87b1-826594f0f16a": {
+        "bindings": {
+          "value": {
+            "path": [
+              "c924d251-9589-4d13-ba28-d7beaa1d2750"
+            ],
+            "root": {
+              "alias": "item",
+              "kind": "alias",
+              "repeatId": "cbcce7f2-3740-4f95-ab39-53ba6406e559"
+            }
+          }
+        },
+        "childrens": [],
+        "configs": {
+          "kind": "level",
+          "label": "current-holding",
+          "primary": true
+        },
+        "id": "16bcac72-9930-47ad-87b1-826594f0f16a",
+        "parentId": "1a6d2280-2d8b-4fef-9ce4-73f74ef1e9da",
+        "type": "scale_mark"
+      },
       "182d36f0-2ef9-4113-bd78-cebc9c82aa2a": {
         "childrens": [
           "d25edd31-61e2-4596-9838-b34317fa3c78"
@@ -81,6 +104,21 @@
         "id": "182d36f0-2ef9-4113-bd78-cebc9c82aa2a",
         "parentId": "8db814eb-c0f9-48c2-8401-6d8d767b58c9",
         "type": "section_table_cell"
+      },
+      "1a6d2280-2d8b-4fef-9ce4-73f74ef1e9da": {
+        "childrens": [
+          "763001ba-48d1-484a-98b6-727936de0792",
+          "16bcac72-9930-47ad-87b1-826594f0f16a"
+        ],
+        "configs": {
+          "caption": true,
+          "format": "number",
+          "label": "quantity",
+          "variant": "inline"
+        },
+        "id": "1a6d2280-2d8b-4fef-9ce4-73f74ef1e9da",
+        "parentId": "be2b147d-7209-4421-bf82-fa3da4051c4b",
+        "type": "scale"
       },
       "2d0b8ed6-49b6-4ff8-9e6d-7d939918d9f2": {
         "bindings": {
@@ -127,6 +165,48 @@
         "id": "5c7ad843-3a4d-4272-9c37-bcbaabecab1b",
         "parentId": "f42e6e2d-2142-451c-bbcc-5ab7159f3e71",
         "type": "flex"
+      },
+      "763001ba-48d1-484a-98b6-727936de0792": {
+        "bindings": {
+          "high": {
+            "path": [
+              "2a7d854f-d232-4bd0-b567-b8898fe4f681"
+            ],
+            "root": {
+              "alias": "item",
+              "kind": "alias",
+              "repeatId": "cbcce7f2-3740-4f95-ab39-53ba6406e559"
+            }
+          },
+          "low": {
+            "path": [
+              "75b42150-069b-4bc2-b57e-2f7fc6145ae6"
+            ],
+            "root": {
+              "alias": "item",
+              "kind": "alias",
+              "repeatId": "cbcce7f2-3740-4f95-ab39-53ba6406e559"
+            }
+          },
+          "value": {
+            "path": [
+              "9c3c79ae-0a2c-4421-b679-d856599229ab"
+            ],
+            "root": {
+              "alias": "item",
+              "kind": "alias",
+              "repeatId": "cbcce7f2-3740-4f95-ab39-53ba6406e559"
+            }
+          }
+        },
+        "childrens": [],
+        "configs": {
+          "kind": "target",
+          "label": "ideal-quantity"
+        },
+        "id": "763001ba-48d1-484a-98b6-727936de0792",
+        "parentId": "1a6d2280-2d8b-4fef-9ce4-73f74ef1e9da",
+        "type": "scale_mark"
       },
       "7e877e59-9fa1-4525-8372-d62cdc741f33": {
         "bindings": {
@@ -221,6 +301,11 @@
             },
             {
               "align": "center",
+              "id": "target",
+              "label": "vs-target"
+            },
+            {
+              "align": "center",
               "defaultSort": true,
               "id": "allocation",
               "label": "allocation",
@@ -261,6 +346,7 @@
           "37777314-6a46-4996-a80d-a54eb13bff97",
           "e58f056f-58c9-4eb8-a4f0-1786da5dabb7",
           "182d36f0-2ef9-4113-bd78-cebc9c82aa2a",
+          "be2b147d-7209-4421-bf82-fa3da4051c4b",
           "d773e122-1095-443d-956e-75de205d7408"
         ],
         "configs": {},
@@ -302,6 +388,15 @@
         ],
         "configs": {},
         "id": "9f49f740-599f-490a-812f-d89c6190e5f2",
+        "parentId": "8db814eb-c0f9-48c2-8401-6d8d767b58c9",
+        "type": "section_table_cell"
+      },
+      "be2b147d-7209-4421-bf82-fa3da4051c4b": {
+        "childrens": [
+          "1a6d2280-2d8b-4fef-9ce4-73f74ef1e9da"
+        ],
+        "configs": {},
+        "id": "be2b147d-7209-4421-bf82-fa3da4051c4b",
         "parentId": "8db814eb-c0f9-48c2-8401-6d8d767b58c9",
         "type": "section_table_cell"
       },
