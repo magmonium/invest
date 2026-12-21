@@ -11055,6 +11055,35 @@
           ],
           "id": "1f3fa0a7-7e1a-418b-bddf-1590bcf43cb4",
           "when": "on-change"
+        },
+        {
+          "args": [],
+          "id": "122f7c2f-9d80-456a-93b5-a28d67d28150",
+          "methodId": "f59073f0-4cb9-4838-9ccd-a23468d9fdfe",
+          "outcome": {
+            "failure": {
+              "screenWrites": [
+                {
+                  "value": {
+                    "kind": "fixed",
+                    "value": "config_failed"
+                  },
+                  "variableId": "503c0436-b10e-4fb8-a0d9-857f349d2d9d"
+                }
+              ]
+            },
+            "success": {
+              "screenWrites": [
+                {
+                  "value": {
+                    "kind": "clear"
+                  },
+                  "variableId": "503c0436-b10e-4fb8-a0d9-857f349d2d9d"
+                }
+              ]
+            }
+          },
+          "when": "once"
         }
       ],
       "featureId": "bbad551b-72b3-4fde-86f9-afa810cbc40c",
@@ -11068,6 +11097,53 @@
           "payload": {
             "cardinality": "one",
             "dataType": "string"
+          }
+        }
+      },
+      "variables": {
+        "503c0436-b10e-4fb8-a0d9-857f349d2d9d": {
+          "cardinality": "one",
+          "dataType": "string",
+          "id": "503c0436-b10e-4fb8-a0d9-857f349d2d9d",
+          "kind": "plain",
+          "name": "configError"
+        }
+      },
+      "variants": {
+        "963d8aa5-2a3d-4af4-a6dc-dff6c047dcb4": {
+          "id": "963d8aa5-2a3d-4af4-a6dc-dff6c047dcb4",
+          "name": "config_failed",
+          "rule": {
+            "children": [
+              {
+                "id": "rn8401",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": ""
+                },
+                "operator": "exists",
+                "path": [
+                  "503c0436-b10e-4fb8-a0d9-857f349d2d9d"
+                ]
+              },
+              {
+                "id": "rn8402",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": ""
+                },
+                "operator": "!=",
+                "path": [
+                  "503c0436-b10e-4fb8-a0d9-857f349d2d9d"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rn8400",
+            "kind": "group",
+            "negated": false
           }
         }
       }
