@@ -8986,7 +8986,7 @@
         },
         "220b7563-8dfe-4833-936a-51abcd3bc1d5": {
           "aiDrafted": true,
-          "body": "const rank: Record<string, number> = { sell: 0, buy: 1, rebalance: 2 };\n  const rows: ActionQueueRow[] = (portfolio?.rebalance ?? [])\n    .filter((r) => r.action === 'buy' || r.action === 'sell' || r.action === 'rebalance')\n    .map((r) => {\n      const over = r.quantity > r.maxQuantity;\n      const under = r.quantity < r.minQuantity;\n      const shares = Math.abs(r.deltaQuantity ?? 0);\n      return {\n        symbol: r.symbol,\n        action: r.action,\n        shares,\n        amount: shares * (r.currentPrice ?? 0),\n        reasonKey: over ? 'over-target' : under ? 'under-target' : 'rebalance-to-ideal',\n        held: r.quantity,\n        limit: over ? r.maxQuantity : r.minQuantity,\n        ideal: r.idealQuantity,\n      };\n    })\n    .sort((a, b) => (rank[a.action] ?? 3) - (rank[b.action] ?? 3) || b.amount - a.amount);\n  const total = rows.reduce((sum, row) => sum + row.amount, 0);\n  return { rows, count: rows.length, total };",
+          "body": "const rank: Record<string, number> = { sell: 0, buy: 1, rebalance: 2 };\n  const rows: ActionQueueRow[] = (portfolio?.rebalance ?? [])\n    .filter((r) => r.action === 'buy' || r.action === 'sell' || r.action === 'rebalance')\n    .map((r) => {\n      const over = r.quantity > r.maxQuantity;\n      const under = r.quantity < r.minQuantity;\n      const change = r.deltaQuantity ?? 0;\n      const shares = Math.abs(change);\n      const cash = -change * (r.currentPrice ?? 0);\n      return {\n        symbol: r.symbol,\n        action: r.action,\n        shares,\n        amount: shares * (r.currentPrice ?? 0),\n        reasonKey: over ? 'over-target' : under ? 'under-target' : 'rebalance-to-ideal',\n        held: r.quantity,\n        limit: over ? r.maxQuantity : r.minQuantity,\n        ideal: r.idealQuantity,\n        change,\n        after: r.quantity + change,\n        cash,\n        cashKey: cash >= 0 ? \"cash-freed\" : \"cash-needed\",\n      };\n    })\n    .sort((a, b) => (rank[a.action] ?? 3) - (rank[b.action] ?? 3) || b.amount - a.amount);\n  const total = rows.reduce((sum, row) => sum + row.amount, 0);\n  return { rows, count: rows.length, total };",
           "cases": [
             {
               "args": [
@@ -9006,21 +9006,21 @@
               "args": [
                 "{\"summary\": {\"strategy\": \"s1\", \"minimumHold\": 0, \"investedValue\": 0, \"currentValue\": 0, \"pnl\": 0, \"pnlPct\": 0, \"cashAvailable\": 0, \"count\": 0, \"buy\": 0, \"sell\": 0, \"rebalance\": 0, \"owned\": 0, \"deferred\": 0, \"fallback\": \"\", \"unclaimedCash\": 0, \"cashAfterPlan\": 0, \"rebalanceZone\": 0}, \"portfolio\": [], \"rebalance\": [{\"symbol\": \"B1\", \"action\": \"buy\", \"quantity\": 10, \"idealQuantity\": 14, \"deltaQuantity\": 4, \"minQuantity\": 14, \"maxQuantity\": 17, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 1000, \"investedValue\": 1000, \"allocationPct\": 10, \"pnl\": 0, \"pnlPct\": 0}, {\"symbol\": \"S1\", \"action\": \"sell\", \"quantity\": 18, \"idealQuantity\": 13, \"deltaQuantity\": -4, \"minQuantity\": 12, \"maxQuantity\": 14, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 1800, \"investedValue\": 1800, \"allocationPct\": 10, \"pnl\": 0, \"pnlPct\": 0}, {\"symbol\": \"B2\", \"action\": \"buy\", \"quantity\": 2, \"idealQuantity\": 8, \"deltaQuantity\": 6, \"minQuantity\": 8, \"maxQuantity\": 10, \"currentPrice\": 1000, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 2000, \"investedValue\": 2000, \"allocationPct\": 10, \"pnl\": 0, \"pnlPct\": 0}]}"
               ],
-              "expected": "{\"rows\":[{\"symbol\":\"S1\",\"action\":\"sell\",\"shares\":4,\"amount\":400,\"reasonKey\":\"over-target\",\"held\":18,\"limit\":14,\"ideal\":13},{\"symbol\":\"B2\",\"action\":\"buy\",\"shares\":6,\"amount\":6000,\"reasonKey\":\"under-target\",\"held\":2,\"limit\":8,\"ideal\":8},{\"symbol\":\"B1\",\"action\":\"buy\",\"shares\":4,\"amount\":400,\"reasonKey\":\"under-target\",\"held\":10,\"limit\":14,\"ideal\":14}],\"count\":3,\"total\":6800}",
+              "expected": "{\"rows\":[{\"symbol\":\"S1\",\"action\":\"sell\",\"shares\":4,\"amount\":400,\"reasonKey\":\"over-target\",\"held\":18,\"limit\":14,\"ideal\":13,\"change\":-4,\"after\":14,\"cash\":400,\"cashKey\":\"cash-freed\"},{\"symbol\":\"B2\",\"action\":\"buy\",\"shares\":6,\"amount\":6000,\"reasonKey\":\"under-target\",\"held\":2,\"limit\":8,\"ideal\":8,\"change\":6,\"after\":8,\"cash\":-6000,\"cashKey\":\"cash-needed\"},{\"symbol\":\"B1\",\"action\":\"buy\",\"shares\":4,\"amount\":400,\"reasonKey\":\"under-target\",\"held\":10,\"limit\":14,\"ideal\":14,\"change\":4,\"after\":14,\"cash\":-400,\"cashKey\":\"cash-needed\"}],\"count\":3,\"total\":6800}",
               "name": "sell first, then buy by amount"
             },
             {
               "args": [
                 "{\"summary\": {\"strategy\": \"s1\", \"minimumHold\": 0, \"investedValue\": 0, \"currentValue\": 0, \"pnl\": 0, \"pnlPct\": 0, \"cashAvailable\": 0, \"count\": 0, \"buy\": 0, \"sell\": 0, \"rebalance\": 0, \"owned\": 0, \"deferred\": 0, \"fallback\": \"\", \"unclaimedCash\": 0, \"cashAfterPlan\": 0, \"rebalanceZone\": 0}, \"portfolio\": [], \"rebalance\": [{\"symbol\": \"X\", \"action\": \"sell\", \"quantity\": 12, \"idealQuantity\": 0, \"deltaQuantity\": -12, \"minQuantity\": 0, \"maxQuantity\": 0, \"currentPrice\": 925, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 11100, \"investedValue\": 11100, \"allocationPct\": 10, \"pnl\": 0, \"pnlPct\": 0}]}"
               ],
-              "expected": "{\"rows\":[{\"symbol\":\"X\",\"action\":\"sell\",\"shares\":12,\"amount\":11100,\"reasonKey\":\"over-target\",\"held\":12,\"limit\":0,\"ideal\":0}],\"count\":1,\"total\":11100}",
+              "expected": "{\"rows\":[{\"symbol\":\"X\",\"action\":\"sell\",\"shares\":12,\"amount\":11100,\"reasonKey\":\"over-target\",\"held\":12,\"limit\":0,\"ideal\":0,\"change\":-12,\"after\":0,\"cash\":11100,\"cashKey\":\"cash-freed\"}],\"count\":1,\"total\":11100}",
               "name": "full exit reads max 0"
             },
             {
               "args": [
                 "{\"summary\": {\"strategy\": \"s1\", \"minimumHold\": 0, \"investedValue\": 0, \"currentValue\": 0, \"pnl\": 0, \"pnlPct\": 0, \"cashAvailable\": 0, \"count\": 0, \"buy\": 0, \"sell\": 0, \"rebalance\": 0, \"owned\": 0, \"deferred\": 0, \"fallback\": \"\", \"unclaimedCash\": 0, \"cashAfterPlan\": 0, \"rebalanceZone\": 0}, \"portfolio\": [], \"rebalance\": [{\"symbol\": \"R\", \"action\": \"rebalance\", \"quantity\": 15, \"idealQuantity\": 13, \"deltaQuantity\": -2, \"minQuantity\": 12, \"maxQuantity\": 16, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 1500, \"investedValue\": 1500, \"allocationPct\": 10, \"pnl\": 0, \"pnlPct\": 0}]}"
               ],
-              "expected": "{\"rows\":[{\"symbol\":\"R\",\"action\":\"rebalance\",\"shares\":2,\"amount\":200,\"reasonKey\":\"rebalance-to-ideal\",\"held\":15,\"limit\":12,\"ideal\":13}],\"count\":1,\"total\":200}",
+              "expected": "{\"rows\":[{\"symbol\":\"R\",\"action\":\"rebalance\",\"shares\":2,\"amount\":200,\"reasonKey\":\"rebalance-to-ideal\",\"held\":15,\"limit\":12,\"ideal\":13,\"change\":-2,\"after\":13,\"cash\":200,\"cashKey\":\"cash-freed\"}],\"count\":1,\"total\":200}",
               "name": "in-band rebalance"
             },
             {
@@ -9031,7 +9031,7 @@
               "name": "owned and deferred rows not shown"
             }
           ],
-          "description": "Pending trades for the portfolio page: only rows the API marks buy, sell or rebalance (owned and deferred hidden), sell then buy then rebalance, largest amount first, with a reason key, with the count and the total amount.",
+          "description": "Pending trades for the portfolio page: only rows the API marks buy, sell or rebalance (owned and deferred hidden), sell then buy then rebalance, largest amount first. Each row has a reason key, the signed share change, the quantity after the trade, and the cash it frees (+) or needs (−). Also returns the count and total amount.",
           "id": "220b7563-8dfe-4833-936a-51abcd3bc1d5",
           "name": "actionQueue",
           "params": [
@@ -10776,6 +10776,38 @@
               },
               "id": "107ce2a3-af5b-4d84-b506-fb80c5f819cf",
               "name": "ideal"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "0b3e5a7c-1d2f-4e8a-9b6c-5d4e3f2a1b01",
+              "name": "change"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "1c4f6b8d-2e3a-4f9b-8c7d-6e5f4a3b2c02",
+              "name": "after"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "2d5a7c9e-3f4b-4a0c-9d8e-7f6a5b4c3d03",
+              "name": "cash"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "3e6b8d0f-4a5c-4b1d-8e9f-8a7b6c5d4e04",
+              "name": "cashKey"
             }
           ],
           "name": "action-queue-row"
