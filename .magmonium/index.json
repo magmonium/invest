@@ -8940,7 +8940,7 @@
         },
         "220b7563-8dfe-4833-936a-51abcd3bc1d5": {
           "aiDrafted": true,
-          "body": "const rank: Record<string, number> = { sell: 0, buy: 1, rebalance: 2 };\n  const rows: ActionQueueRow[] = (portfolio?.rebalance ?? [])\n    .filter((r) => r.action !== 'hold')\n    .map((r) => {\n      const over = r.quantity > r.maxQuantity;\n      const under = r.quantity < r.minQuantity;\n      const shares = Math.abs(r.deltaQuantity ?? 0);\n      return {\n        symbol: r.symbol,\n        action: r.action,\n        shares,\n        amount: shares * (r.currentPrice ?? 0),\n        reasonKey: over ? 'over-target' : under ? 'under-target' : 'rebalance-to-ideal',\n        held: r.quantity,\n        limit: over ? r.maxQuantity : r.minQuantity,\n        ideal: r.idealQuantity,\n      };\n    })\n    .sort((a, b) => (rank[a.action] ?? 3) - (rank[b.action] ?? 3) || b.amount - a.amount);\n  return { rows, count: rows.length };",
+          "body": "const rank: Record<string, number> = { sell: 0, buy: 1, rebalance: 2 };\n  const rows: ActionQueueRow[] = (portfolio?.rebalance ?? [])\n    .filter((r) => r.action === 'buy' || r.action === 'sell' || r.action === 'rebalance')\n    .map((r) => {\n      const over = r.quantity > r.maxQuantity;\n      const under = r.quantity < r.minQuantity;\n      const shares = Math.abs(r.deltaQuantity ?? 0);\n      return {\n        symbol: r.symbol,\n        action: r.action,\n        shares,\n        amount: shares * (r.currentPrice ?? 0),\n        reasonKey: over ? 'over-target' : under ? 'under-target' : 'rebalance-to-ideal',\n        held: r.quantity,\n        limit: over ? r.maxQuantity : r.minQuantity,\n        ideal: r.idealQuantity,\n      };\n    })\n    .sort((a, b) => (rank[a.action] ?? 3) - (rank[b.action] ?? 3) || b.amount - a.amount);\n  return { rows, count: rows.length };",
           "cases": [
             {
               "args": [
@@ -8976,9 +8976,16 @@
               ],
               "expected": "{\"rows\": [{\"symbol\": \"R\", \"action\": \"rebalance\", \"shares\": 2, \"amount\": 200, \"reasonKey\": \"rebalance-to-ideal\", \"held\": 15, \"limit\": 12, \"ideal\": 13}], \"count\": 1}",
               "name": "in-band rebalance"
+            },
+            {
+              "args": [
+                "{\"summary\":{\"strategy\":\"s1\",\"minimumHold\":0,\"investedValue\":0,\"currentValue\":0,\"pnl\":0,\"pnlPct\":0,\"cashAvailable\":0,\"count\":0,\"buy\":0,\"sell\":0,\"rebalance\":0,\"owned\":0,\"deferred\":0,\"fallback\":\"\",\"unclaimedCash\":0,\"cashAfterPlan\":0,\"rebalanceZone\":0},\"portfolio\":[],\"rebalance\":[{\"symbol\":\"O\",\"action\":\"owned\",\"quantity\":15,\"idealQuantity\":13,\"deltaQuantity\":-2,\"minQuantity\":12,\"maxQuantity\":16,\"currentPrice\":100,\"priceAsOf\":\"2026-12-21\",\"currentValue\":1500,\"investedValue\":1500,\"allocationPct\":10,\"pnl\":0,\"pnlPct\":0},{\"symbol\":\"D\",\"action\":\"deferred\",\"quantity\":0,\"idealQuantity\":13,\"deltaQuantity\":13,\"minQuantity\":12,\"maxQuantity\":16,\"currentPrice\":100,\"priceAsOf\":\"2026-12-21\",\"currentValue\":1500,\"investedValue\":1500,\"allocationPct\":10,\"pnl\":0,\"pnlPct\":0}]}"
+              ],
+              "expected": "{\"rows\":[],\"count\":0}",
+              "name": "owned and deferred rows not shown"
             }
           ],
-          "description": "Pending trades for the portfolio page: non-hold rebalance rows, sell then buy then rebalance, largest amount first, with a reason key.",
+          "description": "Pending trades for the portfolio page: only rows the API marks buy, sell or rebalance (owned and deferred hidden), sell then buy then rebalance, largest amount first, with a reason key.",
           "id": "220b7563-8dfe-4833-936a-51abcd3bc1d5",
           "name": "actionQueue",
           "params": [
