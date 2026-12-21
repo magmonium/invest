@@ -162,10 +162,6 @@
         "configs": {
           "fontWeight": "semibold"
         },
-        "id": "22605d50-d855-432c-b342-23008ce735fb",
-        "parentId": "95681466-8c08-49b0-9671-44e9904eac0f",
-        "type": "text",
-        "textSource": "dynamic",
         "formatPipes": [
           {
             "args": {
@@ -179,7 +175,11 @@
           {
             "name": "signColor"
           }
-        ]
+        ],
+        "id": "22605d50-d855-432c-b342-23008ce735fb",
+        "parentId": "95681466-8c08-49b0-9671-44e9904eac0f",
+        "textSource": "dynamic",
+        "type": "text"
       },
       "332fe97e-20cb-4b76-815e-795b97ddde8b": {
         "childrens": [
@@ -188,6 +188,15 @@
         "configs": {
           "clickable": true,
           "variant": "roundedBorder"
+        },
+        "directives": {
+          "mPadding": {
+            "configs": {
+              "mPadding": 1,
+              "mPaddingX": "",
+              "mPaddingY": ""
+            }
+          }
         },
         "id": "332fe97e-20cb-4b76-815e-795b97ddde8b",
         "outputOpens": {
@@ -221,16 +230,7 @@
           }
         },
         "parentId": "b2a267ef-11bb-437a-93c4-3df65c594ba2",
-        "type": "card",
-        "directives": {
-          "mPadding": {
-            "configs": {
-              "mPadding": 1,
-              "mPaddingX": "",
-              "mPaddingY": ""
-            }
-          }
-        }
+        "type": "card"
       },
       "369f44a1-9f48-46c9-9a24-74138784d2a7": {
         "childrens": [
@@ -517,10 +517,6 @@
         "configs": {
           "fontWeight": "semibold"
         },
-        "id": "e1c10904-1a1c-450a-8b67-48f02175fcbd",
-        "parentId": "56373365-67d1-407e-89dc-17cde0d4dfb7",
-        "type": "text",
-        "textSource": "dynamic",
         "formatPipes": [
           {
             "args": {
@@ -534,7 +530,11 @@
           {
             "name": "signColor"
           }
-        ]
+        ],
+        "id": "e1c10904-1a1c-450a-8b67-48f02175fcbd",
+        "parentId": "56373365-67d1-407e-89dc-17cde0d4dfb7",
+        "textSource": "dynamic",
+        "type": "text"
       },
       "e23af947-4832-4be9-81ff-a55249d43ab0": {
         "bindings": {
@@ -554,8 +554,8 @@
         },
         "id": "e23af947-4832-4be9-81ff-a55249d43ab0",
         "parentId": "56373365-67d1-407e-89dc-17cde0d4dfb7",
-        "type": "text",
-        "textSource": "dynamic"
+        "textSource": "dynamic",
+        "type": "text"
       },
       "e91867c1-af9b-47e6-b5aa-b74693ac6783": {
         "childrens": [
