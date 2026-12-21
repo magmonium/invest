@@ -10879,6 +10879,32 @@
           "kind": "plain",
           "name": "direction"
         }
+      },
+      "variants": {
+        "922fb4a0-0d32-415a-bd41-51346017dc12": {
+          "id": "922fb4a0-0d32-415a-bd41-51346017dc12",
+          "name": "no_portfolio",
+          "rule": {
+            "children": [
+              {
+                "id": "rn1985",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": ""
+                },
+                "operator": "not_exists",
+                "path": [
+                  "443aba23-a361-4aa3-868a-479123e6cf06"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rn1984",
+            "kind": "group",
+            "negated": false
+          }
+        }
       }
     },
     {
