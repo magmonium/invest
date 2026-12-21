@@ -6227,6 +6227,63 @@
           },
           "tier": "feature"
         },
+        "f52bbe7b-7fbd-461a-958b-f13a5e53b51c": {
+          "aiDrafted": true,
+          "body": "const company = companyMap?.[id] ?? Object.values(companyMap ?? {}).find((row) => row.symbol === id);\nconst day = company?.dailyChange;\nconst symbol = company?.symbol || id;\nif (day === undefined || day === null) return symbol;\nreturn `${symbol} ${day > 0 ? '+' : ''}${day.toFixed(2)}%`;",
+          "cases": [
+            {
+              "args": [
+                "{\"DIVISLAB\": {\"symbol\": \"DIVISLAB\", \"name\": \"Divi\", \"ticker\": \"\", \"isin\": \"\", \"sector\": \"\", \"industry\": \"\", \"subindustry\": \"\", \"type\": \"\", \"exchange\": \"\", \"marketCapLabel\": \"\", \"etfLiqLabel\": \"\", \"price\": 0, \"marketCap\": 0, \"mrktCapRank\": 0, \"momRank\": 0, \"faceValue\": 0, \"dailyChange\": 1.234, \"weekChange\": 0, \"monthChange\": 0, \"yearlyChange\": 0, \"maxChange\": 0, \"forecast\": 0, \"forecastProfit\": 0, \"sma10d\": 0, \"sma50d\": 0, \"sma100d\": 0, \"sma200d\": 0, \"sma10dPct\": 0, \"sma50dPct\": 0, \"sma100dPct\": 0, \"sma200dPct\": 0, \"ema10d\": 0, \"ema50d\": 0, \"ema100d\": 0, \"ema200d\": 0, \"ema10dPct\": 0, \"ema50dPct\": 0, \"ema100dPct\": 0, \"ema200dPct\": 0, \"avgScore\": 0, \"momScore\": 0, \"valScore\": 0, \"qualScore\": 0, \"volScore\": 0, \"durScore\": 0, \"drawScore\": 0, \"ttmPe\": 0, \"pb\": 0, \"indpe\": 0, \"indpb\": 0, \"divYield\": 0, \"eps\": 0, \"52wHigh\": 0, \"52wLow\": 0, \"risk\": 0, \"maxDrawdown\": 0, \"currentDrawdown\": 0, \"daysSincePeak\": 0, \"riseFromValley\": 0, \"max\": 0, \"min\": 0, \"updated\": \"\", \"scoredOn\": \"\", \"id\": \"\", \"link\": \"\", \"description\": \"\", \"weekly\": [], \"financialSummary\": []}}",
+                "'DIVISLAB'"
+              ],
+              "expected": "'DIVISLAB +1.23%'",
+              "name": "signs a gain"
+            },
+            {
+              "args": [
+                "{\"x\": {\"symbol\": \"DIVISLAB\", \"name\": \"Divi\", \"ticker\": \"\", \"isin\": \"\", \"sector\": \"\", \"industry\": \"\", \"subindustry\": \"\", \"type\": \"\", \"exchange\": \"\", \"marketCapLabel\": \"\", \"etfLiqLabel\": \"\", \"price\": 0, \"marketCap\": 0, \"mrktCapRank\": 0, \"momRank\": 0, \"faceValue\": 0, \"dailyChange\": -0.5, \"weekChange\": 0, \"monthChange\": 0, \"yearlyChange\": 0, \"maxChange\": 0, \"forecast\": 0, \"forecastProfit\": 0, \"sma10d\": 0, \"sma50d\": 0, \"sma100d\": 0, \"sma200d\": 0, \"sma10dPct\": 0, \"sma50dPct\": 0, \"sma100dPct\": 0, \"sma200dPct\": 0, \"ema10d\": 0, \"ema50d\": 0, \"ema100d\": 0, \"ema200d\": 0, \"ema10dPct\": 0, \"ema50dPct\": 0, \"ema100dPct\": 0, \"ema200dPct\": 0, \"avgScore\": 0, \"momScore\": 0, \"valScore\": 0, \"qualScore\": 0, \"volScore\": 0, \"durScore\": 0, \"drawScore\": 0, \"ttmPe\": 0, \"pb\": 0, \"indpe\": 0, \"indpb\": 0, \"divYield\": 0, \"eps\": 0, \"52wHigh\": 0, \"52wLow\": 0, \"risk\": 0, \"maxDrawdown\": 0, \"currentDrawdown\": 0, \"daysSincePeak\": 0, \"riseFromValley\": 0, \"max\": 0, \"min\": 0, \"updated\": \"\", \"scoredOn\": \"\", \"id\": \"\", \"link\": \"\", \"description\": \"\", \"weekly\": [], \"financialSummary\": []}}",
+                "'DIVISLAB'"
+              ],
+              "expected": "'DIVISLAB -0.50%'",
+              "name": "keeps a loss's minus"
+            },
+            {
+              "args": [
+                "{}",
+                "'DIVISLAB'"
+              ],
+              "expected": "'DIVISLAB'",
+              "name": "falls back to the id before companies load"
+            }
+          ],
+          "description": "Tab subtitle of the company page: the company's symbol with its 1-day % change from companyMap, signed; falls back to the route id.",
+          "id": "f52bbe7b-7fbd-461a-958b-f13a5e53b51c",
+          "name": "companyDayTabSubtitle",
+          "params": [
+            {
+              "acceptsUndefined": true,
+              "cardinality": "map",
+              "dataType": {
+                "shapeId": "1413d88a-833d-457c-a2be-556739f6cdc4",
+                "type": "shape"
+              },
+              "id": "3ff7019f-b037-42f4-9857-72ac6378e676",
+              "name": "companyMap"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "3242365b-0d9d-4438-8be5-37fd21c170f1",
+              "name": "id"
+            }
+          ],
+          "returnCardinality": "one",
+          "returnType": {
+            "type": "string"
+          }
+        },
         "f7e0b9b5-584d-41e5-91b7-6a7b7ddc4217": {
           "body": "\n  return ({ ...rankingMap, [id]: response });",
           "cases": [
