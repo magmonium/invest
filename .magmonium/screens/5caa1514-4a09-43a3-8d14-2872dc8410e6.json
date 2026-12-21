@@ -3,7 +3,124 @@
     "featureId": "bbad551b-72b3-4fde-86f9-afa810cbc40c",
     "id": "5caa1514-4a09-43a3-8d14-2872dc8410e6",
     "kind": "feature",
-    "name": "health"
+    "name": "health",
+    "computeds": {
+      "87c67647-ab8c-4bb4-8713-54609e853766": {
+        "id": "87c67647-ab8c-4bb4-8713-54609e853766",
+        "name": "health",
+        "functionId": "ed5ded11-14f2-4ca3-a978-a6b8a8633592",
+        "args": {
+          "709af91f-1611-46eb-987e-4012b5ecaa1e": {
+            "source": "path",
+            "path": [
+              "443aba23-a361-4aa3-868a-479123e6cf06"
+            ]
+          }
+        }
+      }
+    },
+    "variants": {
+      "9549322c-77ee-4ad8-b553-2566c3a9e9f3": {
+        "id": "9549322c-77ee-4ad8-b553-2566c3a9e9f3",
+        "name": "off_target_bad",
+        "rule": {
+          "children": [
+            {
+              "id": "rnh311",
+              "kind": "check",
+              "operand": {
+                "kind": "literal",
+                "value": "bad"
+              },
+              "operator": "==",
+              "path": [
+                "87c67647-ab8c-4bb4-8713-54609e853766",
+                "5c6d8523-4368-44f5-bf6b-b20f86976401"
+              ]
+            }
+          ],
+          "connective": "all",
+          "id": "rnh310",
+          "kind": "group",
+          "negated": false
+        }
+      },
+      "b934797b-0b88-4ead-a761-f073b9802aa5": {
+        "id": "b934797b-0b88-4ead-a761-f073b9802aa5",
+        "name": "idle_cash_warn",
+        "rule": {
+          "children": [
+            {
+              "id": "rnh321",
+              "kind": "check",
+              "operand": {
+                "kind": "literal",
+                "value": "warn"
+              },
+              "operator": "==",
+              "path": [
+                "87c67647-ab8c-4bb4-8713-54609e853766",
+                "2d1d5fe2-5928-49c7-b29f-bdd84b50af3e"
+              ]
+            }
+          ],
+          "connective": "all",
+          "id": "rnh320",
+          "kind": "group",
+          "negated": false
+        }
+      },
+      "8370b878-804f-40a2-a780-2e09597d3c58": {
+        "id": "8370b878-804f-40a2-a780-2e09597d3c58",
+        "name": "deferred_warn",
+        "rule": {
+          "children": [
+            {
+              "id": "rnh331",
+              "kind": "check",
+              "operand": {
+                "kind": "literal",
+                "value": "warn"
+              },
+              "operator": "==",
+              "path": [
+                "87c67647-ab8c-4bb4-8713-54609e853766",
+                "51be3121-a7e2-4c99-b56f-95dc20e85caf"
+              ]
+            }
+          ],
+          "connective": "all",
+          "id": "rnh330",
+          "kind": "group",
+          "negated": false
+        }
+      },
+      "6612de5e-22fa-40be-9ea4-c363b82413b2": {
+        "id": "6612de5e-22fa-40be-9ea4-c363b82413b2",
+        "name": "needs_attention",
+        "rule": {
+          "children": [
+            {
+              "id": "rnh341",
+              "kind": "check",
+              "operand": {
+                "kind": "literal",
+                "value": 0
+              },
+              "operator": "!=",
+              "path": [
+                "87c67647-ab8c-4bb4-8713-54609e853766",
+                "bf89031f-80cc-4dec-8579-8bb5c53af381"
+              ]
+            }
+          ],
+          "connective": "all",
+          "id": "rnh340",
+          "kind": "group",
+          "negated": false
+        }
+      }
+    }
   },
   "state": {
     "controlMap": {

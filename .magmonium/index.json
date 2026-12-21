@@ -9551,6 +9551,66 @@
             "type": "number"
           }
         },
+        "ed5ded11-14f2-4ca3-a978-a6b8a8633592": {
+          "aiDrafted": true,
+          "body": "const s = portfolio?.summary;\n  const rows = portfolio?.rebalance ?? [];\n  const offTarget = rows.filter((r) => r.quantity < r.minQuantity || r.quantity > r.maxQuantity).length;\n  const currentValue = s?.currentValue ?? 0;\n  const cashAfterPlan = s?.cashAfterPlan ?? 0;\n  const deferred = s?.deferred ?? 0;\n  const returnStatus = (s?.pnlPct ?? 0) >= 0 ? 'ok' : 'bad';\n  const offTargetStatus = offTarget > 0 ? 'bad' : 'ok';\n  const idleCashStatus = cashAfterPlan > currentValue * 0.05 ? 'warn' : 'ok';\n  const deferredStatus = deferred > 0 ? 'warn' : 'ok';\n  const attention = [returnStatus, offTargetStatus, idleCashStatus, deferredStatus].filter((x) => x !== 'ok').length;\n  return {\n    offTarget,\n    total: s?.count ?? rows.length,\n    idleCash: s?.unclaimedCash ?? 0,\n    cashAfterPlan,\n    deferred,\n    returnStatus,\n    offTargetStatus,\n    idleCashStatus,\n    deferredStatus,\n    attention,\n  };",
+          "cases": [
+            {
+              "args": [
+                "{\"summary\": {\"strategy\": \"s1\", \"minimumHold\": 0, \"investedValue\": 9000, \"currentValue\": 10000, \"pnl\": 1000, \"pnlPct\": 10, \"cashAvailable\": 0, \"count\": 2, \"buy\": 0, \"sell\": 0, \"rebalance\": 0, \"owned\": 2, \"deferred\": 0, \"fallback\": \"\", \"unclaimedCash\": 100, \"cashAfterPlan\": 100, \"rebalanceZone\": 0}, \"portfolio\": [], \"rebalance\": [{\"symbol\": \"A\", \"action\": \"hold\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 1000, \"investedValue\": 900, \"allocationPct\": 50, \"pnl\": 10, \"pnlPct\": 1}, {\"symbol\": \"B\", \"action\": \"hold\", \"quantity\": 5, \"idealQuantity\": 5, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 10, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 500, \"investedValue\": 450, \"allocationPct\": 50, \"pnl\": 10, \"pnlPct\": 1}]}"
+              ],
+              "expected": "{\"offTarget\": 0, \"total\": 2, \"idleCash\": 100, \"cashAfterPlan\": 100, \"deferred\": 0, \"returnStatus\": \"ok\", \"offTargetStatus\": \"ok\", \"idleCashStatus\": \"ok\", \"deferredStatus\": \"ok\", \"attention\": 0}",
+              "name": "all tiles ok"
+            },
+            {
+              "args": [
+                "{\"summary\": {\"strategy\": \"s1\", \"minimumHold\": 0, \"investedValue\": 9000, \"currentValue\": 10000, \"pnl\": 1000, \"pnlPct\": 10, \"cashAvailable\": 0, \"count\": 2, \"buy\": 0, \"sell\": 0, \"rebalance\": 0, \"owned\": 2, \"deferred\": 0, \"fallback\": \"\", \"unclaimedCash\": 100, \"cashAfterPlan\": 100, \"rebalanceZone\": 0}, \"portfolio\": [], \"rebalance\": [{\"symbol\": \"A\", \"action\": \"hold\", \"quantity\": 25, \"idealQuantity\": 25, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 2500, \"investedValue\": 2250, \"allocationPct\": 50, \"pnl\": 10, \"pnlPct\": 1}, {\"symbol\": \"B\", \"action\": \"hold\", \"quantity\": 5, \"idealQuantity\": 5, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 10, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 500, \"investedValue\": 450, \"allocationPct\": 50, \"pnl\": 10, \"pnlPct\": 1}]}"
+              ],
+              "expected": "{\"offTarget\": 1, \"total\": 2, \"idleCash\": 100, \"cashAfterPlan\": 100, \"deferred\": 0, \"returnStatus\": \"ok\", \"offTargetStatus\": \"bad\", \"idleCashStatus\": \"ok\", \"deferredStatus\": \"ok\", \"attention\": 1}",
+              "name": "one holding above max is off target"
+            },
+            {
+              "args": [
+                "{\"summary\": {\"strategy\": \"s1\", \"minimumHold\": 0, \"investedValue\": 9000, \"currentValue\": 10000, \"pnl\": 1000, \"pnlPct\": 10, \"cashAvailable\": 0, \"count\": 2, \"buy\": 0, \"sell\": 0, \"rebalance\": 0, \"owned\": 2, \"deferred\": 0, \"fallback\": \"\", \"unclaimedCash\": 500, \"cashAfterPlan\": 500, \"rebalanceZone\": 0}, \"portfolio\": [], \"rebalance\": [{\"symbol\": \"A\", \"action\": \"hold\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 1000, \"investedValue\": 900, \"allocationPct\": 50, \"pnl\": 10, \"pnlPct\": 1}]}"
+              ],
+              "expected": "{\"offTarget\": 0, \"total\": 2, \"idleCash\": 500, \"cashAfterPlan\": 500, \"deferred\": 0, \"returnStatus\": \"ok\", \"offTargetStatus\": \"ok\", \"idleCashStatus\": \"ok\", \"deferredStatus\": \"ok\", \"attention\": 0}",
+              "name": "cash after plan exactly 5% stays ok"
+            },
+            {
+              "args": [
+                "{\"summary\": {\"strategy\": \"s1\", \"minimumHold\": 0, \"investedValue\": 9000, \"currentValue\": 10000, \"pnl\": 1000, \"pnlPct\": -3, \"cashAvailable\": 0, \"count\": 2, \"buy\": 0, \"sell\": 0, \"rebalance\": 0, \"owned\": 2, \"deferred\": 2, \"fallback\": \"\", \"unclaimedCash\": 700, \"cashAfterPlan\": 600, \"rebalanceZone\": 0}, \"portfolio\": [], \"rebalance\": [{\"symbol\": \"A\", \"action\": \"hold\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 1000, \"investedValue\": 900, \"allocationPct\": 50, \"pnl\": 10, \"pnlPct\": 1}]}"
+              ],
+              "expected": "{\"offTarget\": 0, \"total\": 2, \"idleCash\": 700, \"cashAfterPlan\": 600, \"deferred\": 2, \"returnStatus\": \"bad\", \"offTargetStatus\": \"ok\", \"idleCashStatus\": \"warn\", \"deferredStatus\": \"warn\", \"attention\": 3}",
+              "name": "negative return, idle cash and deferred"
+            },
+            {
+              "args": [
+                "{\"summary\": {\"strategy\": \"s1\", \"minimumHold\": 0, \"investedValue\": 9000, \"currentValue\": 10000, \"pnl\": 1000, \"pnlPct\": 10, \"cashAvailable\": 0, \"count\": 0, \"buy\": 0, \"sell\": 0, \"rebalance\": 0, \"owned\": 2, \"deferred\": 0, \"fallback\": \"\", \"unclaimedCash\": 100, \"cashAfterPlan\": 100, \"rebalanceZone\": 0}, \"portfolio\": [], \"rebalance\": []}"
+              ],
+              "expected": "{\"offTarget\": 0, \"total\": 0, \"idleCash\": 100, \"cashAfterPlan\": 100, \"deferred\": 0, \"returnStatus\": \"ok\", \"offTargetStatus\": \"ok\", \"idleCashStatus\": \"ok\", \"deferredStatus\": \"ok\", \"attention\": 0}",
+              "name": "empty rebalance uses summary count"
+            }
+          ],
+          "description": "Health tiles for the portfolio page: off-target count, idle cash, deferred, a status per tile and how many need attention.",
+          "id": "ed5ded11-14f2-4ca3-a978-a6b8a8633592",
+          "name": "portfolioHealth",
+          "params": [
+            {
+              "cardinality": "one",
+              "dataType": {
+                "shapeId": "7ef27fb9-e148-471a-b5aa-b418a0f0254f",
+                "type": "shape"
+              },
+              "id": "709af91f-1611-46eb-987e-4012b5ecaa1e",
+              "name": "portfolio"
+            }
+          ],
+          "returnCardinality": "one",
+          "returnType": {
+            "shapeId": "ca6d1904-84fa-4ce7-9599-64701ebbc1d4",
+            "type": "shape"
+          }
+        },
         "f5daeb06-cb0c-4125-b348-f857b7d99926": {
           "body": "const { cashAvailable } = action2;\n  return cashAvailable - priceRequired;",
           "cases": [
@@ -10419,6 +10479,92 @@
             "pointer": [],
             "verb": "patch"
           }
+        },
+        "ca6d1904-84fa-4ce7-9599-64701ebbc1d4": {
+          "id": "ca6d1904-84fa-4ce7-9599-64701ebbc1d4",
+          "keys": [
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "8e75dea3-5b66-4a4a-af81-fa3d6d34bf97",
+              "name": "offTarget"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "37179b28-56e5-49c1-bd39-913a7d5ed19b",
+              "name": "total"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "c784cd6b-94ad-4ad6-b270-fc874b88bce3",
+              "name": "idleCash"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "82597d44-234f-438b-8ed4-852cbc23c1bd",
+              "name": "cashAfterPlan"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "355ee283-fb83-4cec-a06d-dc36da188e5d",
+              "name": "deferred"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "58485ce9-933b-48f0-a773-60ca10491147",
+              "name": "returnStatus"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "5c6d8523-4368-44f5-bf6b-b20f86976401",
+              "name": "offTargetStatus"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "2d1d5fe2-5928-49c7-b29f-bdd84b50af3e",
+              "name": "idleCashStatus"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "51be3121-a7e2-4c99-b56f-95dc20e85caf",
+              "name": "deferredStatus"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "bf89031f-80cc-4dec-8579-8bb5c53af381",
+              "name": "attention"
+            }
+          ],
+          "name": "portfolio-health"
         }
       },
       "variants": {
@@ -14521,7 +14667,124 @@
       "featureId": "bbad551b-72b3-4fde-86f9-afa810cbc40c",
       "id": "5caa1514-4a09-43a3-8d14-2872dc8410e6",
       "kind": "feature",
-      "name": "health"
+      "name": "health",
+      "computeds": {
+        "87c67647-ab8c-4bb4-8713-54609e853766": {
+          "id": "87c67647-ab8c-4bb4-8713-54609e853766",
+          "name": "health",
+          "functionId": "ed5ded11-14f2-4ca3-a978-a6b8a8633592",
+          "args": {
+            "709af91f-1611-46eb-987e-4012b5ecaa1e": {
+              "source": "path",
+              "path": [
+                "443aba23-a361-4aa3-868a-479123e6cf06"
+              ]
+            }
+          }
+        }
+      },
+      "variants": {
+        "9549322c-77ee-4ad8-b553-2566c3a9e9f3": {
+          "id": "9549322c-77ee-4ad8-b553-2566c3a9e9f3",
+          "name": "off_target_bad",
+          "rule": {
+            "children": [
+              {
+                "id": "rnh311",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": "bad"
+                },
+                "operator": "==",
+                "path": [
+                  "87c67647-ab8c-4bb4-8713-54609e853766",
+                  "5c6d8523-4368-44f5-bf6b-b20f86976401"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rnh310",
+            "kind": "group",
+            "negated": false
+          }
+        },
+        "b934797b-0b88-4ead-a761-f073b9802aa5": {
+          "id": "b934797b-0b88-4ead-a761-f073b9802aa5",
+          "name": "idle_cash_warn",
+          "rule": {
+            "children": [
+              {
+                "id": "rnh321",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": "warn"
+                },
+                "operator": "==",
+                "path": [
+                  "87c67647-ab8c-4bb4-8713-54609e853766",
+                  "2d1d5fe2-5928-49c7-b29f-bdd84b50af3e"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rnh320",
+            "kind": "group",
+            "negated": false
+          }
+        },
+        "8370b878-804f-40a2-a780-2e09597d3c58": {
+          "id": "8370b878-804f-40a2-a780-2e09597d3c58",
+          "name": "deferred_warn",
+          "rule": {
+            "children": [
+              {
+                "id": "rnh331",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": "warn"
+                },
+                "operator": "==",
+                "path": [
+                  "87c67647-ab8c-4bb4-8713-54609e853766",
+                  "51be3121-a7e2-4c99-b56f-95dc20e85caf"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rnh330",
+            "kind": "group",
+            "negated": false
+          }
+        },
+        "6612de5e-22fa-40be-9ea4-c363b82413b2": {
+          "id": "6612de5e-22fa-40be-9ea4-c363b82413b2",
+          "name": "needs_attention",
+          "rule": {
+            "children": [
+              {
+                "id": "rnh341",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": 0
+                },
+                "operator": "!=",
+                "path": [
+                  "87c67647-ab8c-4bb4-8713-54609e853766",
+                  "bf89031f-80cc-4dec-8579-8bb5c53af381"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rnh340",
+            "kind": "group",
+            "negated": false
+          }
+        }
+      }
     }
   ],
   "sharedShapes": {},
