@@ -133,8 +133,8 @@
         },
         "id": "47ab5386-3455-40f5-bee0-3950fc6f34a0",
         "parentId": "fa25b95a-3441-4991-a528-a133caf0f518",
-        "type": "text",
-        "textSource": "dynamic"
+        "textSource": "dynamic",
+        "type": "text"
       },
       "4b8ac3bf-54ab-417d-8e3a-acfdee960bc6": {
         "bindings": {
@@ -279,8 +279,8 @@
         },
         "id": "760e6d5f-b6a2-4993-81c1-e2efe108c878",
         "parentId": "89556523-31d8-4f8d-95ff-cb843d5eef78",
-        "type": "text",
-        "textSource": "dynamic"
+        "textSource": "dynamic",
+        "type": "text"
       },
       "79fa8176-57bb-46d6-aa5d-57c1ffb44a7f": {
         "childrens": [],
@@ -299,6 +299,15 @@
         "configs": {
           "clickable": true,
           "variant": "roundedBorder"
+        },
+        "directives": {
+          "mPadding": {
+            "configs": {
+              "mPadding": 1,
+              "mPaddingX": "",
+              "mPaddingY": ""
+            }
+          }
         },
         "id": "8765de34-83cc-450b-ab01-cfd7080fa621",
         "outputOpens": {
@@ -333,16 +342,7 @@
           }
         },
         "parentId": "58ebe811-f756-4f4c-9dfa-27314d75afc1",
-        "type": "card",
-        "directives": {
-          "mPadding": {
-            "configs": {
-              "mPadding": 1,
-              "mPaddingX": "",
-              "mPaddingY": ""
-            }
-          }
-        }
+        "type": "card"
       },
       "89556523-31d8-4f8d-95ff-cb843d5eef78": {
         "childrens": [
@@ -449,15 +449,15 @@
         "configs": {
           "fontWeight": "semibold"
         },
-        "id": "ad12c636-f97e-43cb-a185-80ab0e06315e",
-        "parentId": "e91295a8-1780-4e51-99f5-87fc2b447506",
-        "type": "text",
         "formatPipes": [
           {
             "name": "money"
           }
         ],
-        "textSource": "dynamic"
+        "id": "ad12c636-f97e-43cb-a185-80ab0e06315e",
+        "parentId": "e91295a8-1780-4e51-99f5-87fc2b447506",
+        "textSource": "dynamic",
+        "type": "text"
       },
       "c718c26d-92c4-4b34-987d-62589a408193": {
         "armKind": "default",
