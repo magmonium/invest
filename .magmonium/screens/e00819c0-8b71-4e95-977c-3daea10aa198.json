@@ -136,27 +136,6 @@
         "textSource": "dynamic",
         "type": "text"
       },
-      "4b8ac3bf-54ab-417d-8e3a-acfdee960bc6": {
-        "bindings": {
-          "var:count": {
-            "path": [
-              "21f9c439-819b-42cb-a190-b06bdd74a00f"
-            ],
-            "root": {
-              "id": "503f2019-8cf2-44cd-9031-42cc8dab52ca",
-              "kind": "screen_computed"
-            }
-          }
-        },
-        "childrens": [],
-        "configs": {
-          "color": "textSecondary",
-          "label": "trades-count"
-        },
-        "id": "4b8ac3bf-54ab-417d-8e3a-acfdee960bc6",
-        "parentId": "66ffe2f8-4617-4494-bdd4-81fc25fee0a1",
-        "type": "text"
-      },
       "544a4388-193b-4b06-8f5f-201cdf51b27b": {
         "childrens": [
           "94d79412-64a5-4dbe-9b7d-2dfb2e544543"
@@ -195,27 +174,6 @@
           }
         },
         "type": "repeat"
-      },
-      "592008b1-70d7-4083-a24a-021caf4bd9d9": {
-        "childrens": [
-          "66ffe2f8-4617-4494-bdd4-81fc25fee0a1"
-        ],
-        "configs": {},
-        "id": "592008b1-70d7-4083-a24a-021caf4bd9d9",
-        "parentId": "d985fced-c013-4349-be11-7b364c98c95b",
-        "type": "row"
-      },
-      "66ffe2f8-4617-4494-bdd4-81fc25fee0a1": {
-        "childrens": [
-          "4b8ac3bf-54ab-417d-8e3a-acfdee960bc6"
-        ],
-        "configs": {
-          "md": "12",
-          "xs": "12"
-        },
-        "id": "66ffe2f8-4617-4494-bdd4-81fc25fee0a1",
-        "parentId": "592008b1-70d7-4083-a24a-021caf4bd9d9",
-        "type": "col"
       },
       "6d756c93-ae89-4a5f-abca-970c27e9547d": {
         "childrens": [],
@@ -405,6 +363,15 @@
           "375bb680-b7e4-447c-80b3-3bc3e9d1daa9"
         ],
         "configs": {},
+        "directives": {
+          "mPadding": {
+            "configs": {
+              "mPadding": 1,
+              "mPaddingX": "",
+              "mPaddingY": ""
+            }
+          }
+        },
         "id": "ab8032f5-d96e-4882-a44a-9fc7667cdb37",
         "parentId": "d985fced-c013-4349-be11-7b364c98c95b",
         "type": "row"
@@ -481,7 +448,6 @@
       "d985fced-c013-4349-be11-7b364c98c95b": {
         "childrens": [
           "a826f402-140f-4ad0-8530-999ae50d97d0",
-          "592008b1-70d7-4083-a24a-021caf4bd9d9",
           "ab8032f5-d96e-4882-a44a-9fc7667cdb37"
         ],
         "configs": {
