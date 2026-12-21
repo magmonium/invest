@@ -14,7 +14,7 @@
     },
     "mode": "new"
   },
-  "codegen": "0.10.92",
+  "codegen": "0.10.93",
   "distinct": [
     {
       "ids": [
@@ -8938,6 +8938,66 @@
             "type": "number"
           }
         },
+        "220b7563-8dfe-4833-936a-51abcd3bc1d5": {
+          "aiDrafted": true,
+          "body": "const rank: Record<string, number> = { sell: 0, buy: 1, rebalance: 2 };\n  const rows: ActionQueueRow[] = (portfolio?.rebalance ?? [])\n    .filter((r) => r.action !== 'hold')\n    .map((r) => {\n      const over = r.quantity > r.maxQuantity;\n      const under = r.quantity < r.minQuantity;\n      const shares = Math.abs(r.deltaQuantity ?? 0);\n      return {\n        symbol: r.symbol,\n        action: r.action,\n        shares,\n        amount: shares * (r.currentPrice ?? 0),\n        reasonKey: over ? 'over-target' : under ? 'under-target' : 'rebalance-to-ideal',\n        held: r.quantity,\n        limit: over ? r.maxQuantity : r.minQuantity,\n        ideal: r.idealQuantity,\n      };\n    })\n    .sort((a, b) => (rank[a.action] ?? 3) - (rank[b.action] ?? 3) || b.amount - a.amount);\n  return { rows, count: rows.length };",
+          "cases": [
+            {
+              "args": [
+                "{\"summary\": {\"strategy\": \"s1\", \"minimumHold\": 0, \"investedValue\": 0, \"currentValue\": 0, \"pnl\": 0, \"pnlPct\": 0, \"cashAvailable\": 0, \"count\": 0, \"buy\": 0, \"sell\": 0, \"rebalance\": 0, \"owned\": 0, \"deferred\": 0, \"fallback\": \"\", \"unclaimedCash\": 0, \"cashAfterPlan\": 0, \"rebalanceZone\": 0}, \"portfolio\": [], \"rebalance\": []}"
+              ],
+              "expected": "{\"rows\": [], \"count\": 0}",
+              "name": "empty rebalance gives an empty queue"
+            },
+            {
+              "args": [
+                "{\"summary\": {\"strategy\": \"s1\", \"minimumHold\": 0, \"investedValue\": 0, \"currentValue\": 0, \"pnl\": 0, \"pnlPct\": 0, \"cashAvailable\": 0, \"count\": 0, \"buy\": 0, \"sell\": 0, \"rebalance\": 0, \"owned\": 0, \"deferred\": 0, \"fallback\": \"\", \"unclaimedCash\": 0, \"cashAfterPlan\": 0, \"rebalanceZone\": 0}, \"portfolio\": [], \"rebalance\": [{\"symbol\": \"A\", \"action\": \"hold\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 1000, \"investedValue\": 1000, \"allocationPct\": 10, \"pnl\": 0, \"pnlPct\": 0}]}"
+              ],
+              "expected": "{\"rows\": [], \"count\": 0}",
+              "name": "hold rows are left out"
+            },
+            {
+              "args": [
+                "{\"summary\": {\"strategy\": \"s1\", \"minimumHold\": 0, \"investedValue\": 0, \"currentValue\": 0, \"pnl\": 0, \"pnlPct\": 0, \"cashAvailable\": 0, \"count\": 0, \"buy\": 0, \"sell\": 0, \"rebalance\": 0, \"owned\": 0, \"deferred\": 0, \"fallback\": \"\", \"unclaimedCash\": 0, \"cashAfterPlan\": 0, \"rebalanceZone\": 0}, \"portfolio\": [], \"rebalance\": [{\"symbol\": \"B1\", \"action\": \"buy\", \"quantity\": 10, \"idealQuantity\": 14, \"deltaQuantity\": 4, \"minQuantity\": 14, \"maxQuantity\": 17, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 1000, \"investedValue\": 1000, \"allocationPct\": 10, \"pnl\": 0, \"pnlPct\": 0}, {\"symbol\": \"S1\", \"action\": \"sell\", \"quantity\": 18, \"idealQuantity\": 13, \"deltaQuantity\": -4, \"minQuantity\": 12, \"maxQuantity\": 14, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 1800, \"investedValue\": 1800, \"allocationPct\": 10, \"pnl\": 0, \"pnlPct\": 0}, {\"symbol\": \"B2\", \"action\": \"buy\", \"quantity\": 2, \"idealQuantity\": 8, \"deltaQuantity\": 6, \"minQuantity\": 8, \"maxQuantity\": 10, \"currentPrice\": 1000, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 2000, \"investedValue\": 2000, \"allocationPct\": 10, \"pnl\": 0, \"pnlPct\": 0}]}"
+              ],
+              "expected": "{\"rows\": [{\"symbol\": \"S1\", \"action\": \"sell\", \"shares\": 4, \"amount\": 400, \"reasonKey\": \"over-target\", \"held\": 18, \"limit\": 14, \"ideal\": 13}, {\"symbol\": \"B2\", \"action\": \"buy\", \"shares\": 6, \"amount\": 6000, \"reasonKey\": \"under-target\", \"held\": 2, \"limit\": 8, \"ideal\": 8}, {\"symbol\": \"B1\", \"action\": \"buy\", \"shares\": 4, \"amount\": 400, \"reasonKey\": \"under-target\", \"held\": 10, \"limit\": 14, \"ideal\": 14}], \"count\": 3}",
+              "name": "sell first, then buy by amount"
+            },
+            {
+              "args": [
+                "{\"summary\": {\"strategy\": \"s1\", \"minimumHold\": 0, \"investedValue\": 0, \"currentValue\": 0, \"pnl\": 0, \"pnlPct\": 0, \"cashAvailable\": 0, \"count\": 0, \"buy\": 0, \"sell\": 0, \"rebalance\": 0, \"owned\": 0, \"deferred\": 0, \"fallback\": \"\", \"unclaimedCash\": 0, \"cashAfterPlan\": 0, \"rebalanceZone\": 0}, \"portfolio\": [], \"rebalance\": [{\"symbol\": \"X\", \"action\": \"sell\", \"quantity\": 12, \"idealQuantity\": 0, \"deltaQuantity\": -12, \"minQuantity\": 0, \"maxQuantity\": 0, \"currentPrice\": 925, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 11100, \"investedValue\": 11100, \"allocationPct\": 10, \"pnl\": 0, \"pnlPct\": 0}]}"
+              ],
+              "expected": "{\"rows\": [{\"symbol\": \"X\", \"action\": \"sell\", \"shares\": 12, \"amount\": 11100, \"reasonKey\": \"over-target\", \"held\": 12, \"limit\": 0, \"ideal\": 0}], \"count\": 1}",
+              "name": "full exit reads max 0"
+            },
+            {
+              "args": [
+                "{\"summary\": {\"strategy\": \"s1\", \"minimumHold\": 0, \"investedValue\": 0, \"currentValue\": 0, \"pnl\": 0, \"pnlPct\": 0, \"cashAvailable\": 0, \"count\": 0, \"buy\": 0, \"sell\": 0, \"rebalance\": 0, \"owned\": 0, \"deferred\": 0, \"fallback\": \"\", \"unclaimedCash\": 0, \"cashAfterPlan\": 0, \"rebalanceZone\": 0}, \"portfolio\": [], \"rebalance\": [{\"symbol\": \"R\", \"action\": \"rebalance\", \"quantity\": 15, \"idealQuantity\": 13, \"deltaQuantity\": -2, \"minQuantity\": 12, \"maxQuantity\": 16, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 1500, \"investedValue\": 1500, \"allocationPct\": 10, \"pnl\": 0, \"pnlPct\": 0}]}"
+              ],
+              "expected": "{\"rows\": [{\"symbol\": \"R\", \"action\": \"rebalance\", \"shares\": 2, \"amount\": 200, \"reasonKey\": \"rebalance-to-ideal\", \"held\": 15, \"limit\": 12, \"ideal\": 13}], \"count\": 1}",
+              "name": "in-band rebalance"
+            }
+          ],
+          "description": "Pending trades for the portfolio page: non-hold rebalance rows, sell then buy then rebalance, largest amount first, with a reason key.",
+          "id": "220b7563-8dfe-4833-936a-51abcd3bc1d5",
+          "name": "actionQueue",
+          "params": [
+            {
+              "cardinality": "one",
+              "dataType": {
+                "shapeId": "7ef27fb9-e148-471a-b5aa-b418a0f0254f",
+                "type": "shape"
+              },
+              "id": "b961ec32-bf2a-498f-80ae-1669300eb072",
+              "name": "portfolio"
+            }
+          ],
+          "returnCardinality": "one",
+          "returnType": {
+            "shapeId": "ef99578c-0fa2-499d-8f3a-8c418d8959f3",
+            "type": "shape"
+          }
+        },
         "26816946-9e08-413a-9b5a-26f72a2b473f": {
           "aiDrafted": true,
           "body": "return portfolio.rebalance.find((r) => r.symbol === id);",
@@ -10565,6 +10625,99 @@
             }
           ],
           "name": "portfolio-health"
+        },
+        "ef99578c-0fa2-499d-8f3a-8c418d8959f3": {
+          "id": "ef99578c-0fa2-499d-8f3a-8c418d8959f3",
+          "keys": [
+            {
+              "cardinality": "many",
+              "dataType": {
+                "shapeId": "fdca8068-baf3-4cb6-a5c9-83a2eadcf716",
+                "type": "shape"
+              },
+              "id": "05ae5bc7-bf25-43c5-a5e9-cee77a38807e",
+              "name": "rows"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "21f9c439-819b-42cb-a190-b06bdd74a00f",
+              "name": "count"
+            }
+          ],
+          "name": "action-queue"
+        },
+        "fdca8068-baf3-4cb6-a5c9-83a2eadcf716": {
+          "id": "fdca8068-baf3-4cb6-a5c9-83a2eadcf716",
+          "keys": [
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "3c1b965a-3a75-4537-a688-13d4f3edebef",
+              "name": "symbol"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "525353b1-2f54-42cf-bb7c-87127327c2fb",
+              "name": "action"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "d1739799-f3fe-4237-92aa-1257d74933b4",
+              "name": "shares"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "1b6eb681-ba24-439b-a1e6-0f4992717867",
+              "name": "amount"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "8bd7a30e-6adc-4e73-b2a1-2ef096adb4e2",
+              "name": "reasonKey"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "472ba1ca-7716-4266-bca1-62a3c8f4dc31",
+              "name": "held"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "99b5842a-2aa7-412c-987f-ea984a766df0",
+              "name": "limit"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "107ce2a3-af5b-4d84-b506-fb80c5f819cf",
+              "name": "ideal"
+            }
+          ],
+          "name": "action-queue-row"
         }
       },
       "variants": {
@@ -14785,6 +14938,27 @@
           }
         }
       }
+    },
+    {
+      "computeds": {
+        "503f2019-8cf2-44cd-9031-42cc8dab52ca": {
+          "args": {
+            "b961ec32-bf2a-498f-80ae-1669300eb072": {
+              "path": [
+                "443aba23-a361-4aa3-868a-479123e6cf06"
+              ],
+              "source": "path"
+            }
+          },
+          "functionId": "220b7563-8dfe-4833-936a-51abcd3bc1d5",
+          "id": "503f2019-8cf2-44cd-9031-42cc8dab52ca",
+          "name": "queue"
+        }
+      },
+      "featureId": "bbad551b-72b3-4fde-86f9-afa810cbc40c",
+      "id": "e00819c0-8b71-4e95-977c-3daea10aa198",
+      "kind": "feature",
+      "name": "actions"
     }
   ],
   "sharedShapes": {},
