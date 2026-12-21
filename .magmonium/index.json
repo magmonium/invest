@@ -4718,6 +4718,52 @@
             "type": "boolean"
           }
         },
+        "2787789a-a719-49fc-81e8-2464c7ec115b": {
+          "aiDrafted": true,
+          "body": "const day = dashboard?.portfolio?.day;\nif (day === undefined || day === null) return '';\nreturn `1D ${day > 0 ? '+' : ''}${day.toFixed(2)}%`;",
+          "cases": [
+            {
+              "args": [
+                "{\"nifty\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"midcap\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"smallcap\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"gold\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"silver\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"portfolio\": {\"value\": 1, \"day\": 0.4234, \"week\": 0}}"
+              ],
+              "expected": "'1D +0.42%'",
+              "name": "signs a gain"
+            },
+            {
+              "args": [
+                "{\"nifty\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"midcap\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"smallcap\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"gold\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"silver\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"portfolio\": {\"value\": 1, \"day\": -1.5, \"week\": 0}}"
+              ],
+              "expected": "'1D -1.50%'",
+              "name": "keeps a loss's minus"
+            },
+            {
+              "args": [
+                "undefined"
+              ],
+              "expected": "''",
+              "name": "empty before the dashboard loads"
+            }
+          ],
+          "description": "Tab subtitle of the portfolio page: the user's portfolio 1-day % change from the dashboard, signed.",
+          "id": "2787789a-a719-49fc-81e8-2464c7ec115b",
+          "name": "portfolioDayTabSubtitle",
+          "params": [
+            {
+              "acceptsUndefined": true,
+              "cardinality": "one",
+              "dataType": {
+                "shapeId": "d915fca1-7809-4470-8692-899dcaec5c57",
+                "type": "shape"
+              },
+              "id": "0a71b5ea-d385-455d-9fac-69a5254178f8",
+              "name": "dashboard"
+            }
+          ],
+          "returnCardinality": "one",
+          "returnType": {
+            "type": "string"
+          }
+        },
         "30530bc5-d0a5-44af-9411-62d1baeec2ca": {
           "aiDrafted": true,
           "body": "return Object.values(indexMap).map((idx) => ({\n    value: idx.symbol,\n    label: idx.name,\n  }));",
@@ -15042,6 +15088,20 @@
       "id": "e00819c0-8b71-4e95-977c-3daea10aa198",
       "kind": "feature",
       "name": "actions"
+    },
+    {
+      "autoCalls": [
+        {
+          "args": [],
+          "id": "e12c7b5a-bf97-4280-81f0-50dd44120cde",
+          "methodId": "f4b24e25-b956-4270-9153-6baeeb28a029",
+          "when": "once"
+        }
+      ],
+      "featureId": "acef9153-606d-4de2-8699-7c87fa589384",
+      "id": "cb7dc7e8-e3ed-4636-9043-2fe60565ab1a",
+      "kind": "feature",
+      "name": "portfolio-day"
     }
   ],
   "sharedShapes": {},
