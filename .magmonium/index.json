@@ -14,7 +14,7 @@
     },
     "mode": "new"
   },
-  "codegen": "0.10.90",
+  "codegen": "0.10.94",
   "distinct": [
     {
       "ids": [
@@ -4568,6 +4568,52 @@
           },
           "tier": "feature"
         },
+        "190640ba-1099-470c-9696-372ba4cedf2d": {
+          "aiDrafted": true,
+          "body": "const day = dashboard?.nifty?.day;\nif (day === undefined || day === null) return 'NIFTY 100';\nreturn `NIFTY 100 ${day > 0 ? '+' : ''}${day.toFixed(2)}%`;",
+          "cases": [
+            {
+              "args": [
+                "{\"nifty\": {\"value\": 1, \"day\": 0.4234, \"week\": 0}, \"midcap\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"smallcap\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"gold\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"silver\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"portfolio\": {\"value\": 1, \"day\": 0, \"week\": 0}}"
+              ],
+              "expected": "'NIFTY 100 +0.42%'",
+              "name": "signs a gain"
+            },
+            {
+              "args": [
+                "{\"nifty\": {\"value\": 1, \"day\": -1.5, \"week\": 0}, \"midcap\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"smallcap\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"gold\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"silver\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"portfolio\": {\"value\": 1, \"day\": 0, \"week\": 0}}"
+              ],
+              "expected": "'NIFTY 100 -1.50%'",
+              "name": "keeps a loss's minus"
+            },
+            {
+              "args": [
+                "undefined"
+              ],
+              "expected": "'NIFTY 100'",
+              "name": "falls back before the dashboard loads"
+            }
+          ],
+          "description": "Tab subtitle of the instrument page: NIFTY 100's 1-day % change from the dashboard, signed.",
+          "id": "190640ba-1099-470c-9696-372ba4cedf2d",
+          "name": "niftyDayTabSubtitle",
+          "params": [
+            {
+              "acceptsUndefined": true,
+              "cardinality": "one",
+              "dataType": {
+                "shapeId": "d915fca1-7809-4470-8692-899dcaec5c57",
+                "type": "shape"
+              },
+              "id": "9e483d0a-46c3-43fc-8670-e6876d8cc99a",
+              "name": "dashboard"
+            }
+          ],
+          "returnCardinality": "one",
+          "returnType": {
+            "type": "string"
+          }
+        },
         "1bb2ad2a-903f-478f-a787-d77658b47a65": {
           "aiDrafted": true,
           "body": "if (!industry) return industryMap ?? {};\n  return { ...(industryMap ?? {}), [key]: industry };",
@@ -4670,6 +4716,52 @@
           "returnCardinality": "one",
           "returnType": {
             "type": "boolean"
+          }
+        },
+        "2787789a-a719-49fc-81e8-2464c7ec115b": {
+          "aiDrafted": true,
+          "body": "const day = dashboard?.portfolio?.day;\nif (day === undefined || day === null) return '';\nreturn `1D ${day > 0 ? '+' : ''}${day.toFixed(2)}%`;",
+          "cases": [
+            {
+              "args": [
+                "{\"nifty\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"midcap\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"smallcap\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"gold\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"silver\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"portfolio\": {\"value\": 1, \"day\": 0.4234, \"week\": 0}}"
+              ],
+              "expected": "'1D +0.42%'",
+              "name": "signs a gain"
+            },
+            {
+              "args": [
+                "{\"nifty\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"midcap\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"smallcap\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"gold\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"silver\": {\"value\": 1, \"day\": 0, \"week\": 0}, \"portfolio\": {\"value\": 1, \"day\": -1.5, \"week\": 0}}"
+              ],
+              "expected": "'1D -1.50%'",
+              "name": "keeps a loss's minus"
+            },
+            {
+              "args": [
+                "undefined"
+              ],
+              "expected": "''",
+              "name": "empty before the dashboard loads"
+            }
+          ],
+          "description": "Tab subtitle of the portfolio page: the user's portfolio 1-day % change from the dashboard, signed.",
+          "id": "2787789a-a719-49fc-81e8-2464c7ec115b",
+          "name": "portfolioDayTabSubtitle",
+          "params": [
+            {
+              "acceptsUndefined": true,
+              "cardinality": "one",
+              "dataType": {
+                "shapeId": "d915fca1-7809-4470-8692-899dcaec5c57",
+                "type": "shape"
+              },
+              "id": "0a71b5ea-d385-455d-9fac-69a5254178f8",
+              "name": "dashboard"
+            }
+          ],
+          "returnCardinality": "one",
+          "returnType": {
+            "type": "string"
           }
         },
         "30530bc5-d0a5-44af-9411-62d1baeec2ca": {
@@ -6180,6 +6272,63 @@
             "type": "shape"
           },
           "tier": "feature"
+        },
+        "f52bbe7b-7fbd-461a-958b-f13a5e53b51c": {
+          "aiDrafted": true,
+          "body": "const company = companyMap?.[id] ?? Object.values(companyMap ?? {}).find((row) => row.symbol === id);\nconst day = company?.dailyChange;\nconst symbol = company?.symbol || id;\nif (day === undefined || day === null) return symbol;\nreturn `${symbol} ${day > 0 ? '+' : ''}${day.toFixed(2)}%`;",
+          "cases": [
+            {
+              "args": [
+                "{\"DIVISLAB\": {\"symbol\": \"DIVISLAB\", \"name\": \"Divi\", \"ticker\": \"\", \"isin\": \"\", \"sector\": \"\", \"industry\": \"\", \"subindustry\": \"\", \"type\": \"\", \"exchange\": \"\", \"marketCapLabel\": \"\", \"etfLiqLabel\": \"\", \"price\": 0, \"marketCap\": 0, \"mrktCapRank\": 0, \"momRank\": 0, \"faceValue\": 0, \"dailyChange\": 1.234, \"weekChange\": 0, \"monthChange\": 0, \"yearlyChange\": 0, \"maxChange\": 0, \"forecast\": 0, \"forecastProfit\": 0, \"sma10d\": 0, \"sma50d\": 0, \"sma100d\": 0, \"sma200d\": 0, \"sma10dPct\": 0, \"sma50dPct\": 0, \"sma100dPct\": 0, \"sma200dPct\": 0, \"ema10d\": 0, \"ema50d\": 0, \"ema100d\": 0, \"ema200d\": 0, \"ema10dPct\": 0, \"ema50dPct\": 0, \"ema100dPct\": 0, \"ema200dPct\": 0, \"avgScore\": 0, \"momScore\": 0, \"valScore\": 0, \"qualScore\": 0, \"volScore\": 0, \"durScore\": 0, \"drawScore\": 0, \"ttmPe\": 0, \"pb\": 0, \"indpe\": 0, \"indpb\": 0, \"divYield\": 0, \"eps\": 0, \"52wHigh\": 0, \"52wLow\": 0, \"risk\": 0, \"maxDrawdown\": 0, \"currentDrawdown\": 0, \"daysSincePeak\": 0, \"riseFromValley\": 0, \"max\": 0, \"min\": 0, \"updated\": \"\", \"scoredOn\": \"\", \"id\": \"\", \"link\": \"\", \"description\": \"\", \"weekly\": [], \"financialSummary\": []}}",
+                "'DIVISLAB'"
+              ],
+              "expected": "'DIVISLAB +1.23%'",
+              "name": "signs a gain"
+            },
+            {
+              "args": [
+                "{\"x\": {\"symbol\": \"DIVISLAB\", \"name\": \"Divi\", \"ticker\": \"\", \"isin\": \"\", \"sector\": \"\", \"industry\": \"\", \"subindustry\": \"\", \"type\": \"\", \"exchange\": \"\", \"marketCapLabel\": \"\", \"etfLiqLabel\": \"\", \"price\": 0, \"marketCap\": 0, \"mrktCapRank\": 0, \"momRank\": 0, \"faceValue\": 0, \"dailyChange\": -0.5, \"weekChange\": 0, \"monthChange\": 0, \"yearlyChange\": 0, \"maxChange\": 0, \"forecast\": 0, \"forecastProfit\": 0, \"sma10d\": 0, \"sma50d\": 0, \"sma100d\": 0, \"sma200d\": 0, \"sma10dPct\": 0, \"sma50dPct\": 0, \"sma100dPct\": 0, \"sma200dPct\": 0, \"ema10d\": 0, \"ema50d\": 0, \"ema100d\": 0, \"ema200d\": 0, \"ema10dPct\": 0, \"ema50dPct\": 0, \"ema100dPct\": 0, \"ema200dPct\": 0, \"avgScore\": 0, \"momScore\": 0, \"valScore\": 0, \"qualScore\": 0, \"volScore\": 0, \"durScore\": 0, \"drawScore\": 0, \"ttmPe\": 0, \"pb\": 0, \"indpe\": 0, \"indpb\": 0, \"divYield\": 0, \"eps\": 0, \"52wHigh\": 0, \"52wLow\": 0, \"risk\": 0, \"maxDrawdown\": 0, \"currentDrawdown\": 0, \"daysSincePeak\": 0, \"riseFromValley\": 0, \"max\": 0, \"min\": 0, \"updated\": \"\", \"scoredOn\": \"\", \"id\": \"\", \"link\": \"\", \"description\": \"\", \"weekly\": [], \"financialSummary\": []}}",
+                "'DIVISLAB'"
+              ],
+              "expected": "'DIVISLAB -0.50%'",
+              "name": "keeps a loss's minus"
+            },
+            {
+              "args": [
+                "{}",
+                "'DIVISLAB'"
+              ],
+              "expected": "'DIVISLAB'",
+              "name": "falls back to the id before companies load"
+            }
+          ],
+          "description": "Tab subtitle of the company page: the company's symbol with its 1-day % change from companyMap, signed; falls back to the route id.",
+          "id": "f52bbe7b-7fbd-461a-958b-f13a5e53b51c",
+          "name": "companyDayTabSubtitle",
+          "params": [
+            {
+              "acceptsUndefined": true,
+              "cardinality": "map",
+              "dataType": {
+                "shapeId": "1413d88a-833d-457c-a2be-556739f6cdc4",
+                "type": "shape"
+              },
+              "id": "3ff7019f-b037-42f4-9857-72ac6378e676",
+              "name": "companyMap"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "3242365b-0d9d-4438-8be5-37fd21c170f1",
+              "name": "id"
+            }
+          ],
+          "returnCardinality": "one",
+          "returnType": {
+            "type": "string"
+          }
         },
         "f7e0b9b5-584d-41e5-91b7-6a7b7ddc4217": {
           "body": "\n  return ({ ...rankingMap, [id]: response });",
@@ -8835,6 +8984,73 @@
             "type": "number"
           }
         },
+        "220b7563-8dfe-4833-936a-51abcd3bc1d5": {
+          "aiDrafted": true,
+          "body": "const rank: Record<string, number> = { sell: 0, buy: 1, rebalance: 2 };\n  const rows: ActionQueueRow[] = (portfolio?.rebalance ?? [])\n    .filter((r) => r.action === 'buy' || r.action === 'sell' || r.action === 'rebalance')\n    .map((r) => {\n      const over = r.quantity > r.maxQuantity;\n      const under = r.quantity < r.minQuantity;\n      const change = r.deltaQuantity ?? 0;\n      const shares = Math.abs(change);\n      const cash = -change * (r.currentPrice ?? 0);\n      return {\n        symbol: r.symbol,\n        action: r.action,\n        shares,\n        amount: shares * (r.currentPrice ?? 0),\n        reasonKey: over ? 'over-target' : under ? 'under-target' : 'rebalance-to-ideal',\n        held: r.quantity,\n        limit: over ? r.maxQuantity : r.minQuantity,\n        ideal: r.idealQuantity,\n        change,\n        after: r.quantity + change,\n        cash,\n      };\n    })\n    .sort((a, b) => (rank[a.action] ?? 3) - (rank[b.action] ?? 3) || b.amount - a.amount);\n  const total = rows.reduce((sum, row) => sum + row.amount, 0);\n  return { rows, count: rows.length, total };",
+          "cases": [
+            {
+              "args": [
+                "{\"summary\": {\"strategy\": \"s1\", \"minimumHold\": 0, \"investedValue\": 0, \"currentValue\": 0, \"pnl\": 0, \"pnlPct\": 0, \"cashAvailable\": 0, \"count\": 0, \"buy\": 0, \"sell\": 0, \"rebalance\": 0, \"owned\": 0, \"deferred\": 0, \"fallback\": \"\", \"unclaimedCash\": 0, \"cashAfterPlan\": 0, \"rebalanceZone\": 0}, \"portfolio\": [], \"rebalance\": []}"
+              ],
+              "expected": "{\"rows\":[],\"count\":0,\"total\":0}",
+              "name": "empty rebalance gives an empty queue"
+            },
+            {
+              "args": [
+                "{\"summary\": {\"strategy\": \"s1\", \"minimumHold\": 0, \"investedValue\": 0, \"currentValue\": 0, \"pnl\": 0, \"pnlPct\": 0, \"cashAvailable\": 0, \"count\": 0, \"buy\": 0, \"sell\": 0, \"rebalance\": 0, \"owned\": 0, \"deferred\": 0, \"fallback\": \"\", \"unclaimedCash\": 0, \"cashAfterPlan\": 0, \"rebalanceZone\": 0}, \"portfolio\": [], \"rebalance\": [{\"symbol\": \"A\", \"action\": \"hold\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 1000, \"investedValue\": 1000, \"allocationPct\": 10, \"pnl\": 0, \"pnlPct\": 0}]}"
+              ],
+              "expected": "{\"rows\":[],\"count\":0,\"total\":0}",
+              "name": "hold rows are left out"
+            },
+            {
+              "args": [
+                "{\"summary\": {\"strategy\": \"s1\", \"minimumHold\": 0, \"investedValue\": 0, \"currentValue\": 0, \"pnl\": 0, \"pnlPct\": 0, \"cashAvailable\": 0, \"count\": 0, \"buy\": 0, \"sell\": 0, \"rebalance\": 0, \"owned\": 0, \"deferred\": 0, \"fallback\": \"\", \"unclaimedCash\": 0, \"cashAfterPlan\": 0, \"rebalanceZone\": 0}, \"portfolio\": [], \"rebalance\": [{\"symbol\": \"B1\", \"action\": \"buy\", \"quantity\": 10, \"idealQuantity\": 14, \"deltaQuantity\": 4, \"minQuantity\": 14, \"maxQuantity\": 17, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 1000, \"investedValue\": 1000, \"allocationPct\": 10, \"pnl\": 0, \"pnlPct\": 0}, {\"symbol\": \"S1\", \"action\": \"sell\", \"quantity\": 18, \"idealQuantity\": 13, \"deltaQuantity\": -4, \"minQuantity\": 12, \"maxQuantity\": 14, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 1800, \"investedValue\": 1800, \"allocationPct\": 10, \"pnl\": 0, \"pnlPct\": 0}, {\"symbol\": \"B2\", \"action\": \"buy\", \"quantity\": 2, \"idealQuantity\": 8, \"deltaQuantity\": 6, \"minQuantity\": 8, \"maxQuantity\": 10, \"currentPrice\": 1000, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 2000, \"investedValue\": 2000, \"allocationPct\": 10, \"pnl\": 0, \"pnlPct\": 0}]}"
+              ],
+              "expected": "{\"rows\":[{\"symbol\":\"S1\",\"action\":\"sell\",\"shares\":4,\"amount\":400,\"reasonKey\":\"over-target\",\"held\":18,\"limit\":14,\"ideal\":13,\"change\":-4,\"after\":14,\"cash\":400},{\"symbol\":\"B2\",\"action\":\"buy\",\"shares\":6,\"amount\":6000,\"reasonKey\":\"under-target\",\"held\":2,\"limit\":8,\"ideal\":8,\"change\":6,\"after\":8,\"cash\":-6000},{\"symbol\":\"B1\",\"action\":\"buy\",\"shares\":4,\"amount\":400,\"reasonKey\":\"under-target\",\"held\":10,\"limit\":14,\"ideal\":14,\"change\":4,\"after\":14,\"cash\":-400}],\"count\":3,\"total\":6800}",
+              "name": "sell first, then buy by amount"
+            },
+            {
+              "args": [
+                "{\"summary\": {\"strategy\": \"s1\", \"minimumHold\": 0, \"investedValue\": 0, \"currentValue\": 0, \"pnl\": 0, \"pnlPct\": 0, \"cashAvailable\": 0, \"count\": 0, \"buy\": 0, \"sell\": 0, \"rebalance\": 0, \"owned\": 0, \"deferred\": 0, \"fallback\": \"\", \"unclaimedCash\": 0, \"cashAfterPlan\": 0, \"rebalanceZone\": 0}, \"portfolio\": [], \"rebalance\": [{\"symbol\": \"X\", \"action\": \"sell\", \"quantity\": 12, \"idealQuantity\": 0, \"deltaQuantity\": -12, \"minQuantity\": 0, \"maxQuantity\": 0, \"currentPrice\": 925, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 11100, \"investedValue\": 11100, \"allocationPct\": 10, \"pnl\": 0, \"pnlPct\": 0}]}"
+              ],
+              "expected": "{\"rows\":[{\"symbol\":\"X\",\"action\":\"sell\",\"shares\":12,\"amount\":11100,\"reasonKey\":\"over-target\",\"held\":12,\"limit\":0,\"ideal\":0,\"change\":-12,\"after\":0,\"cash\":11100}],\"count\":1,\"total\":11100}",
+              "name": "full exit reads max 0"
+            },
+            {
+              "args": [
+                "{\"summary\": {\"strategy\": \"s1\", \"minimumHold\": 0, \"investedValue\": 0, \"currentValue\": 0, \"pnl\": 0, \"pnlPct\": 0, \"cashAvailable\": 0, \"count\": 0, \"buy\": 0, \"sell\": 0, \"rebalance\": 0, \"owned\": 0, \"deferred\": 0, \"fallback\": \"\", \"unclaimedCash\": 0, \"cashAfterPlan\": 0, \"rebalanceZone\": 0}, \"portfolio\": [], \"rebalance\": [{\"symbol\": \"R\", \"action\": \"rebalance\", \"quantity\": 15, \"idealQuantity\": 13, \"deltaQuantity\": -2, \"minQuantity\": 12, \"maxQuantity\": 16, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 1500, \"investedValue\": 1500, \"allocationPct\": 10, \"pnl\": 0, \"pnlPct\": 0}]}"
+              ],
+              "expected": "{\"rows\":[{\"symbol\":\"R\",\"action\":\"rebalance\",\"shares\":2,\"amount\":200,\"reasonKey\":\"rebalance-to-ideal\",\"held\":15,\"limit\":12,\"ideal\":13,\"change\":-2,\"after\":13,\"cash\":200}],\"count\":1,\"total\":200}",
+              "name": "in-band rebalance"
+            },
+            {
+              "args": [
+                "{\"summary\":{\"strategy\":\"s1\",\"minimumHold\":0,\"investedValue\":0,\"currentValue\":0,\"pnl\":0,\"pnlPct\":0,\"cashAvailable\":0,\"count\":0,\"buy\":0,\"sell\":0,\"rebalance\":0,\"owned\":0,\"deferred\":0,\"fallback\":\"\",\"unclaimedCash\":0,\"cashAfterPlan\":0,\"rebalanceZone\":0},\"portfolio\":[],\"rebalance\":[{\"symbol\":\"O\",\"action\":\"owned\",\"quantity\":15,\"idealQuantity\":13,\"deltaQuantity\":-2,\"minQuantity\":12,\"maxQuantity\":16,\"currentPrice\":100,\"priceAsOf\":\"2026-12-21\",\"currentValue\":1500,\"investedValue\":1500,\"allocationPct\":10,\"pnl\":0,\"pnlPct\":0},{\"symbol\":\"D\",\"action\":\"deferred\",\"quantity\":0,\"idealQuantity\":13,\"deltaQuantity\":13,\"minQuantity\":12,\"maxQuantity\":16,\"currentPrice\":100,\"priceAsOf\":\"2026-12-21\",\"currentValue\":1500,\"investedValue\":1500,\"allocationPct\":10,\"pnl\":0,\"pnlPct\":0}]}"
+              ],
+              "expected": "{\"rows\":[],\"count\":0,\"total\":0}",
+              "name": "owned and deferred rows not shown"
+            }
+          ],
+          "description": "Pending trades for the portfolio page: only rows the API marks buy, sell or rebalance (owned and deferred hidden), sell then buy then rebalance, largest amount first. Each row has a reason key, the signed share change, the quantity after the trade, and the cash it frees (+) or needs (−). Also returns the count and total amount.",
+          "id": "220b7563-8dfe-4833-936a-51abcd3bc1d5",
+          "name": "actionQueue",
+          "params": [
+            {
+              "cardinality": "one",
+              "dataType": {
+                "shapeId": "7ef27fb9-e148-471a-b5aa-b418a0f0254f",
+                "type": "shape"
+              },
+              "id": "b961ec32-bf2a-498f-80ae-1669300eb072",
+              "name": "portfolio"
+            }
+          ],
+          "returnCardinality": "one",
+          "returnType": {
+            "shapeId": "ef99578c-0fa2-499d-8f3a-8c418d8959f3",
+            "type": "shape"
+          }
+        },
         "26816946-9e08-413a-9b5a-26f72a2b473f": {
           "aiDrafted": true,
           "body": "return portfolio.rebalance.find((r) => r.symbol === id);",
@@ -9121,46 +9337,55 @@
         },
         "aac3e567-a1bc-4fea-9536-0a6104fb178a": {
           "aiDrafted": true,
-          "body": "// Get all rebalance entries from the portfolio response\n  const items: FinanceConfigBootstrapPatchResponseRebalance[] =\n    portfolio?.rebalance ?? [];\n\n  const columnKeyMap: Record<SectionTableSortColumn, keyof FinanceConfigBootstrapPatchResponseRebalance> = {\n    [SectionTableSortColumn.Current]: 'currentValue',\n    [SectionTableSortColumn.Quantity]: 'quantity',\n    [SectionTableSortColumn.Totsl]: 'investedValue',\n    [SectionTableSortColumn.Profit]: 'pnl',\n    [SectionTableSortColumn.Allocation]: 'allocationPct',\n  };\n\n  const key: keyof FinanceConfigBootstrapPatchResponseRebalance =\n    sort !== undefined ? columnKeyMap[sort] : 'currentValue';\n  const isAsc = direction === SectionTableSortDirection.Asc;\n\n  return items.sort((a, b) => {\n    const valA = (a[key] as number) ?? 0;\n    const valB = (b[key] as number) ?? 0;\n    return isAsc ? valA - valB : valB - valA;\n  });",
+          "body": "const rows: FinanceConfigBootstrapPatchResponseRebalance[] = [...(portfolio?.rebalance ?? [])];\n\n  if (sort === undefined) {\n    const rank: Record<string, number> = { sell: 0, buy: 1, rebalance: 2, hold: 3 };\n    return rows.sort(\n      (a, b) =>\n        (rank[a.action] ?? 4) - (rank[b.action] ?? 4) ||\n        (b.allocationPct ?? 0) - (a.allocationPct ?? 0),\n    );\n  }\n\n  const columnKeyMap: Partial<Record<SectionTableSortColumn, keyof FinanceConfigBootstrapPatchResponseRebalance>> = {\n    [SectionTableSortColumn.Current]: 'currentValue',\n    [SectionTableSortColumn.Profit]: 'pnl',\n    [SectionTableSortColumn.Allocation]: 'allocationPct',\n  };\n  const key: keyof FinanceConfigBootstrapPatchResponseRebalance = columnKeyMap[sort] ?? 'currentValue';\n  const isAsc = direction === SectionTableSortDirection.Asc;\n\n  return rows.sort((a, b) => {\n    const valA = (a[key] as number) ?? 0;\n    const valB = (b[key] as number) ?? 0;\n    return isAsc ? valA - valB : valB - valA;\n  });",
           "cases": [
             {
               "args": [
-                "\"asc\"",
-                "\"quantity\"",
-                "[{ \"symbol\": \"AAPL\", \"action\": \"hold\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 150, \"currentValue\": 1500, \"investedValue\": 1200, \"allocationPct\": 50, \"pnl\": 300, \"pnlPct\": 25 }, { \"symbol\": \"GOOGL\", \"action\": \"buy\", \"quantity\": 5, \"idealQuantity\": 8, \"deltaQuantity\": 3, \"minQuantity\": 1, \"maxQuantity\": 10, \"currentPrice\": 100, \"currentValue\": 500, \"investedValue\": 600, \"allocationPct\": 25, \"pnl\": -100, \"pnlPct\": -16.67 }]"
+                "undefined",
+                "undefined",
+                "{\"summary\": {\"strategy\": \"s1\", \"minimumHold\": 0, \"investedValue\": 4000, \"currentValue\": 4400, \"pnl\": 400, \"pnlPct\": 10, \"cashAvailable\": 0, \"count\": 4, \"buy\": 2, \"sell\": 1, \"rebalance\": 0, \"owned\": 4, \"deferred\": 0, \"fallback\": \"\", \"unclaimedCash\": 0, \"cashAfterPlan\": 0, \"rebalanceZone\": 0}, \"portfolio\": [], \"rebalance\": [{\"symbol\": \"AAPL\", \"action\": \"hold\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 1300, \"investedValue\": 1000, \"allocationPct\": 50, \"pnl\": 300, \"pnlPct\": 30.0}, {\"symbol\": \"INFY\", \"action\": \"sell\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 900, \"investedValue\": 1000, \"allocationPct\": 10, \"pnl\": -100, \"pnlPct\": -10.0}, {\"symbol\": \"TCS\", \"action\": \"buy\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 1100, \"investedValue\": 1000, \"allocationPct\": 30, \"pnl\": 100, \"pnlPct\": 10.0}, {\"symbol\": \"HDFC\", \"action\": \"buy\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 1100, \"investedValue\": 1000, \"allocationPct\": 40, \"pnl\": 100, \"pnlPct\": 10.0}]}"
               ],
-              "expected": "[{ \"symbol\": \"GOOGL\", \"action\": \"buy\", \"quantity\": 5, \"idealQuantity\": 8, \"deltaQuantity\": 3, \"minQuantity\": 1, \"maxQuantity\": 10, \"currentPrice\": 100, \"currentValue\": 500, \"investedValue\": 600, \"allocationPct\": 25, \"pnl\": -100, \"pnlPct\": -16.67 }, { \"symbol\": \"AAPL\", \"action\": \"hold\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 150, \"currentValue\": 1500, \"investedValue\": 1200, \"allocationPct\": 50, \"pnl\": 300, \"pnlPct\": 25 }]",
-              "name": "sorts by quantity ascending"
+              "expected": "[{\"symbol\": \"INFY\", \"action\": \"sell\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 900, \"investedValue\": 1000, \"allocationPct\": 10, \"pnl\": -100, \"pnlPct\": -10.0}, {\"symbol\": \"HDFC\", \"action\": \"buy\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 1100, \"investedValue\": 1000, \"allocationPct\": 40, \"pnl\": 100, \"pnlPct\": 10.0}, {\"symbol\": \"TCS\", \"action\": \"buy\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 1100, \"investedValue\": 1000, \"allocationPct\": 30, \"pnl\": 100, \"pnlPct\": 10.0}, {\"symbol\": \"AAPL\", \"action\": \"hold\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 1300, \"investedValue\": 1000, \"allocationPct\": 50, \"pnl\": 300, \"pnlPct\": 30.0}]",
+              "name": "defaults to action then allocation desc"
             },
             {
               "args": [
                 "\"desc\"",
                 "\"profit\"",
-                "[{ \"symbol\": \"GOOGL\", \"action\": \"buy\", \"quantity\": 5, \"idealQuantity\": 8, \"deltaQuantity\": 3, \"minQuantity\": 1, \"maxQuantity\": 10, \"currentPrice\": 100, \"currentValue\": 500, \"investedValue\": 600, \"allocationPct\": 25, \"pnl\": -100, \"pnlPct\": -16.67 }, { \"symbol\": \"AAPL\", \"action\": \"hold\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 150, \"currentValue\": 1500, \"investedValue\": 1200, \"allocationPct\": 50, \"pnl\": 300, \"pnlPct\": 25 }]"
+                "{\"summary\": {\"strategy\": \"s1\", \"minimumHold\": 0, \"investedValue\": 4000, \"currentValue\": 4400, \"pnl\": 400, \"pnlPct\": 10, \"cashAvailable\": 0, \"count\": 4, \"buy\": 2, \"sell\": 1, \"rebalance\": 0, \"owned\": 4, \"deferred\": 0, \"fallback\": \"\", \"unclaimedCash\": 0, \"cashAfterPlan\": 0, \"rebalanceZone\": 0}, \"portfolio\": [], \"rebalance\": [{\"symbol\": \"INFY\", \"action\": \"sell\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 900, \"investedValue\": 1000, \"allocationPct\": 10, \"pnl\": -100, \"pnlPct\": -10.0}, {\"symbol\": \"AAPL\", \"action\": \"hold\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 1300, \"investedValue\": 1000, \"allocationPct\": 50, \"pnl\": 300, \"pnlPct\": 30.0}, {\"symbol\": \"TCS\", \"action\": \"buy\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 1100, \"investedValue\": 1000, \"allocationPct\": 30, \"pnl\": 100, \"pnlPct\": 10.0}]}"
               ],
-              "expected": "[{ \"symbol\": \"AAPL\", \"action\": \"hold\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 150, \"currentValue\": 1500, \"investedValue\": 1200, \"allocationPct\": 50, \"pnl\": 300, \"pnlPct\": 25 }, { \"symbol\": \"GOOGL\", \"action\": \"buy\", \"quantity\": 5, \"idealQuantity\": 8, \"deltaQuantity\": 3, \"minQuantity\": 1, \"maxQuantity\": 10, \"currentPrice\": 100, \"currentValue\": 500, \"investedValue\": 600, \"allocationPct\": 25, \"pnl\": -100, \"pnlPct\": -16.67 }]",
+              "expected": "[{\"symbol\": \"AAPL\", \"action\": \"hold\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 1300, \"investedValue\": 1000, \"allocationPct\": 50, \"pnl\": 300, \"pnlPct\": 30.0}, {\"symbol\": \"TCS\", \"action\": \"buy\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 1100, \"investedValue\": 1000, \"allocationPct\": 30, \"pnl\": 100, \"pnlPct\": 10.0}, {\"symbol\": \"INFY\", \"action\": \"sell\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 900, \"investedValue\": 1000, \"allocationPct\": 10, \"pnl\": -100, \"pnlPct\": -10.0}]",
               "name": "sorts by profit descending"
             },
             {
               "args": [
                 "\"asc\"",
-                "\"totsl\"",
-                "[{ \"symbol\": \"AAPL\", \"action\": \"hold\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 150, \"currentValue\": 1500, \"investedValue\": 1200, \"allocationPct\": 50, \"pnl\": 300, \"pnlPct\": 25 }, { \"symbol\": \"GOOGL\", \"action\": \"buy\", \"quantity\": 5, \"idealQuantity\": 8, \"deltaQuantity\": 3, \"minQuantity\": 1, \"maxQuantity\": 10, \"currentPrice\": 100, \"currentValue\": 500, \"investedValue\": 600, \"allocationPct\": 25, \"pnl\": -100, \"pnlPct\": -16.67 }]"
+                "\"allocation\"",
+                "{\"summary\": {\"strategy\": \"s1\", \"minimumHold\": 0, \"investedValue\": 4000, \"currentValue\": 4400, \"pnl\": 400, \"pnlPct\": 10, \"cashAvailable\": 0, \"count\": 4, \"buy\": 2, \"sell\": 1, \"rebalance\": 0, \"owned\": 4, \"deferred\": 0, \"fallback\": \"\", \"unclaimedCash\": 0, \"cashAfterPlan\": 0, \"rebalanceZone\": 0}, \"portfolio\": [], \"rebalance\": [{\"symbol\": \"AAPL\", \"action\": \"hold\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 1300, \"investedValue\": 1000, \"allocationPct\": 50, \"pnl\": 300, \"pnlPct\": 30.0}, {\"symbol\": \"INFY\", \"action\": \"sell\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 900, \"investedValue\": 1000, \"allocationPct\": 10, \"pnl\": -100, \"pnlPct\": -10.0}, {\"symbol\": \"HDFC\", \"action\": \"buy\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 1100, \"investedValue\": 1000, \"allocationPct\": 40, \"pnl\": 100, \"pnlPct\": 10.0}]}"
               ],
-              "expected": "[{ \"symbol\": \"GOOGL\", \"action\": \"buy\", \"quantity\": 5, \"idealQuantity\": 8, \"deltaQuantity\": 3, \"minQuantity\": 1, \"maxQuantity\": 10, \"currentPrice\": 100, \"currentValue\": 500, \"investedValue\": 600, \"allocationPct\": 25, \"pnl\": -100, \"pnlPct\": -16.67 }, { \"symbol\": \"AAPL\", \"action\": \"hold\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 150, \"currentValue\": 1500, \"investedValue\": 1200, \"allocationPct\": 50, \"pnl\": 300, \"pnlPct\": 25 }]",
-              "name": "sorts by total invested value ascending"
+              "expected": "[{\"symbol\": \"INFY\", \"action\": \"sell\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 900, \"investedValue\": 1000, \"allocationPct\": 10, \"pnl\": -100, \"pnlPct\": -10.0}, {\"symbol\": \"HDFC\", \"action\": \"buy\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 1100, \"investedValue\": 1000, \"allocationPct\": 40, \"pnl\": 100, \"pnlPct\": 10.0}, {\"symbol\": \"AAPL\", \"action\": \"hold\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 1300, \"investedValue\": 1000, \"allocationPct\": 50, \"pnl\": 300, \"pnlPct\": 30.0}]",
+              "name": "sorts by allocation ascending"
             },
             {
               "args": [
                 "\"asc\"",
                 "\"current\"",
-                "[]"
+                "{\"summary\": {\"strategy\": \"s1\", \"minimumHold\": 0, \"investedValue\": 4000, \"currentValue\": 4400, \"pnl\": 400, \"pnlPct\": 10, \"cashAvailable\": 0, \"count\": 4, \"buy\": 2, \"sell\": 1, \"rebalance\": 0, \"owned\": 4, \"deferred\": 0, \"fallback\": \"\", \"unclaimedCash\": 0, \"cashAfterPlan\": 0, \"rebalanceZone\": 0}, \"portfolio\": [], \"rebalance\": [{\"symbol\": \"AAPL\", \"action\": \"hold\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 1300, \"investedValue\": 1000, \"allocationPct\": 50, \"pnl\": 300, \"pnlPct\": 30.0}, {\"symbol\": \"INFY\", \"action\": \"sell\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 900, \"investedValue\": 1000, \"allocationPct\": 10, \"pnl\": -100, \"pnlPct\": -10.0}]}"
+              ],
+              "expected": "[{\"symbol\": \"INFY\", \"action\": \"sell\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 900, \"investedValue\": 1000, \"allocationPct\": 10, \"pnl\": -100, \"pnlPct\": -10.0}, {\"symbol\": \"AAPL\", \"action\": \"hold\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 1300, \"investedValue\": 1000, \"allocationPct\": 50, \"pnl\": 300, \"pnlPct\": 30.0}]",
+              "name": "sorts by current value ascending"
+            },
+            {
+              "args": [
+                "undefined",
+                "undefined",
+                "{\"summary\": {\"strategy\": \"s1\", \"minimumHold\": 0, \"investedValue\": 4000, \"currentValue\": 4400, \"pnl\": 400, \"pnlPct\": 10, \"cashAvailable\": 0, \"count\": 4, \"buy\": 2, \"sell\": 1, \"rebalance\": 0, \"owned\": 4, \"deferred\": 0, \"fallback\": \"\", \"unclaimedCash\": 0, \"cashAfterPlan\": 0, \"rebalanceZone\": 0}, \"portfolio\": [], \"rebalance\": []}"
               ],
               "expected": "[]",
               "name": "handles empty rebalance array"
             }
           ],
-          "description": "Sorts and returns all rebalance entries from a finance response according to the specified column and direction.",
+          "description": "Holdings rows: with no sort, ordered by action (sell, buy, rebalance, hold) then allocation descending; otherwise by the clicked column. Sorts a copy.",
           "id": "aac3e567-a1bc-4fea-9536-0a6104fb178a",
           "name": "portfolioData",
           "params": [
@@ -9437,6 +9662,66 @@
           "returnCardinality": "one",
           "returnType": {
             "type": "number"
+          }
+        },
+        "ed5ded11-14f2-4ca3-a978-a6b8a8633592": {
+          "aiDrafted": true,
+          "body": "const s = portfolio?.summary;\n  const rows = portfolio?.rebalance ?? [];\n  const offTarget = rows.filter((r) => r.quantity < r.minQuantity || r.quantity > r.maxQuantity).length;\n  const currentValue = s?.currentValue ?? 0;\n  const cashAfterPlan = s?.cashAfterPlan ?? 0;\n  const deferred = s?.deferred ?? 0;\n  const returnStatus = (s?.pnlPct ?? 0) >= 0 ? 'ok' : 'bad';\n  const offTargetStatus = offTarget > 0 ? 'bad' : 'ok';\n  const idleCashStatus = cashAfterPlan > currentValue * 0.05 ? 'warn' : 'ok';\n  const deferredStatus = deferred > 0 ? 'warn' : 'ok';\n  const attention = [returnStatus, offTargetStatus, idleCashStatus, deferredStatus].filter((x) => x !== 'ok').length;\n  return {\n    offTarget,\n    total: s?.count ?? rows.length,\n    idleCash: s?.unclaimedCash ?? 0,\n    cashAfterPlan,\n    deferred,\n    returnStatus,\n    offTargetStatus,\n    idleCashStatus,\n    deferredStatus,\n    attention,\n  };",
+          "cases": [
+            {
+              "args": [
+                "{\"summary\": {\"strategy\": \"s1\", \"minimumHold\": 0, \"investedValue\": 9000, \"currentValue\": 10000, \"pnl\": 1000, \"pnlPct\": 10, \"cashAvailable\": 0, \"count\": 2, \"buy\": 0, \"sell\": 0, \"rebalance\": 0, \"owned\": 2, \"deferred\": 0, \"fallback\": \"\", \"unclaimedCash\": 100, \"cashAfterPlan\": 100, \"rebalanceZone\": 0}, \"portfolio\": [], \"rebalance\": [{\"symbol\": \"A\", \"action\": \"hold\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 1000, \"investedValue\": 900, \"allocationPct\": 50, \"pnl\": 10, \"pnlPct\": 1}, {\"symbol\": \"B\", \"action\": \"hold\", \"quantity\": 5, \"idealQuantity\": 5, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 10, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 500, \"investedValue\": 450, \"allocationPct\": 50, \"pnl\": 10, \"pnlPct\": 1}]}"
+              ],
+              "expected": "{\"offTarget\": 0, \"total\": 2, \"idleCash\": 100, \"cashAfterPlan\": 100, \"deferred\": 0, \"returnStatus\": \"ok\", \"offTargetStatus\": \"ok\", \"idleCashStatus\": \"ok\", \"deferredStatus\": \"ok\", \"attention\": 0}",
+              "name": "all tiles ok"
+            },
+            {
+              "args": [
+                "{\"summary\": {\"strategy\": \"s1\", \"minimumHold\": 0, \"investedValue\": 9000, \"currentValue\": 10000, \"pnl\": 1000, \"pnlPct\": 10, \"cashAvailable\": 0, \"count\": 2, \"buy\": 0, \"sell\": 0, \"rebalance\": 0, \"owned\": 2, \"deferred\": 0, \"fallback\": \"\", \"unclaimedCash\": 100, \"cashAfterPlan\": 100, \"rebalanceZone\": 0}, \"portfolio\": [], \"rebalance\": [{\"symbol\": \"A\", \"action\": \"hold\", \"quantity\": 25, \"idealQuantity\": 25, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 2500, \"investedValue\": 2250, \"allocationPct\": 50, \"pnl\": 10, \"pnlPct\": 1}, {\"symbol\": \"B\", \"action\": \"hold\", \"quantity\": 5, \"idealQuantity\": 5, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 10, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 500, \"investedValue\": 450, \"allocationPct\": 50, \"pnl\": 10, \"pnlPct\": 1}]}"
+              ],
+              "expected": "{\"offTarget\": 1, \"total\": 2, \"idleCash\": 100, \"cashAfterPlan\": 100, \"deferred\": 0, \"returnStatus\": \"ok\", \"offTargetStatus\": \"bad\", \"idleCashStatus\": \"ok\", \"deferredStatus\": \"ok\", \"attention\": 1}",
+              "name": "one holding above max is off target"
+            },
+            {
+              "args": [
+                "{\"summary\": {\"strategy\": \"s1\", \"minimumHold\": 0, \"investedValue\": 9000, \"currentValue\": 10000, \"pnl\": 1000, \"pnlPct\": 10, \"cashAvailable\": 0, \"count\": 2, \"buy\": 0, \"sell\": 0, \"rebalance\": 0, \"owned\": 2, \"deferred\": 0, \"fallback\": \"\", \"unclaimedCash\": 500, \"cashAfterPlan\": 500, \"rebalanceZone\": 0}, \"portfolio\": [], \"rebalance\": [{\"symbol\": \"A\", \"action\": \"hold\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 1000, \"investedValue\": 900, \"allocationPct\": 50, \"pnl\": 10, \"pnlPct\": 1}]}"
+              ],
+              "expected": "{\"offTarget\": 0, \"total\": 2, \"idleCash\": 500, \"cashAfterPlan\": 500, \"deferred\": 0, \"returnStatus\": \"ok\", \"offTargetStatus\": \"ok\", \"idleCashStatus\": \"ok\", \"deferredStatus\": \"ok\", \"attention\": 0}",
+              "name": "cash after plan exactly 5% stays ok"
+            },
+            {
+              "args": [
+                "{\"summary\": {\"strategy\": \"s1\", \"minimumHold\": 0, \"investedValue\": 9000, \"currentValue\": 10000, \"pnl\": 1000, \"pnlPct\": -3, \"cashAvailable\": 0, \"count\": 2, \"buy\": 0, \"sell\": 0, \"rebalance\": 0, \"owned\": 2, \"deferred\": 2, \"fallback\": \"\", \"unclaimedCash\": 700, \"cashAfterPlan\": 600, \"rebalanceZone\": 0}, \"portfolio\": [], \"rebalance\": [{\"symbol\": \"A\", \"action\": \"hold\", \"quantity\": 10, \"idealQuantity\": 10, \"deltaQuantity\": 0, \"minQuantity\": 5, \"maxQuantity\": 20, \"currentPrice\": 100, \"priceAsOf\": \"2026-12-21\", \"currentValue\": 1000, \"investedValue\": 900, \"allocationPct\": 50, \"pnl\": 10, \"pnlPct\": 1}]}"
+              ],
+              "expected": "{\"offTarget\": 0, \"total\": 2, \"idleCash\": 700, \"cashAfterPlan\": 600, \"deferred\": 2, \"returnStatus\": \"bad\", \"offTargetStatus\": \"ok\", \"idleCashStatus\": \"warn\", \"deferredStatus\": \"warn\", \"attention\": 3}",
+              "name": "negative return, idle cash and deferred"
+            },
+            {
+              "args": [
+                "{\"summary\": {\"strategy\": \"s1\", \"minimumHold\": 0, \"investedValue\": 9000, \"currentValue\": 10000, \"pnl\": 1000, \"pnlPct\": 10, \"cashAvailable\": 0, \"count\": 0, \"buy\": 0, \"sell\": 0, \"rebalance\": 0, \"owned\": 2, \"deferred\": 0, \"fallback\": \"\", \"unclaimedCash\": 100, \"cashAfterPlan\": 100, \"rebalanceZone\": 0}, \"portfolio\": [], \"rebalance\": []}"
+              ],
+              "expected": "{\"offTarget\": 0, \"total\": 0, \"idleCash\": 100, \"cashAfterPlan\": 100, \"deferred\": 0, \"returnStatus\": \"ok\", \"offTargetStatus\": \"ok\", \"idleCashStatus\": \"ok\", \"deferredStatus\": \"ok\", \"attention\": 0}",
+              "name": "empty rebalance uses summary count"
+            }
+          ],
+          "description": "Health tiles for the portfolio page: off-target count, idle cash, deferred, a status per tile and how many need attention.",
+          "id": "ed5ded11-14f2-4ca3-a978-a6b8a8633592",
+          "name": "portfolioHealth",
+          "params": [
+            {
+              "cardinality": "one",
+              "dataType": {
+                "shapeId": "7ef27fb9-e148-471a-b5aa-b418a0f0254f",
+                "type": "shape"
+              },
+              "id": "709af91f-1611-46eb-987e-4012b5ecaa1e",
+              "name": "portfolio"
+            }
+          ],
+          "returnCardinality": "one",
+          "returnType": {
+            "shapeId": "ca6d1904-84fa-4ce7-9599-64701ebbc1d4",
+            "type": "shape"
           }
         },
         "f5daeb06-cb0c-4125-b348-f857b7d99926": {
@@ -10307,9 +10592,244 @@
             "pointer": [],
             "verb": "patch"
           }
+        },
+        "ca6d1904-84fa-4ce7-9599-64701ebbc1d4": {
+          "id": "ca6d1904-84fa-4ce7-9599-64701ebbc1d4",
+          "keys": [
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "8e75dea3-5b66-4a4a-af81-fa3d6d34bf97",
+              "name": "offTarget"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "37179b28-56e5-49c1-bd39-913a7d5ed19b",
+              "name": "total"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "c784cd6b-94ad-4ad6-b270-fc874b88bce3",
+              "name": "idleCash"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "82597d44-234f-438b-8ed4-852cbc23c1bd",
+              "name": "cashAfterPlan"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "355ee283-fb83-4cec-a06d-dc36da188e5d",
+              "name": "deferred"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "58485ce9-933b-48f0-a773-60ca10491147",
+              "name": "returnStatus"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "5c6d8523-4368-44f5-bf6b-b20f86976401",
+              "name": "offTargetStatus"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "2d1d5fe2-5928-49c7-b29f-bdd84b50af3e",
+              "name": "idleCashStatus"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "51be3121-a7e2-4c99-b56f-95dc20e85caf",
+              "name": "deferredStatus"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "bf89031f-80cc-4dec-8579-8bb5c53af381",
+              "name": "attention"
+            }
+          ],
+          "name": "portfolio-health"
+        },
+        "ef99578c-0fa2-499d-8f3a-8c418d8959f3": {
+          "id": "ef99578c-0fa2-499d-8f3a-8c418d8959f3",
+          "keys": [
+            {
+              "cardinality": "many",
+              "dataType": {
+                "shapeId": "fdca8068-baf3-4cb6-a5c9-83a2eadcf716",
+                "type": "shape"
+              },
+              "id": "05ae5bc7-bf25-43c5-a5e9-cee77a38807e",
+              "name": "rows"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "21f9c439-819b-42cb-a190-b06bdd74a00f",
+              "name": "count"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "ed903650-d7d4-49bb-87d8-a0fce80f40a2",
+              "name": "total"
+            }
+          ],
+          "name": "action-queue"
+        },
+        "fdca8068-baf3-4cb6-a5c9-83a2eadcf716": {
+          "id": "fdca8068-baf3-4cb6-a5c9-83a2eadcf716",
+          "keys": [
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "3c1b965a-3a75-4537-a688-13d4f3edebef",
+              "name": "symbol"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "525353b1-2f54-42cf-bb7c-87127327c2fb",
+              "name": "action"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "d1739799-f3fe-4237-92aa-1257d74933b4",
+              "name": "shares"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "1b6eb681-ba24-439b-a1e6-0f4992717867",
+              "name": "amount"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "string"
+              },
+              "id": "8bd7a30e-6adc-4e73-b2a1-2ef096adb4e2",
+              "name": "reasonKey"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "472ba1ca-7716-4266-bca1-62a3c8f4dc31",
+              "name": "held"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "99b5842a-2aa7-412c-987f-ea984a766df0",
+              "name": "limit"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "107ce2a3-af5b-4d84-b506-fb80c5f819cf",
+              "name": "ideal"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "0b3e5a7c-1d2f-4e8a-9b6c-5d4e3f2a1b01",
+              "name": "change"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "1c4f6b8d-2e3a-4f9b-8c7d-6e5f4a3b2c02",
+              "name": "after"
+            },
+            {
+              "cardinality": "one",
+              "dataType": {
+                "type": "number"
+              },
+              "id": "2d5a7c9e-3f4b-4a0c-9d8e-7f6a5b4c3d03",
+              "name": "cash"
+            }
+          ],
+          "name": "action-queue-row"
         }
       },
       "variants": {
+        "094e928d-e800-4487-b712-0a89cb19db66": {
+          "id": "094e928d-e800-4487-b712-0a89cb19db66",
+          "name": "no_portfolio",
+          "rule": {
+            "children": [
+              {
+                "id": "rn1985",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": ""
+                },
+                "operator": "not_exists",
+                "path": [
+                  "443aba23-a361-4aa3-868a-479123e6cf06"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rn1984",
+            "kind": "group",
+            "negated": false
+          }
+        },
         "5be67125-4073-41b2-86e2-5c06f8314f24": {
           "id": "5be67125-4073-41b2-86e2-5c06f8314f24",
           "name": "is_sell",
@@ -10464,7 +10984,7 @@
     }
   },
   "npmAllowlist": {},
-  "one": "0.4.212",
+  "one": "0.4.214",
   "screens": [
     {
       "computeds": {
@@ -10620,6 +11140,35 @@
           ],
           "id": "1f3fa0a7-7e1a-418b-bddf-1590bcf43cb4",
           "when": "on-change"
+        },
+        {
+          "args": [],
+          "id": "122f7c2f-9d80-456a-93b5-a28d67d28150",
+          "methodId": "f59073f0-4cb9-4838-9ccd-a23468d9fdfe",
+          "outcome": {
+            "failure": {
+              "screenWrites": [
+                {
+                  "value": {
+                    "kind": "fixed",
+                    "value": "config_failed"
+                  },
+                  "variableId": "503c0436-b10e-4fb8-a0d9-857f349d2d9d"
+                }
+              ]
+            },
+            "success": {
+              "screenWrites": [
+                {
+                  "value": {
+                    "kind": "clear"
+                  },
+                  "variableId": "503c0436-b10e-4fb8-a0d9-857f349d2d9d"
+                }
+              ]
+            }
+          },
+          "when": "once"
         }
       ],
       "featureId": "bbad551b-72b3-4fde-86f9-afa810cbc40c",
@@ -10633,6 +11182,53 @@
           "payload": {
             "cardinality": "one",
             "dataType": "string"
+          }
+        }
+      },
+      "variables": {
+        "503c0436-b10e-4fb8-a0d9-857f349d2d9d": {
+          "cardinality": "one",
+          "dataType": "string",
+          "id": "503c0436-b10e-4fb8-a0d9-857f349d2d9d",
+          "kind": "plain",
+          "name": "configError"
+        }
+      },
+      "variants": {
+        "963d8aa5-2a3d-4af4-a6dc-dff6c047dcb4": {
+          "id": "963d8aa5-2a3d-4af4-a6dc-dff6c047dcb4",
+          "name": "config_failed",
+          "rule": {
+            "children": [
+              {
+                "id": "rn8401",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": ""
+                },
+                "operator": "exists",
+                "path": [
+                  "503c0436-b10e-4fb8-a0d9-857f349d2d9d"
+                ]
+              },
+              {
+                "id": "rn8402",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": ""
+                },
+                "operator": "!=",
+                "path": [
+                  "503c0436-b10e-4fb8-a0d9-857f349d2d9d"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rn8400",
+            "kind": "group",
+            "negated": false
           }
         }
       }
@@ -14098,6 +14694,12 @@
           "id": "77df4cfd-bcb6-404c-b7fe-0e33b397abbb",
           "methodId": "63f7e719-8d3e-48f3-9ecc-0866b96f4615",
           "when": "once"
+        },
+        {
+          "args": [],
+          "id": "c732451e-74e6-4a54-9fdc-8648ff799dd6",
+          "methodId": "f4b24e25-b956-4270-9153-6baeeb28a029",
+          "when": "once"
         }
       ],
       "computeds": {
@@ -14374,6 +14976,272 @@
           "name": "showAll"
         }
       }
+    },
+    {
+      "computeds": {
+        "87c67647-ab8c-4bb4-8713-54609e853766": {
+          "args": {
+            "709af91f-1611-46eb-987e-4012b5ecaa1e": {
+              "path": [
+                "443aba23-a361-4aa3-868a-479123e6cf06"
+              ],
+              "source": "path"
+            }
+          },
+          "functionId": "ed5ded11-14f2-4ca3-a978-a6b8a8633592",
+          "id": "87c67647-ab8c-4bb4-8713-54609e853766",
+          "name": "health"
+        },
+        "eff70253-81b1-4577-b5e1-00eb928d5f0e": {
+          "args": {
+            "b961ec32-bf2a-498f-80ae-1669300eb072": {
+              "path": [
+                "443aba23-a361-4aa3-868a-479123e6cf06"
+              ],
+              "source": "path"
+            }
+          },
+          "functionId": "220b7563-8dfe-4833-936a-51abcd3bc1d5",
+          "id": "eff70253-81b1-4577-b5e1-00eb928d5f0e",
+          "name": "queue"
+        }
+      },
+      "featureId": "bbad551b-72b3-4fde-86f9-afa810cbc40c",
+      "id": "5caa1514-4a09-43a3-8d14-2872dc8410e6",
+      "kind": "feature",
+      "name": "health",
+      "variants": {
+        "6612de5e-22fa-40be-9ea4-c363b82413b2": {
+          "id": "6612de5e-22fa-40be-9ea4-c363b82413b2",
+          "name": "needs_attention",
+          "rule": {
+            "children": [
+              {
+                "id": "rn1797574087692",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": 0
+                },
+                "operator": "!=",
+                "path": [
+                  "87c67647-ab8c-4bb4-8713-54609e853766",
+                  "bf89031f-80cc-4dec-8579-8bb5c53af381"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rn1797574087691",
+            "kind": "group",
+            "negated": false
+          }
+        },
+        "8370b878-804f-40a2-a780-2e09597d3c58": {
+          "id": "8370b878-804f-40a2-a780-2e09597d3c58",
+          "name": "deferred_warn",
+          "rule": {
+            "children": [
+              {
+                "id": "rn1797574087690",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": "warn"
+                },
+                "operator": "==",
+                "path": [
+                  "87c67647-ab8c-4bb4-8713-54609e853766",
+                  "51be3121-a7e2-4c99-b56f-95dc20e85caf"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rn1797574087689",
+            "kind": "group",
+            "negated": false
+          }
+        },
+        "9549322c-77ee-4ad8-b553-2566c3a9e9f3": {
+          "id": "9549322c-77ee-4ad8-b553-2566c3a9e9f3",
+          "name": "off_target_bad",
+          "rule": {
+            "children": [
+              {
+                "id": "rn1797574087686",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": "bad"
+                },
+                "operator": "==",
+                "path": [
+                  "87c67647-ab8c-4bb4-8713-54609e853766",
+                  "5c6d8523-4368-44f5-bf6b-b20f86976401"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rn1797574087685",
+            "kind": "group",
+            "negated": false
+          }
+        },
+        "b934797b-0b88-4ead-a761-f073b9802aa5": {
+          "id": "b934797b-0b88-4ead-a761-f073b9802aa5",
+          "name": "idle_cash_warn",
+          "rule": {
+            "children": [
+              {
+                "id": "rn1797574087688",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": "warn"
+                },
+                "operator": "==",
+                "path": [
+                  "87c67647-ab8c-4bb4-8713-54609e853766",
+                  "2d1d5fe2-5928-49c7-b29f-bdd84b50af3e"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rn1797574087687",
+            "kind": "group",
+            "negated": false
+          }
+        }
+      }
+    },
+    {
+      "computeds": {
+        "503f2019-8cf2-44cd-9031-42cc8dab52ca": {
+          "args": {
+            "b961ec32-bf2a-498f-80ae-1669300eb072": {
+              "path": [
+                "443aba23-a361-4aa3-868a-479123e6cf06"
+              ],
+              "source": "path"
+            }
+          },
+          "functionId": "220b7563-8dfe-4833-936a-51abcd3bc1d5",
+          "id": "503f2019-8cf2-44cd-9031-42cc8dab52ca",
+          "name": "queue"
+        }
+      },
+      "featureId": "bbad551b-72b3-4fde-86f9-afa810cbc40c",
+      "id": "e00819c0-8b71-4e95-977c-3daea10aa198",
+      "kind": "feature",
+      "name": "actions"
+    },
+    {
+      "autoCalls": [
+        {
+          "args": [],
+          "id": "e12c7b5a-bf97-4280-81f0-50dd44120cde",
+          "methodId": "f4b24e25-b956-4270-9153-6baeeb28a029",
+          "when": "once"
+        }
+      ],
+      "featureId": "acef9153-606d-4de2-8699-7c87fa589384",
+      "id": "cb7dc7e8-e3ed-4636-9043-2fe60565ab1a",
+      "kind": "feature",
+      "name": "portfolio-day"
+    },
+    {
+      "featureId": "bbad551b-72b3-4fde-86f9-afa810cbc40c",
+      "id": "306b4957-9d85-4dc0-89c1-0ff8a3a9b406",
+      "inputs": {
+        "fbf6d369-6198-4d58-aefb-cee6e5ef25f5": {
+          "cardinality": "one",
+          "dataType": {
+            "shapeId": "fdca8068-baf3-4cb6-a5c9-83a2eadcf716",
+            "type": "shape"
+          },
+          "id": "fbf6d369-6198-4d58-aefb-cee6e5ef25f5",
+          "name": "row",
+          "required": true
+        }
+      },
+      "kind": "feature",
+      "name": "action-card",
+      "variants": {
+        "0b88c57d-f9fa-4c85-a78a-8b4ea9033ff4": {
+          "id": "0b88c57d-f9fa-4c85-a78a-8b4ea9033ff4",
+          "name": "needs_cash",
+          "rule": {
+            "children": [
+              {
+                "id": "rn9106",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": 0
+                },
+                "operator": "<",
+                "path": [
+                  "fbf6d369-6198-4d58-aefb-cee6e5ef25f5",
+                  "2d5a7c9e-3f4b-4a0c-9d8e-7f6a5b4c3d03"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rn9105",
+            "kind": "group",
+            "negated": false
+          }
+        },
+        "9b6f9d73-828a-40f3-a649-a0a1318d7304": {
+          "id": "9b6f9d73-828a-40f3-a649-a0a1318d7304",
+          "name": "over_target",
+          "rule": {
+            "children": [
+              {
+                "id": "rn9102",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": "over-target"
+                },
+                "operator": "==",
+                "path": [
+                  "fbf6d369-6198-4d58-aefb-cee6e5ef25f5",
+                  "8bd7a30e-6adc-4e73-b2a1-2ef096adb4e2"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rn9101",
+            "kind": "group",
+            "negated": false
+          }
+        },
+        "d23c59a7-21fa-4850-8a6d-a7cf4ef9d71d": {
+          "id": "d23c59a7-21fa-4850-8a6d-a7cf4ef9d71d",
+          "name": "under_target",
+          "rule": {
+            "children": [
+              {
+                "id": "rn9104",
+                "kind": "check",
+                "operand": {
+                  "kind": "literal",
+                  "value": "under-target"
+                },
+                "operator": "==",
+                "path": [
+                  "fbf6d369-6198-4d58-aefb-cee6e5ef25f5",
+                  "8bd7a30e-6adc-4e73-b2a1-2ef096adb4e2"
+                ]
+              }
+            ],
+            "connective": "all",
+            "id": "rn9103",
+            "kind": "group",
+            "negated": false
+          }
+        }
+      }
     }
   ],
   "sharedShapes": {},
@@ -14385,6 +15253,6 @@
     "name": "invest",
     "open": false,
     "theme": "",
-    "version": "0.2.3"
+    "version": "0.2.12"
   }
 }
